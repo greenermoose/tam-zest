@@ -1,10 +1,10 @@
 # tam-zest roadmap
 
-`tam-zest` is source code for native apps that let people try and test Tamlinux on Windows
-and macOS: "Get a zest for Tamlinux".
+`tam-zest` is source code for trying Tamlinux inside WSL on Windows
+and in a native app on macOS: "Get a zest for Tamlinux".
 
-- **Current version:** `0.1.0` (branch `dev`)
-- **Progress:** 0 of 3 phases done. Next is slice 2 in
+- **Current version:** `0.1.1` (branch `dev`)
+- **Progress:** 0 of 3 phases done. Next is slice 3 in
   [P01](plans/P01-guest-image.md).
 - **Versioning:** Minor versions follow the phases. Patch versions mark
   milestones and fixes within a phase.
@@ -23,7 +23,7 @@ All by Fred on 2026-12-16:
 
 - Ease of trying Tamlinux comes first
   ([key criteria](arch/key-criteria.md)).
-- We release source code that builds a native app on Windows and macOS. Tamlinux
+- Windows users install WSL before cloning. macOS gets a native app. Tamlinux
   is a source-code-only-installs project: no binaries, no disk images, and
   nothing in the Apple or Microsoft stores.
 - The only requirement is a C build chain. Clone, `make` and `make install`
@@ -44,14 +44,14 @@ All by Fred on 2026-12-16:
 | Version | Milestone | Status |
 | --- | --- | --- |
 | **0.1.0** | Slice 1: the Tamlinux desktop seen in a plain virtual machine on Linux | Done |
-| **0.1.1** | Slice 2: every package in the image justified, replaced or dropped | Planned |
+| **0.1.1** | Slice 2: every package in the image justified, replaced or dropped | Done |
 | **0.1.2** | Slice 3: a recipe builds, inside a virtual machine, an image that opens the desktop by itself | Planned |
 
-### Phase PH02: Windows app (0.2.x) — [P02-windows-app.md](plans/P02-windows-app.md)
+### Phase PH02: Windows trial inside WSL (0.2.x) — [P02-windows-app.md](plans/P02-windows-app.md)
 
 | Version | Milestone | Status |
 | --- | --- | --- |
-| **0.2.0** | Slice 4: app, `make` and `make install` for Windows written and tested from Linux | Planned |
+| **0.2.0** | Slice 4: build and launch inside WSL, with preliminary Linux checks | Planned |
 | **0.2.1** | Slice 5: trial on Fred's Windows 11 laptop | Planned |
 | **0.2.2** | Slice 6: newcomer trial, ready for source release | Planned |
 

@@ -1,14 +1,14 @@
 # P01 — Guest image
 
 - **Phase:** PH01
-- **Status:** In progress (0.1.0). Next: slice 2.
+- **Status:** In progress (0.1.1). Next: slice 3.
 - **Versions:** 0.1.0 to 0.1.2
 
 ## Goal
 
 Tamlinux starts by itself in a virtual machine (VM), from an image as small
-as we can make it. The same recipe later runs on people's Windows and macOS
-computers as part of `make`, because we publish no images. No slice here needs
+as we can make it. The Mac app will build the image locally. The Windows
+trial uses the dependency audit inside WSL. We publish no images. No slice here needs
 root on the development computer, a Mac, a Windows computer or Fred.
 
 ## Slice 1 — See the desktop in a VM (0.1.0, done)
@@ -109,7 +109,7 @@ The separately built Tamlinux files are outside pacman's totals.
 | gtk3 | 53.2 | iso-codes | 22.3 | adwaita-cursors | 11.4 |
 | boost-libs | 51.1 | gettext | 20.8 | file | 10.5 |
 
-## Slice 2 — Make it small (0.1.1, open)
+## Slice 2 — Make it small (0.1.1, done)
 
 Fred, 2026-12-16: "I'm hoping we can pare down the size as much as possible by
 closely examining dependencies and jettisoning ones that are bloated."
@@ -132,13 +132,94 @@ and the total fetched and disk space used, before and after, are recorded.
 Count what is fetched only for building too. Propose a firm number
 for criterion 7.
 
+### Size trial on 2026-12-16
+
+Rebuilt W2 on the same signed image, hardware settings and public pins.
+Used tty1 and a temporary serial console, without SSH. Grow checked 21
+repositories and 42 declared packages, built as the guest user and installed
+3,964 cultivar and 64 integration files from stage
+`e3a22c6b920bc0f01f85e64610b8817181597620808df3b883f7bd943dc11662`.
+The [package audit](../arch/dependencies.md) accounts for 354 packages.
+
+| Guest checkpoint | Root used (bytes) | Saved since previous |
+| --- | ---: | ---: |
+| Baseline desktop with two terminals | 3,319,402,496 | — |
+| Discard source trees, stages and build caches | 3,009,253,376 | 310,149,120 |
+| Remove 36 packages and clear package cache | 2,236,518,400 | 772,734,976 |
+| Strip non-English locale and manual directories | 2,152,128,512 | 84,389,888 |
+
+These are synced Btrfs `df -B1` samples. Background writes affect the
+deltas. The last step alone measured 92,745,728 bytes immediately before
+and after. Use the trial's C.UTF-8 locale. Keep the English manuals,
+licenses, required fonts and unmodified kernel package. The kernel supplies
+virtio and the root filesystem. Removing individual modules would make
+the image depend on a fixed virtual hardware configuration. The compositor
+mapped libLLVM.so.23.1, so keep LLVM with Mesa. Perl remains via groff.
+No separate firmware bundle was needed.
+
+After installation, remove base-devel, git, pkgconf, openssh and
+qemu-guest-agent with pacman's recursive removal of unused dependencies.
+Empty the package cache explicitly. The noninteractive double-clean
+left the archives behind. Preserve the installed Grow stage. After each
+step Grow verification passed, both terminals remained usable, typing
+`tam --version` returned 0.8.5, clicking Go opened the menu and switching
+to tag 2 and back hid and restored both windows. The tour starts in slice 3.
+
+After trimming free blocks and powering off, converting with
+`qemu-img convert -c -O qcow2` produced a standalone 1,157,300,224-byte
+image. It passed `qemu-img check`. The original running overlay occupied
+2,377,912,320 bytes plus the 508,100,608-byte base. That comparison
+includes compression and flattening. Keep room for both files during
+conversion. The highest sampled guest usage was 3,611,045,888 bytes
+during the extra source trial. No continuous peak measurement was taken.
+
+#### Fetch budget
+
+- Base and signature 508,100,727 bytes. Three signed scratch QEMU
+  packages including signatures 2,376,682 bytes.
+- Guest eth0 received 765,329,533 bytes from boot through the desktop
+  sample, including protocol overhead, bootstrap, updates, pinned Git
+  sources and all build downloads. The 447,163,797 archive bytes are
+  already included. Total measured inputs **1,275,806,942 bytes** both
+  before and after trimming. This excludes operator checks such as
+  fetching the CI public key and mirror index, and Windows
+  setup. Measure WSL separately. Post-build deletion saves no download bytes.
+- Separately, shallow clones at the same 21 commits passed Grow source
+  checks. They received 136,151,657 bytes including verification.
+  The original full fetch and checks added about 147 MB after bootstrap.
+  Do not count a saving until a clean shallow build succeeds.
+- Propose **1.30 GB** for a clean Linux guest build including these host
+  tools, and keep **1.50 GB** for the complete trial until Windows is
+  measured. Recheck both with the unattended recipe.
+
+#### Repeat boot and P35 follow-up
+
+The compact image booted on a new overlay. The dock was visible within
+18.35 seconds including the 12-second wait and scripted tty1 login
+(W2 baseline 18.8 seconds). Two terminals, pointer menu and tag checks
+worked. Grow verification passed with 318 packages. With two terminals,
+guest memory was 577 MiB at baseline and 606 MiB after reboot. Each
+one-second vmstat sample was 99% idle. These samples establish no speed
+or memory improvement. Some captures caught a partial menu repaint.
+
+On that disposable overlay only, removing Chromium and 11 dependencies
+reduced used bytes from 2,150,940,672 to 1,714,241,536. Those archives
+accounted for 156,928,778 download bytes. The open desktop still passed
+the typing, menu and tag checks. Grow verification failed all
+three browser checks (default, package and executable). Keep Chromium.
+For [P35](https://github.com/greenermoose/tamlinux/blob/dev/plans/P35-dependency-shrink.md),
+consider an explicit optional browser profile covering the default
+launcher, package declaration and verification together. Another
+opportunity is to test just the compiler prerequisites instead of
+base-devel, which brought in debugedit, gdb, Python and Boost.
+
 ## Slice 3 — Image recipe (0.1.2, open)
 
 Write the recipe that `make` will run on every computer
 ([building.md](../arch/building.md)). It starts the official Arch image in a VM,
 builds the slice 2 image inside it from pinned public sources, and needs no
 root on the host. Keep the part that runs on the host small and portable,
-because it must work on Windows and macOS. Write that part in C, since a C
+so it works on Linux and macOS. Write that part in C, since a C
 build chain is all the user has. Scripts inside the VM may use what Arch has. Keep finished steps, so a failed
 build can carry on.
 

@@ -1,0 +1,28 @@
+W3 GUEST SIZE
+
+Date: 2026-12-16
+AI harness: Codex 0.178.0
+AI model: gpt-6.3-astra
+Continues: W2
+
+GUIDANCE
+
+  Fred: "Do the next work slice of Tamlinux 0.8.6"
+  Fred: "Implement the plan."
+
+DONE
+
+  Rebuilt W2, accounted for 354 packages and removed 36 after building.
+  The compact guest passed Grow verification on a fresh overlay.
+  P01 records sizes and checks. The package audit is in arch/.
+
+FAILED
+
+  Removing Chromium saved another 437 MB but broke Grow verification.
+  Kept the browser in the verified image. The package cache needed
+  explicit cleanup. Some captures showed a partial menu repaint.
+
+HANDOFF
+
+  Build the unattended recipe next. A shallow checkout passed source
+  checks only. Count downloads from a clean start in both builds.
