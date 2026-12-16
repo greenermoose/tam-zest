@@ -3,8 +3,8 @@
 `tam-zest` is source code for native apps that let people try and test Tamlinux on Windows
 and macOS: "Get a zest for Tamlinux".
 
-- **Current version:** `0.0.1` (branch `dev`)
-- **Progress:** 0 of 3 phases done. Next is slice 1 in
+- **Current version:** `0.1.0` (branch `dev`)
+- **Progress:** 0 of 3 phases done. Next is slice 2 in
   [P01](plans/P01-guest-image.md).
 - **Versioning:** Minor versions follow the phases. Patch versions mark
   milestones and fixes within a phase.
@@ -13,7 +13,7 @@ and macOS: "Get a zest for Tamlinux".
 
 | Phase | Versions | Goal | Plan | Status |
 | --- | --- | --- | --- | --- |
-| **PH01** | 0.1.x | Tamlinux starts by itself in a small virtual machine | [P01-guest-image.md](plans/P01-guest-image.md) | Planned |
+| **PH01** | 0.1.x | Tamlinux starts by itself in a small virtual machine | [P01-guest-image.md](plans/P01-guest-image.md) | In progress |
 | **PH02** | 0.2.x | A newcomer tries Tamlinux on Windows (Tamlinux 0.8.6) | [P02-windows-app.md](plans/P02-windows-app.md) | Planned |
 | **PH03** | 0.3.x | A newcomer tries Tamlinux on a Mac | [P03-mac-app.md](plans/P03-mac-app.md) | Planned |
 
@@ -43,7 +43,7 @@ All by Fred on 2026-12-16:
 
 | Version | Milestone | Status |
 | --- | --- | --- |
-| **0.1.0** | Slice 1: the Tamlinux desktop seen in a plain virtual machine on Linux | Planned |
+| **0.1.0** | Slice 1: the Tamlinux desktop seen in a plain virtual machine on Linux | Done |
 | **0.1.1** | Slice 2: every package in the image justified, replaced or dropped | Planned |
 | **0.1.2** | Slice 3: a recipe builds, inside a virtual machine, an image that opens the desktop by itself | Planned |
 

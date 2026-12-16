@@ -3,11 +3,12 @@ WHATNOW
 What tam-zest is doing now and what comes next. Read this first; revise
 it at the end of every session (work/README-work).
 
-Updated: 2026-12-16, with W1
+Updated: 2026-12-16, with W2
 
 STATE
 
-  Version 0.0.1 on dev. Goals, design and plans only; no code yet.
+  Version 0.1.0 on dev. W2 verified the desktop in a Linux VM with
+  virtio-vga and llvmpipe. No app or automated image recipe yet.
   We release source code only. With nothing but a C build chain, a user
   clones this repository, runs make and make install, and opens the app.
   The Linux image is built on their computer too.
@@ -18,15 +19,12 @@ NEXT
 
   "Do the next work slice for Tamlinux 0.8.6" means item 1.
 
-  1. Slice 1 in plans/P01-guest-image.md: see the Tamlinux desktop in a
-     VM on the Linux development computer. It has the steps and the
-     finish line. It needs no root, package installs or Fred. Read
-     arch/key-criteria.md first: ease of use decides every choice.
-  2. Slice 2 in the same plan: examine every dependency and make the
-     image small.
-  3. Slice 3 in the same plan: the recipe that make runs to build the
-     image on any computer.
-  4. Slice 4 in plans/P02-windows-app.md: the Windows app.
+  1. Slice 2 in plans/P01-guest-image.md. Recreate W2 using its Linux
+     trial notes. Account for each download and installed dependency.
+     Start with the largest packages. Recheck the dock, typing, pointer
+     and tags after each reduction. Record savings and propose a limit.
+  2. Slice 3 covers the automated image recipe.
+  3. Slice 4 in plans/P02-windows-app.md covers the Windows app.
 
   When a slice ends, mark it done in its plan, write its result there,
   update VERSION and ROADMAP.md, and move this list on.

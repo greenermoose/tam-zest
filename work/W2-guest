@@ -1,0 +1,34 @@
+W2 LINUX GUEST TRIAL
+
+Date: 2026-12-16
+AI harness: Codex 0.178.0
+AI model: gpt-6.3-astra
+Continues: W1
+
+GUIDANCE
+
+  Fred: "Do the next work slice of Tamlinux 0.8.6"
+  Fred: "Implement the plan."
+
+DONE
+
+  Verified the Arch basic image and booted a 40 GiB overlay under KVM.
+  Checked the public 0.8.5 delivery and installed its Arch prerequisites.
+  Verified the dock, terminal output, second window and tag switching.
+  Rebooted and checked Grow again. Recorded the measurements in P01.
+
+FAILED
+
+  The first Grow fetch needed tam.cli. Cloning the pinned libtam beside
+  tam-bud supplied it. The pinned guide lacks --build-user, so use the
+  individual Grow steps with an ordinary build user.
+
+  An interrupted build left an incomplete tam-stem cache entry. Moving
+  it aside and rebuilding restored the launcher. Standard VGA failed
+  EGL startup. With virtio-vga and llvmpipe, both boots passed.
+
+HANDOFF
+
+  P01 records the settings, desktop checks and measurements. Slice 2
+  starts with the 30 largest packages there. Measure a clean build
+  before comparing reductions.
