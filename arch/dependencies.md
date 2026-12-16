@@ -16,11 +16,12 @@ toolchain's dependencies, even tools the build may never invoke directly.
 The reason gives the direct use or one installed dependency path.
 English manuals and catalogs remain. Other language directories under
 share/locale and share/man were stripped across packages for this trial.
-Keep Chromium and its dependencies pending a verified browser-free profile.
+Keep Chromium and its dependencies so people can use web applications
+during the trial.
 
 | Package | Version | Download | Installed | Stage | Verdict | Use or dependent |
 | --- | --- | ---: | ---: | --- | --- | --- |
-| chromium | 159.0.8154.58-1 | 151654537 | 468272476 | Desktop | Keep | Grow browser checks |
+| chromium | 159.0.8154.58-1 | 151654537 | 468272476 | Desktop | Keep | Desktop browser for web applications |
 | gcc | 16.2.1+r23+gd564253eb6c8-1 | 60743018 | 231619683 | Bootstrap | Drop | Needed by base-devel |
 | llvm-libs | 23.1.7-1 | 43456452 | 172879541 | Desktop | Keep | Mesa llvmpipe drawing |
 | linux | 7.3.8.arch1-1 | 0 | 159116022 | Base | Keep | guest kernel and virtio |

@@ -3,18 +3,23 @@ W3 GUEST SIZE
 Date: 2026-12-16
 AI harness: Codex 0.178.0
 AI model: gpt-6.3-astra
+Commits: 3bc4ca2
 Continues: W2
 
 GUIDANCE
 
   Fred: "Do the next work slice of Tamlinux 0.8.6"
   Fred: "Implement the plan."
+  Fred: "I want to keep Chromium as part of the Tamlinux experience.
+    Chromium is not bloat; that is proof that Tamlinux can be used for
+    real work."
 
 DONE
 
   Rebuilt W2, accounted for 354 packages and removed 36 after building.
   The compact guest passed Grow verification on a fresh overlay.
   P01 records sizes and checks. The package audit is in arch/.
+  Retained Chromium for web work and added a browser check to slice 3.
 
 FAILED
 

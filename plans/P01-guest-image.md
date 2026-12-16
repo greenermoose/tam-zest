@@ -206,11 +206,14 @@ On that disposable overlay only, removing Chromium and 11 dependencies
 reduced used bytes from 2,150,940,672 to 1,714,241,536. Those archives
 accounted for 156,928,778 download bytes. The open desktop still passed
 the typing, menu and tag checks. Grow verification failed all
-three browser checks (default, package and executable). Keep Chromium.
+three browser checks (default, package and executable).
+
+**Decision on 2026-12-16.** Fred wants Chromium in the Tamlinux experience
+because it shows that people can do real work. Keep it in the guest.
+Slice 2 checked its installation. Slice 3 should exercise the browser.
+
 For [P35](https://github.com/greenermoose/tamlinux/blob/dev/plans/P35-dependency-shrink.md),
-consider an explicit optional browser profile covering the default
-launcher, package declaration and verification together. Another
-opportunity is to test just the compiler prerequisites instead of
+test whether the compiler prerequisites alone can replace
 base-devel, which brought in debugedit, gdb, Python and Boost.
 
 ## Slice 3 — Image recipe (0.1.2, open)
@@ -234,6 +237,8 @@ the peak memory, with the VM limited to 4 GB.
 ## Acceptance
 
 - The scripted image opens the desktop and tour with nobody typing.
+- Launch Chromium from the desktop, type in a local HTML form and switch
+  back to the terminal. This check needs no account or network.
 - Startup time, memory, idle processor use, build time and amount fetched are recorded
   against the [key criteria](../arch/key-criteria.md).
 

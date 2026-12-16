@@ -34,7 +34,9 @@ tighten it when we can do better.
 8. **Works on an ordinary computer.** Working target: 8 GB of memory and
    integrated graphics, for building as well as running.
 9. **Worth looking at.** The first screen is the real desktop, with a short
-   tour, readable text, and a working keyboard and pointer.
+   tour, readable text, and a working keyboard and pointer. Keep Chromium
+   so people can try real work. Check that they can launch it from the
+   desktop, open a page, type in a form and switch back to the terminal.
 10. **Safe.** No change to partitions, boot settings or personal files. No
     additional folder sharing or network listeners by default.
 11. **Easy to leave.** Closing the window stops the demo. `make uninstall`

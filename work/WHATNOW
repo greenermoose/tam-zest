@@ -22,7 +22,7 @@ NEXT
 
   1. Slice 3 in plans/P01-guest-image.md. Automate the guest build.
      Start from the signed base. Recheck shallow source pins in a
-     clean build. Keep Chromium for Grow verification. Run two clean
+     clean build. Test Chromium with a local form. Run two clean
      builds through automatic sign-in, desktop and tour under 4 GiB.
      Measure all inputs, peak disk, memory and timings.
   2. Slice 4 in plans/P02-windows-app.md covers WSL and WSLg.
