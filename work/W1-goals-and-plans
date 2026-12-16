@@ -35,6 +35,13 @@ GUIDANCE
   programs." "If they already have a build chain, they should be good to
   go."
 
+  Fred: "I am not going to be distributing binaries from the stores run by
+  Apple or Microsoft. Tamlinux is a source-code-only-installs project."
+
+  Fred: "We will use GitLab to distribute our source code, which should be
+  well written so it can be compiled and run on a wide variety of
+  hardware hosts and software rootstocks."
+
 DONE
 
   - Planned make and make install on Windows and macOS

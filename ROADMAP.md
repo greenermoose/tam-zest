@@ -23,11 +23,15 @@ All by Fred on 2026-12-16:
 
 - Ease of trying Tamlinux comes first
   ([key criteria](arch/key-criteria.md)).
-- We release source code that builds a native app on Windows and macOS. We do
-  not plan to distribute binaries: no apps and no disk images.
+- We release source code that builds a native app on Windows and macOS. Tamlinux
+  is a source-code-only-installs project: no binaries, no disk images, and
+  nothing in the Apple or Microsoft stores.
 - The only requirement is a C build chain. Clone, `make` and `make install`
   give a working demo; someone who already has a build chain is good to go
   ([building.md](arch/building.md)).
+- The source must compile and run on a wide variety of computers and
+  rootstocks ([portable source](arch/building.md#portable-source)). GitLab
+  will distribute it; until the planned move in Tamlinux 0.10 it is on GitHub.
 - Windows comes first. Tamlinux 0.8.6 does not wait for the Mac app.
 - The repository is `tam-zest` and the phrase is "Get a zest for Tamlinux".
 - Size and speed numbers stay open until we see what is possible. Shrink the

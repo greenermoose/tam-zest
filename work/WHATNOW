@@ -46,5 +46,5 @@ WATCH OUT
   Do not edit tamlinux, tam-bud or another repository from a slice here
   without claiming it. Leave VERSION and components.lock in tamlinux
   alone until Fred asks for the 0.8.6 candidate.
-  Never publish an app or disk image. A source release needs Fred's
-  Release word.
+  Never publish an app or disk image, in a store or anywhere else. A
+  source release needs Fred's Release word.

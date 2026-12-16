@@ -1,7 +1,8 @@
 # Building on Windows and macOS
 
-Planned; nothing is built yet. We release source code only. Nobody downloads
-an app or a disk image from us (Fred, 2026-12-16).
+Planned; nothing is built yet. Tamlinux is a source-code-only-installs project
+(Fred, 2026-12-16): nobody gets an app or a disk image from us, directly or
+through the Apple or Microsoft stores.
 
 ## What each command does
 
@@ -57,6 +58,23 @@ assume Lua, Python or a Unix shell beyond what Make itself needs.
   Check that an app signed locally, without an account, may use it.
 - **Windows:** decide in slice 4 which build chains to support and test, such
   as GCC or Clang from MSYS2. Put the shortest setup in `README`.
+
+## Portable source
+
+Fred, 2026-12-16: "We will use GitLab to distribute our source code, which should be well
+written so it can be compiled and run on a wide variety of hardware hosts and
+software rootstocks."
+
+- Write standard C17, following the shared
+  [C coding standard](https://github.com/greenermoose/tam-idol/blob/dev/arch/c-coding-standard.md).
+  Build without warnings on both GCC and Clang.
+- Keep code for one system, such as Windows or macOS, behind a small interface
+  in its own files. Everything else is shared.
+- Assume nothing about the processor: support x86_64 and ARM64, and take sizes
+  and byte order from the language, not from one machine.
+- Keep what is specific to Arch in one part of the image recipe, so another
+  rootstock can replace it. Arch comes first.
+- Claim support only for systems where the demo has been built and run.
 
 ## The virtual machine program on Windows
 
