@@ -1,0 +1,14 @@
+git
+gcc
+make
+pkgconf
+ncurses
+mesa
+libglvnd
+libinput
+dbus
+wayland
+glib2
+gdk-pixbuf2
+ttf-dejavu
+chromium

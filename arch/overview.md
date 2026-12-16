@@ -10,7 +10,7 @@ Install Windows Subsystem for Linux before cloning. Build and run the
 desktop inside the Linux distribution. First try a nested `tam-pane`
 window on WSLg, with the dock and applications connected to that
 compositor. [P02](../plans/P02-windows-app.md) tests input, focus and
-shutdown on Windows. This design is unverified.
+shutdown on Windows. The nested desktop passed on Linux. Windows remains unverified.
 
 ## Guest image
 

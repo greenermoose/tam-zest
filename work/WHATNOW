@@ -3,47 +3,30 @@ WHATNOW
 What tam-zest is doing now and what comes next. Read this first; revise
 it at the end of every session (work/README-work).
 
-Updated: 2026-12-16, with W4
+Updated: 2026-12-16, with W5
 
 STATE
 
-  Version 0.1.1 on dev. W3 verified a 318-package guest on Linux
-  with virtio-vga and llvmpipe. P01 has sizes and checks. See
-  arch/dependencies.md for package decisions. No app or recipe yet.
-  We release source only. On Windows install WSL before cloning and
-  build and run inside WSL. W4 sets out the desktop trial in P02.
-  The VM is a reference for WSL and the basis
-  for the Mac app. Windows compatibility is untested. Windows comes
-  first, and 0.8.6 does not wait for the Mac app.
+  0.2.0 on dev, local only. Slice 4 passed its Linux checks. P02 has
+  the results. Fred installed Arch Linux in WSL. Windows and WSLg
+  remain unverified. The Linux/Mac image recipe (slice 3) is deferred.
 
 NEXT
 
-  "Do the next work slice for Tamlinux 0.8.6" means item 1.
-
-  1. Slice 3 in plans/P01-guest-image.md. Automate the guest build.
-     Start from the signed base. Recheck shallow source pins in a
-     clean build. Test Chromium with a local form. Run two clean
-     builds through automatic sign-in, desktop and tour under 4 GiB.
-     Measure all inputs, peak disk, memory and timings.
-  2. Slice 4 in plans/P02-windows-app.md covers WSL and WSLg.
-
-  When a slice ends, mark it done in its plan, write its result there,
-  update VERSION and ROADMAP.md, and move this list on.
+  1. Slice 5 in plans/P02-windows-app.md. Try the source archive on
+     Fred's Windows 11 laptop. Follow README in Arch Linux, check
+     the dock, terminal, browser, focus, resize, close and relaunch.
+     Measure setup, downloads, timing and memory. Check removal.
+  2. Fix failures and repeat on the laptop. Before slice 6, ensure
+     the source is available to a newcomer with Fred's agreement.
 
 WAITING FOR FRED
 
-  Nothing before slice 5, the trial on his Windows laptop.
+  Windows trial. Keep the commits local.
 
 WATCH OUT
 
-  Build inside WSL or on macOS with make and
-  make install, needing only a C build chain (arch/building.md). Write
-  what runs there in C. Never ask the user to install QEMU, Python or
-  Lua.
-  Keep VM disks and downloads out of Git.
-  Never start, stop or restart the desktop of the computer you work on.
-  Do not edit tamlinux, tam-bud or another repository from a slice here
-  without claiming it. Leave VERSION and components.lock in tamlinux
-  alone until Fred asks for the 0.8.6 candidate.
-  Never publish an app or disk image, in a store or anywhere else. A
-  source release needs Fred's Release word.
+  The prototype needs a one-time distro package setup. Work as an
+  ordinary user after setup. Do not disable Chromium's sandbox.
+  Never restart the host desktop. Use only private displays for tests.
+  Leave the product pins and stages alone. Publish no images or apps.

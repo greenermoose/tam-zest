@@ -1,0 +1,5 @@
+libtam = a5b61e1ebabe180b2d49117ef938ad6b55825788
+tam-atom = 6a29775bc9b2a6b69a53ae60571aaf89ad052078
+tam-pane = 0092f4f85ed4abd2bb280bfec922b610bde30d5b
+tam-last = cdccfa152f9010b658217c3df9e96616b05e8479
+tam-twig = 2673b5adcecf4c9a45af621c20e09ad5fb1648d6

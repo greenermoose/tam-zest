@@ -1,0 +1,5 @@
+{
+  "terminal": {"label":"Terminal","action":"tam-last"},
+  "browser": {"label":"Chromium","action":"tam-zest browser"},
+  "exit": {"label":"Leave Tamlinux","action":"tam-pane msg dispatch quit"}
+}

@@ -1,6 +1,6 @@
 # Building on Windows and macOS
 
-Planned source builds. We publish no binaries or disk images.
+Linux prototype and planned Mac build. We publish no binaries or disk images.
 
 ## Before cloning
 
@@ -57,8 +57,9 @@ assume Lua, Python or a Unix shell beyond what Make itself needs.
 - **macOS:** Apple's Xcode command line tools supply Git, Make and the
   compiler in one install. The Virtualization framework is part of macOS.
   Check that an app signed locally, without an account, may use it.
-- **WSL:** test the Linux distribution's compiler and document the
-  shortest setup in `README`. Identify missing libraries in slice 4.
+- **WSL:** the prototype targets Arch Linux. Fred approved a one-time
+  package setup on 2026-12-16. See [the package list](packages).
+  Keep simplifying setup toward the minimal toolchain goal.
 
 ## Portable source
 

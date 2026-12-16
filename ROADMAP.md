@@ -3,9 +3,9 @@
 `tam-zest` is source code for trying Tamlinux inside WSL on Windows
 and in a native app on macOS: "Get a zest for Tamlinux".
 
-- **Current version:** `0.1.1` (branch `dev`)
-- **Progress:** 0 of 3 phases done. Next is slice 3 in
-  [P01](plans/P01-guest-image.md).
+- **Current version:** `0.2.0` (branch `dev`)
+- **Progress:** 0 of 3 phases done. Next is slice 5 in
+  [P02](plans/P02-windows-app.md). Fred deferred slice 3 to try WSL first.
 - **Versioning:** Minor versions follow the phases. Patch versions mark
   milestones and fixes within a phase.
 
@@ -13,8 +13,8 @@ and in a native app on macOS: "Get a zest for Tamlinux".
 
 | Phase | Versions | Goal | Plan | Status |
 | --- | --- | --- | --- | --- |
-| **PH01** | 0.1.x | Tamlinux starts by itself in a small virtual machine | [P01-guest-image.md](plans/P01-guest-image.md) | In progress |
-| **PH02** | 0.2.x | A newcomer tries Tamlinux on Windows (Tamlinux 0.8.6) | [P02-windows-app.md](plans/P02-windows-app.md) | Planned |
+| **PH01** | 0.1.x | Tamlinux starts by itself in a small virtual machine | [P01-guest-image.md](plans/P01-guest-image.md) | Deferred |
+| **PH02** | 0.2.x | A newcomer tries Tamlinux on Windows (Tamlinux 0.8.6) | [P02-windows-app.md](plans/P02-windows-app.md) | In progress |
 | **PH03** | 0.3.x | A newcomer tries Tamlinux on a Mac | [P03-mac-app.md](plans/P03-mac-app.md) | Planned |
 
 ## Decided
@@ -45,13 +45,13 @@ All by Fred on 2026-12-16:
 | --- | --- | --- |
 | **0.1.0** | Slice 1: the Tamlinux desktop seen in a plain virtual machine on Linux | Done |
 | **0.1.1** | Slice 2: every package in the image justified, replaced or dropped | Done |
-| **0.1.2** | Slice 3: a recipe builds, inside a virtual machine, an image that opens the desktop by itself | Planned |
+| **TBD** | Slice 3: a recipe builds, inside a virtual machine, an image that opens the desktop by itself | Planned |
 
 ### Phase PH02: Windows trial inside WSL (0.2.x) — [P02-windows-app.md](plans/P02-windows-app.md)
 
 | Version | Milestone | Status |
 | --- | --- | --- |
-| **0.2.0** | Slice 4: build and launch inside WSL, with preliminary Linux checks | Planned |
+| **0.2.0** | Slice 4: build and launch inside WSL, with preliminary Linux checks | Done on Linux |
 | **0.2.1** | Slice 5: trial on Fred's Windows 11 laptop | Planned |
 | **0.2.2** | Slice 6: newcomer trial, ready for source release | Planned |
 

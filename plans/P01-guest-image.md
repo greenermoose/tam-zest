@@ -1,8 +1,8 @@
 # P01 — Guest image
 
 - **Phase:** PH01
-- **Status:** In progress (0.1.1). Next: slice 3.
-- **Versions:** 0.1.0 to 0.1.2
+- **Status:** Deferred after 0.1.1. Fred moved the WSL trial ahead of slice 3 on 2026-12-16.
+- **Versions:** 0.1.0 and 0.1.1, recipe version deferred
 
 ## Goal
 
@@ -216,7 +216,7 @@ For [P35](https://github.com/greenermoose/tamlinux/blob/dev/plans/P35-dependency
 test whether the compiler prerequisites alone can replace
 base-devel, which brought in debugedit, gdb, Python and Boost.
 
-## Slice 3 — Image recipe (0.1.2, open)
+## Slice 3 — Image recipe (deferred, renumber before resuming)
 
 Write the guest recipe for Linux testing and the Mac app
 ([building.md](../arch/building.md)). It starts the official Arch image in a VM,

@@ -15,7 +15,7 @@ tighten it when we can do better.
 
 1. **Two commands, then open it.** `make` and `make install` do everything
    else, including building the Linux side. No options in the usual case.
-2. **Minimal tools.** After WSL setup on Windows, the only tools users
+2. **Minimal tools.** Fred allowed a one-time package setup for the WSL prototype on 2026-12-16. The longer-term goal follows. After WSL setup on Windows, the only tools users
    should need are Git, Make and a C compiler. Document the shortest
    setup. Never ask users to install QEMU, Python, Lua or a container tool.
 3. **A missing build tool is named up front,** with the command that installs

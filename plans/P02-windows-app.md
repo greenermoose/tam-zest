@@ -1,7 +1,7 @@
 # P02 — Try Tamlinux inside WSL
 
 - **Phase:** PH02
-- **Status:** Planned after P01. Windows compatibility is unverified.
+- **Status:** Slice 4 passed on Linux. Next is slice 5 on Windows. WSLg remains unverified.
 - **Versions:** 0.2.0 to 0.2.2. This phase covers Tamlinux 0.8.6.
 
 ## Goal
@@ -39,6 +39,33 @@ against. Booting that image in another VM cannot establish WSL support.
 
 **Done when** the build, launch and removal checks pass on Linux and the
 WSL instructions are ready for Fred. Label each check by where it ran.
+
+### Linux rehearsal, 2026-12-16
+
+Fred moved slice 4 ahead of the image recipe and approved a one-time
+distro package setup for this prototype. He installed Arch Linux in WSL.
+Use the [Arch instructions](../README) for the first Windows trial.
+
+- Built five pinned public source trees from the 0.8.5 delivery on Arch
+  x86_64. GCC and Clang both built the desktop. Clang reported extension
+  warnings in system GLib headers. Ubuntu 24.04 in a disposable container
+  compiled the initial desktop after supplying two missing graphics format
+  identifiers. No Ubuntu GUI or Snap trial.
+- The real nested compositor drew through llvmpipe. A headless test parent
+  supplies a keyboard and pointer. Clicking Go then Terminal opened a
+  second terminal. Tags, resizing the parent, typing four letters in the
+  local Chromium form, returning focus, closing the window and preserving
+  the parent passed. The private dock links a small adapter to start the
+  three allowed actions without a systemd user manager or login shell.
+- Missing tool, missing display, failed fetch and retry, changed source,
+  repeated installation and removal alongside unrelated files passed.
+  Some applications print disconnect diagnostics on shutdown.
+- An early clean four-job GCC rehearsal took 32.55 s for the build and
+  0.43 s for installation. Sampling RSS in the build session every 200 ms
+  saw 257 MiB at peak. The five Git pack files totaled 4,418,779 bytes.
+  These figures exclude distro packages and network overhead. The test
+  tree used 64 MiB and an install about 12 MiB. Compositor startup alone
+  measured 80 ms. Recheck everything on the laptop.
 
 ## Slice 5 — Fred's Windows trial (0.2.1)
 

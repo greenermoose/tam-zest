@@ -1,0 +1,38 @@
+W5 NESTED DESKTOP FOR WSL
+
+Date: 2026-12-16
+AI harness: Codex 0.178.0
+AI model: gpt-6.3-astra
+Continues: W4
+Transcript retained privately by the author.
+
+GUIDANCE
+
+  Fred: "Do the next work slice of Tamlinux 0.8.6. I want to see
+  Tamlinux working on Windows under WSL!"
+  Fred: "Bring forward slice 4 for WSL and defer the Linux/Mac image
+  recipe"
+  Fred: "Allow a documented one-time distro package setup for this
+  prototype, then simplify later"
+  Fred: "Implement the plan."
+  Fred: "I have installed archlinux on my Windows machine in WSL using
+  wsl.exe --install archlinux"
+  Fred: "Keep the commits local"
+
+DONE
+
+  Codex implemented the private build, launcher, demo and Linux tests.
+  Verified source pins, nested desktop, terminal, tags, Chromium form,
+  focus, close and removal. P02 records limits and measurements.
+
+FAILED
+
+  Older Ubuntu graphics headers needed two format identifiers.
+  An extra Chromium tab exposed a split profile argument. Fixed both.
+  The headless test parent needed to advertise a keyboard.
+  Clicking Terminal exposed a systemd user scope dependency. The
+  private dock now launches only the three demo actions directly.
+
+HANDOFF
+
+  Test on Windows using Arch WSL. No Windows result yet.

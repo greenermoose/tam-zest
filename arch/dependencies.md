@@ -375,3 +375,19 @@ during the trial.
 | dbus-broker-units | 37-3 | 0 | 0 | Base | Keep | Needed by dbus-units |
 | dbus-units | 37-3 | 0 | 0 | Base | Keep | Needed by systemd |
 | gcc-libs | 16.2.1+r23+gd564253eb6c8-1 | 0 | 0 | Base | Keep | Needed by base, double-conversion, flac |
+
+## Nested Linux desktop in 0.2.0
+
+The VM audit above is a reference. The WSL trial uses the current
+distribution's libraries. [Arch package list](packages) is the one-time
+setup. Git, Make, GCC and pkgconf build the pinned sources. ncurses
+provides tic for the terminal. Mesa and libglvnd supply software rendering
+and graphics interfaces. libinput is linked by tam-pane even when input
+comes from the parent compositor. The dock uses D-Bus, Wayland, GLib and
+GdkPixbuf. DejaVu supplies readable fonts and Chromium runs the local form.
+
+[pins.mk](../pins.mk) selects five public 0.8.5 commits. libtam and
+tam-atom are linked into the programs. tam-pane embeds its own Lua.
+tam-twig supplies tam-dock and tam-last supplies the terminal and terminfo.
+No bootloader, guest kernel, VM, system desktop services or Grow installation
+are involved. The test can use grim for optional screenshots.

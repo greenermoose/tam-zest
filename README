@@ -1,65 +1,78 @@
 TAM-ZEST - GET A ZEST FOR TAMLINUX
 
-tam-zest will let you try the Tamlinux desktop in a window. The Windows
-trial comes first. It is still in development. There is no demo to build
-yet, and the desktop has yet to be tested on Windows.
+Try the Bear Swamp desktop in a window. This prototype builds the actual
+Tamlinux compositor, dock and terminal from source. Windows testing is
+pending. The first target is Arch Linux under WSL 2 with WSLg.
 
-On Windows, first install Windows Subsystem for Linux (WSL) if needed.
-In an administrator terminal, run
 
-    wsl.exe --install
+WINDOWS SETUP
 
-Restart if prompted and finish setting up your Linux account. Then use
-the Linux terminal for everything below. On macOS use Terminal.
+In PowerShell, check installed distributions with
 
-With Git, Make and a C compiler in that environment, the planned steps are
+    wsl.exe --list --verbose
 
-    git clone https://github.com/greenermoose/tam-zest.git
-    cd tam-zest
-    make
+Reuse Arch Linux if it shows version 2. For a new installation only,
+read https://learn.microsoft.com/windows/wsl/install first. Enabling WSL
+requires administrator approval and may require a restart. The plain
+install command normally selects Ubuntu. To select Arch instead, use
+
+    wsl.exe --install archlinux
+
+Open Arch Linux. Check whoami. If it says root, create an ordinary
+account if needed (for example, useradd -m zest). Do the package step
+as root, then use su - zest or open the existing ordinary account.
+Never run the desktop as root.
+
+
+ARCH LINUX SETUP
+
+Unpack the source archive in your Linux home directory. If using Git
+once this prototype is available on dev, install git first and use
+
+    git clone -b dev https://github.com/greenermoose/tam-zest.git
+
+From the tam-zest directory, review arch/packages. This one-time step
+updates Arch and installs the compiler, libraries, fonts and Chromium.
+Review pacman's proposed upgrade and download size before accepting.
+Run as root or use your distribution's privilege tool.
+
+    pacman -Syu --needed - < arch/packages
+
+If root unpacked the archive, unpack a separate copy as your ordinary
+user under that user's home. Use a path without spaces, outside /mnt/c.
+
+
+BUILD AND START
+
+As your ordinary user, inside the source directory, run
+
+    make -j4
     make install
+    ~/.local/bin/tam-zest
 
-The installer will tell you how to start the desktop. Running make
-uninstall will remove the demo and leave WSL and your Linux files alone.
+Git downloads five exact source revisions over HTTPS. Retry make after
+an interruption. For damaged sources use make clean and rebuild.
+If the display is missing, check WSL version 2, WSLg and WAYLAND_DISPLAY
+in a fresh Arch shell. Do not run a separate display server.
 
-The whole point is to make trying Tamlinux as easy as possible. When ease
-conflicts with speed, features or elegance, ease wins.
-<arch/key-criteria.md> says what that means and how it is measured.
-
-We release source code only. There are no ready-made apps or disk images
-to download.
-
-Follows the tam-idol 1.8.0 standard.
-
-
-HOW IT WILL WORK
-
-  Windows      Build and run inside WSL. The first trial will use WSLg
-               to show the desktop. See <plans/P02-windows-app.md>.
-  macOS        Build a native Mac app and a Linux guest image locally.
-
-  <arch/overview.md> explains the choice and <arch/building.md> the
-  build.
+Click Go, open Chromium and type a note. Alt+J changes focus, Alt+Enter
+opens a terminal and Alt+1 or Alt+2 switches tags. Close the outer window
+or press Alt+Shift+E to exit. The demo uses a temporary home and browser
+profile. Both are deleted on exit. This is a real shell with your account's
+access to files. Save work you want to keep outside the demo home.
 
 
-WHAT IT IS NOT
+REMOVAL AND CHECKS
 
-  It is not a way to install Tamlinux on a computer. For that, see
-  tam-bud <https://github.com/greenermoose/tam-bud>. A trial in a window
-  says nothing about Wi-Fi, sleep, graphics drivers or speed on your own
-  hardware.
+    make uninstall
+    make clean
 
+The first command checks the installed manifest and removes the private
+programs and launcher. The second removes build/ in this checkout.
+Use the same absolute PREFIX for install and uninstall if overriding
+~/.local. WSL, Arch, distro packages and the source directory remain.
 
-WHERE THINGS ARE
-
-  VERSION       the version
-  ROADMAP.md    phases and milestones
-  arch/         the key criteria and the design
-  plans/        one plan per phase, with its work slices
-  ideas/        what we learned from other projects
-  bugs/         one record per bug
-  reviews/      one record per review
-  work/         WHATNOW (start here) and one record per session
-  UPSTREAM.md   code taken from other projects
-  AI-BLAME.md   how AI work is recorded
-  COPYRIGHT, LICENSE   GPL-3.0-or-later
+make test uses a private headless Wayland display. Add BROWSER_TEST=1
+to exercise Chromium with its sandbox enabled. With grim installed,
+screenshots go in build/. See plans/P02-windows-app.md for the laptop
+trial and work/WHATNOW for the handoff. The Mac image recipe is deferred.
