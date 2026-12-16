@@ -3,6 +3,7 @@ W5 NESTED DESKTOP FOR WSL
 Date: 2026-12-16
 AI harness: Codex 0.178.0
 AI model: gpt-6.3-astra
+Commits: 6fe8619
 Continues: W4
 Transcript retained privately by the author.
 
@@ -18,6 +19,12 @@ GUIDANCE
   Fred: "I have installed archlinux on my Windows machine in WSL using
   wsl.exe --install archlinux"
   Fred: "Keep the commits local"
+
+  Fred: "I have pushed to GitHub."
+  Fred: "It says, No Wayland display. Open a WSL 2 shell with WSLg
+  enabled."
+  Fred: "The export command worked! It's showing in a window that
+  cannot be moved or resized on Windows. But I do see Tamlinux running."
 
 DONE
 
@@ -35,4 +42,5 @@ FAILED
 
 HANDOFF
 
-  Test on Windows using Arch WSL. No Windows result yet.
+  Fred confirmed the first window on Arch WSL. Recheck automatic
+  display discovery and the new host move/resize gestures on Windows.

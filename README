@@ -2,7 +2,7 @@ TAM-ZEST - GET A ZEST FOR TAMLINUX
 
 Try the Bear Swamp desktop in a window. This prototype builds the actual
 Tamlinux compositor, dock and terminal from source. Windows testing is
-pending. The first target is Arch Linux under WSL 2 with WSLg.
+in progress. The first target is Arch Linux under WSL 2 with WSLg.
 
 
 WINDOWS SETUP
@@ -26,8 +26,8 @@ Never run the desktop as root.
 
 ARCH LINUX SETUP
 
-Unpack the source archive in your Linux home directory. If using Git
-once this prototype is available on dev, install git first and use
+Unpack the source archive in your Linux home directory. If using Git,
+install git first and use
 
     git clone -b dev https://github.com/greenermoose/tam-zest.git
 
@@ -54,6 +54,12 @@ Git downloads five exact source revisions over HTTPS. Retry make after
 an interruption. For damaged sources use make clean and rebuild.
 If the display is missing, check WSL version 2, WSLg and WAYLAND_DISPLAY
 in a fresh Arch shell. Do not run a separate display server.
+
+The launcher tries /mnt/wslg/runtime-dir/wayland-0 if the default
+display is missing after switching users. Drag an empty part of the
+top bar between Go and the clock to move. Drag the outer six pixels
+of an edge or corner to resize. The host decides whether to honor
+these requests. Windows verification is pending.
 
 Click Go, open Chromium and type a note. Alt+J changes focus, Alt+Enter
 opens a terminal and Alt+1 or Alt+2 switches tags. Close the outer window

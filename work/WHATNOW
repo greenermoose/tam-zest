@@ -7,13 +7,14 @@ Updated: 2026-12-16, with W5
 
 STATE
 
-  0.2.0 on dev, local only. Slice 4 passed its Linux checks. P02 has
-  the results. Fred installed Arch Linux in WSL. Windows and WSLg
-  remain unverified. The Linux/Mac image recipe (slice 3) is deferred.
+  0.2.0 on dev. Fred pushed 6fe8619 and saw the desktop on Arch WSL
+  with an explicit WSLg socket. Moving and resizing failed. Local
+  follow-up adds socket discovery and interactive move/resize.
+  The Linux/Mac image recipe (slice 3) is deferred.
 
 NEXT
 
-  1. Slice 5 in plans/P02-windows-app.md. Try the source archive on
+  1. Slice 5 in plans/P02-windows-app.md. Try the updated launcher on
      Fred's Windows 11 laptop. Follow README in Arch Linux, check
      the dock, terminal, browser, focus, resize, close and relaunch.
      Measure setup, downloads, timing and memory. Check removal.
@@ -22,7 +23,7 @@ NEXT
 
 WAITING FOR FRED
 
-  Windows trial. Keep the commits local.
+  Windows retest. Keep follow-up commits local.
 
 WATCH OUT
 

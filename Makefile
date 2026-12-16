@@ -4,6 +4,7 @@ ROOT := $(CURDIR)/build/stage
 SOURCE ?= https://github.com/greenermoose
 repos := libtam tam-atom tam-pane tam-last tam-twig
 flags := -std=c17 -Wall -Wextra -Wpedantic -O2
+window_flags := -D_POSIX_C_SOURCE=200809L -DTP_NATIVE_PRODUCTION -Ibuild/stage/include -Ibuild/src/tam-pane/include -Ibuild/src/tam-pane/src/backend
 export LIBTAM_PREFIX := $(ROOT)
 export ATOM_PREFIX := $(ROOT)
 .PHONY: all check sources desktop install test uninstall clean
@@ -25,10 +26,11 @@ $(addprefix build/src/,$(repos)): check
 
 desktop: build/desktop.stamp
 
-build/desktop.stamp: src/menu.c pins.mk src/compat/drm/drm_fourcc.h | sources
+build/desktop.stamp: src/window.c src/menu.c pins.mk src/compat/drm/drm_fourcc.h | sources
 	$(MAKE) -C build/src/libtam PREFIX=$(ROOT) install-core install-dbus install-wire install-keymap install-kms install-tam-session
 	$(MAKE) -C build/src/tam-atom PREFIX=$(ROOT) install
-	$(MAKE) -C build/src/tam-pane CFLAGS="-O2 -g -I$(CURDIR)/src/compat" all
+	$(CC) $(flags) $(window_flags) -c src/window.c -o build/window.o
+	$(MAKE) -C build/src/tam-pane -W src/main.c LDFLAGS="-Wl,--wrap=tp_nested_seat_event $(CURDIR)/build/window.o" CFLAGS="-O2 -g -I$(CURDIR)/src/compat" build/tam-pane
 	$(MAKE) -C build/src/tam-last all
 	$(MAKE) -C build/src/tam-twig -W VERSION LDFLAGS="-Wl,--wrap=tam_spawn_detached $(CURDIR)/src/menu.c" build/tam-dock
 	touch $@
@@ -66,11 +68,13 @@ uninstall:
 	@echo 'Distro packages and build/ remain. Run make clean to remove build/.'
 
 test: all
+	$(CC) $(flags) $(window_flags) tests/window.c build/stage/lib/libtam-wire.a build/stage/lib/libtam.a -o build/test-window
+	build/test-window
 	sh tests/recovery.sh
 	$(MAKE) -C build/src/tam-pane CFLAGS="-O2 -g -I$(CURDIR)/src/compat" -f ../../../tests/parent.mk ../../parent
 	@set -e; prefix=$$(mktemp -d); trap 'rm -rf "$$prefix"' EXIT; \
 	$(MAKE) copy-demo PREFIX="$$prefix"; $(MAKE) copy-demo PREFIX="$$prefix"; \
-	if env -u WAYLAND_DISPLAY "$$prefix/bin/tam-zest"; then exit 1; fi; \
+	if env WAYLAND_DISPLAY=/no/such/zest-socket "$$prefix/bin/tam-zest"; then exit 1; fi; \
 	timeout 40 sh tests/nested.sh "$$prefix/lib/tam-zest"; \
 	touch "$$prefix/bin/unrelated"; $(MAKE) uninstall PREFIX="$$prefix"; \
 	test -f "$$prefix/bin/unrelated" && test ! -e "$$prefix/lib/tam-zest" && test ! -L "$$prefix/bin/tam-zest"

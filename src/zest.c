@@ -78,7 +78,7 @@ int main(int argc, char **argv) {
            "for Terminal or Chromium. Try typing in the form.\nAlt+Enter   new "
            "terminal     Alt+B    browser\nAlt+1 / 2   switch tags      Alt+J  "
            "  next window\nAlt+W       close window     Alt+Shift+E   leave "
-           "demo\n\nThis is a real Linux shell. Demo home is temporary.\n");
+           "demo\nDrag blank top bar to move, edges to resize.\n\nThis is a real Linux shell. Demo home is temporary.\n");
       fflush(stdout);
       execl("/bin/bash", "bash", "--norc", (char *)NULL);
       return 1;
@@ -91,15 +91,16 @@ int main(int argc, char **argv) {
             "Use a normal Linux account for the desktop and Chromium.\n");
     return 1;
   }
-  if (!d || !*d)
-    goto missing;
-  const char *display =
-      *d == '/' ? d : join(base ? base : "/mnt/wslg/runtime-dir", d);
-  if (stat(display, &st) && !strcmp(d, "wayland-0") &&
-      getenv("WSL_DISTRO_NAME"))
+  const char *display = NULL;
+  if (d && *d)
+    display = *d == '/' ? d : join(base && *base ? base : "/mnt/wslg/runtime-dir", d);
+  if (!display || stat(display, &st) || !S_ISSOCK(st.st_mode)) {
+    if (d && *d && strcmp(d, "wayland-0"))
+      goto missing;
     display = "/mnt/wslg/runtime-dir/wayland-0";
-  if (stat(display, &st) || !S_ISSOCK(st.st_mode))
-    goto missing;
+    if (stat(display, &st) || !S_ISSOCK(st.st_mode))
+      goto missing;
+  }
   env("WAYLAND_DISPLAY", display);
   char *root = realpath("/proc/self/exe", NULL);
   if (!root)

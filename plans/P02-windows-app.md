@@ -1,7 +1,7 @@
 # P02 — Try Tamlinux inside WSL
 
 - **Phase:** PH02
-- **Status:** Slice 4 passed on Linux. Next is slice 5 on Windows. WSLg remains unverified.
+- **Status:** Slice 4 passed on Linux. Slice 5 is in progress. Fred saw the desktop on WSLg.
 - **Versions:** 0.2.0 to 0.2.2. This phase covers Tamlinux 0.8.6.
 
 ## Goal
@@ -85,6 +85,18 @@ approval. Record the Windows, WSL, WSLg and distribution versions.
 - Run `make uninstall` inside WSL. Check the reported leftovers and verify
   that WSL, the distribution, unrelated applications and user files remain.
   Fix failures and repeat the affected checks on Windows.
+
+### First Windows window, 2026-12-16
+
+Fred built 6fe8619 on Arch in WSL. The launcher reported no display.
+Setting WAYLAND_DISPLAY to /mnt/wslg/runtime-dir/wayland-0 opened
+Tamlinux in a window. Fred could neither move nor resize it.
+
+The follow-up tries that socket automatically and asks the parent
+compositor to move or resize the window on a left drag. Linux tests
+cover request serials, edges, corners and exclusions for Go and the
+clock. Repeat on Windows without the manual export and complete the
+remaining checks above before advancing the version.
 
 ## Slice 6 — Newcomer trial and source release (0.2.2)
 
