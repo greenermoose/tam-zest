@@ -1,0 +1,65 @@
+# tam-zest roadmap
+
+`tam-zest` is source code for native apps that let people try and test Tamlinux on Windows
+and macOS: "Get a zest for Tamlinux".
+
+- **Current version:** `0.0.1` (branch `dev`)
+- **Progress:** 0 of 3 phases done. Next is slice 1 in
+  [P01](plans/P01-guest-image.md).
+- **Versioning:** Minor versions follow the phases. Patch versions mark
+  milestones and fixes within a phase.
+
+## Phase summary
+
+| Phase | Versions | Goal | Plan | Status |
+| --- | --- | --- | --- | --- |
+| **PH01** | 0.1.x | Tamlinux starts by itself in a small virtual machine | [P01-guest-image.md](plans/P01-guest-image.md) | Planned |
+| **PH02** | 0.2.x | A newcomer tries Tamlinux on Windows (Tamlinux 0.8.6) | [P02-windows-app.md](plans/P02-windows-app.md) | Planned |
+| **PH03** | 0.3.x | A newcomer tries Tamlinux on a Mac | [P03-mac-app.md](plans/P03-mac-app.md) | Planned |
+
+## Decided
+
+All by Fred on 2026-12-16:
+
+- Ease of trying Tamlinux comes first
+  ([key criteria](arch/key-criteria.md)).
+- We release source code that builds a native app on Windows and macOS. We do
+  not plan to distribute binaries: no apps and no disk images.
+- The only requirement is a C build chain. Clone, `make` and `make install`
+  give a working demo; someone who already has a build chain is good to go
+  ([building.md](arch/building.md)).
+- Windows comes first. Tamlinux 0.8.6 does not wait for the Mac app.
+- The repository is `tam-zest` and the phrase is "Get a zest for Tamlinux".
+- Size and speed numbers stay open until we see what is possible. Shrink the
+  image by examining dependencies closely and dropping bloated ones.
+
+## Phases and milestones
+
+### Phase PH01: Guest image (0.1.x) — [P01-guest-image.md](plans/P01-guest-image.md)
+
+| Version | Milestone | Status |
+| --- | --- | --- |
+| **0.1.0** | Slice 1: the Tamlinux desktop seen in a plain virtual machine on Linux | Planned |
+| **0.1.1** | Slice 2: every package in the image justified, replaced or dropped | Planned |
+| **0.1.2** | Slice 3: a recipe builds, inside a virtual machine, an image that opens the desktop by itself | Planned |
+
+### Phase PH02: Windows app (0.2.x) — [P02-windows-app.md](plans/P02-windows-app.md)
+
+| Version | Milestone | Status |
+| --- | --- | --- |
+| **0.2.0** | Slice 4: app, `make` and `make install` for Windows written and tested from Linux | Planned |
+| **0.2.1** | Slice 5: trial on Fred's Windows 11 laptop | Planned |
+| **0.2.2** | Slice 6: newcomer trial, ready for source release | Planned |
+
+### Phase PH03: Mac app (0.3.x) — [P03-mac-app.md](plans/P03-mac-app.md)
+
+| Version | Milestone | Status |
+| --- | --- | --- |
+| **0.3.0** | Slice 7: first window on a Mac with `make` and `make install`; one app or two settled | Planned |
+| **0.3.1** | Slice 8: Tamlinux and its image on ARM64 | Planned |
+| **0.3.2** | Slice 9: Mac trial, newcomer trial, ready for source release | Planned |
+
+## How a milestone is done
+
+Its slice's checks pass, Fred tries it where the plan says so, and `VERSION`,
+the phase plan and this file change together.

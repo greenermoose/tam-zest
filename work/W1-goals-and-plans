@@ -1,0 +1,54 @@
+W1 GOALS AND PLANS
+
+Date: 2026-12-16
+AI harness: Claude Code 2.1.349
+AI model: claude-opus-5-5
+
+GUIDANCE
+
+  Fred: "Write up the goals, especially the key criteria that the whole
+  point of the Windows and MacOS installers are to make it as easy as
+  possible to try Tamlinux, and the plans."
+
+  Fred: "1 Windows can come first
+  2 Security warnings are fine; I'll look into accounts, but I won't
+  necessarily sign up
+  3 Yes, create a new repo called tam-zest for the apps, and use the
+  phrase "Get a zest for Tamlinux" for the apps that let you try and test
+  Tamlinux on your Windows or MacOS machines
+  4 hold
+  5 let's wait and see what we can do. I'm hoping we can pare down the
+  size as much as possible by closely examining dependencies and
+  jettisoning ones that are bloated"
+
+  Fred: "Follow the tam-idol standard."
+
+  Fred: "Make it so you if you have a build system set up on your Windows
+  or MacOS machine, you can make and then make install the native app on
+  your system from tam-zest and get a working Tamlinux demo."
+
+  Fred: "We are not planning to distribute binaries. We are releasing
+  source code than can build a native app on Windows and MacOS."
+
+  Fred: "All a user should need to do is clone our tam-zest repo and then
+  install whatever build chain is necessary to compile and run C
+  programs." "If they already have a build chain, they should be good to
+  go."
+
+DONE
+
+  - Planned make and make install on Windows and macOS
+    (arch/building.md). This replaced the first draft's downloadable app
+    and image, so signing and hosting no longer matter.
+  - Started the repository from the tam-idol 1.8.0 standard.
+  - Moved the key criteria, design and work slices here from plan P36 in
+    tamlinux. Put Windows first and added a slice for shrinking the image.
+
+FAILED
+
+  Nothing was built or run. The numbers in the key criteria are working
+  targets, not measurements.
+
+HANDOFF
+
+  Start at slice 1 in plans/P01-guest-image.md.

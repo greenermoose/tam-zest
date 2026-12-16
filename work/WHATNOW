@@ -1,0 +1,50 @@
+WHATNOW
+
+What tam-zest is doing now and what comes next. Read this first; revise
+it at the end of every session (work/README-work).
+
+Updated: 2026-12-16, with W1
+
+STATE
+
+  Version 0.0.1 on dev. Goals, design and plans only; no code yet.
+  We release source code only. With nothing but a C build chain, a user
+  clones this repository, runs make and make install, and opens the app.
+  The Linux image is built on their computer too.
+  This repository owns the app work for Tamlinux 0.8.6. Windows comes
+  first, and 0.8.6 does not wait for the Mac app.
+
+NEXT
+
+  "Do the next work slice for Tamlinux 0.8.6" means item 1.
+
+  1. Slice 1 in plans/P01-guest-image.md: see the Tamlinux desktop in a
+     VM on the Linux development computer. It has the steps and the
+     finish line. It needs no root, package installs or Fred. Read
+     arch/key-criteria.md first: ease of use decides every choice.
+  2. Slice 2 in the same plan: examine every dependency and make the
+     image small.
+  3. Slice 3 in the same plan: the recipe that make runs to build the
+     image on any computer.
+  4. Slice 4 in plans/P02-windows-app.md: the Windows app.
+
+  When a slice ends, mark it done in its plan, write its result there,
+  update VERSION and ROADMAP.md, and move this list on.
+
+WAITING FOR FRED
+
+  Nothing before slice 5, the trial on his Windows laptop.
+
+WATCH OUT
+
+  Everything must build on Windows and macOS themselves with make and
+  make install, needing only a C build chain (arch/building.md). Write
+  what runs there in C. Never ask the user to install QEMU, Python or
+  Lua.
+  Keep VM disks and downloads out of Git.
+  Never start, stop or restart the desktop of the computer you work on.
+  Do not edit tamlinux, tam-bud or another repository from a slice here
+  without claiming it. Leave VERSION and components.lock in tamlinux
+  alone until Fred asks for the 0.8.6 candidate.
+  Never publish an app or disk image. A source release needs Fred's
+  Release word.

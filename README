@@ -1,0 +1,57 @@
+TAM-ZEST - GET A ZEST FOR TAMLINUX
+
+tam-zest is source code for native apps that let you try and test Tamlinux
+on your Windows or macOS computer. All you need is a build chain that can
+compile and run C programs. Clone this repository, then run
+
+    make
+    make install
+
+then open the app and see the Tamlinux desktop in a window. Your own
+system stays as it is, and make uninstall removes the demo.
+
+The whole point is to make trying Tamlinux as easy as possible. When ease
+conflicts with speed, features or elegance, ease wins.
+<arch/key-criteria.md> says what that means and how it is measured.
+
+Status: planned. There is nothing to build yet. Windows comes first, then
+macOS.
+
+We release source code only. There are no ready-made apps or disk images
+to download.
+
+Follows the tam-idol 1.8.0 standard.
+
+
+HOW IT WILL WORK
+
+  The app      a small native program for Windows or macOS that starts,
+               shows and stops the demo
+  The image    a disk with Arch Linux and Tamlinux, which make builds on
+               your computer and the app runs in a virtual machine
+
+  <arch/overview.md> explains the choice and <arch/building.md> the
+  build.
+
+
+WHAT IT IS NOT
+
+  It is not a way to install Tamlinux on a computer. For that, see
+  tam-bud <https://github.com/greenermoose/tam-bud>. A trial in a window
+  says nothing about Wi-Fi, sleep, graphics drivers or speed on your own
+  hardware.
+
+
+WHERE THINGS ARE
+
+  VERSION       the version
+  ROADMAP.md    phases and milestones
+  arch/         the key criteria and the design
+  plans/        one plan per phase, with its work slices
+  ideas/        what we learned from other projects
+  bugs/         one record per bug
+  reviews/      one record per review
+  work/         WHATNOW (start here) and one record per session
+  UPSTREAM.md   code taken from other projects
+  AI-BLAME.md   how AI work is recorded
+  COPYRIGHT, LICENSE   GPL-3.0-or-later
