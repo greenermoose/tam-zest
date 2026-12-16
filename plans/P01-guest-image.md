@@ -215,7 +215,7 @@ base-devel, which brought in debugedit, gdb, Python and Boost.
 
 ## Slice 3 — Image recipe (0.1.2, open)
 
-Write the recipe that `make` will run on every computer
+Write the guest recipe for Linux testing and the Mac app
 ([building.md](../arch/building.md)). It starts the official Arch image in a VM,
 builds the slice 2 image inside it from pinned public sources, and needs no
 root on the host. Keep the part that runs on the host small and portable,

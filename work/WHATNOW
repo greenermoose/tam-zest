@@ -3,7 +3,7 @@ WHATNOW
 What tam-zest is doing now and what comes next. Read this first; revise
 it at the end of every session (work/README-work).
 
-Updated: 2026-12-16, with W3
+Updated: 2026-12-16, with W4
 
 STATE
 
@@ -11,7 +11,8 @@ STATE
   with virtio-vga and llvmpipe. P01 has sizes and checks. See
   arch/dependencies.md for package decisions. No app or recipe yet.
   We release source only. On Windows install WSL before cloning and
-  build inside Linux. The VM is a reference for WSL and the basis
+  build and run inside WSL. W4 sets out the desktop trial in P02.
+  The VM is a reference for WSL and the basis
   for the Mac app. Windows compatibility is untested. Windows comes
   first, and 0.8.6 does not wait for the Mac app.
 

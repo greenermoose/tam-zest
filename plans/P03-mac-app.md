@@ -1,7 +1,7 @@
 # P03 — Mac app
 
 - **Phase:** PH03
-- **Status:** Not started. Comes after the Windows app.
+- **Status:** Not started. Follows the WSL trial.
 - **Versions:** 0.3.0 to 0.3.2. No Tamlinux version is assigned yet.
 
 ## Goal
@@ -34,12 +34,15 @@ compiling; judge speed only on the Mac.
 
 ## Slice 9 — Mac trial and source release (0.3.2, open; needs Fred)
 
-Repeat slices 5 and 6 on the Mac.
+Repeat the desktop checks and unaided newcomer trial on macOS.
 
 ## Acceptance
 
-As for the [Windows app](P02-windows-app.md#acceptance), measured on an Apple
-silicon Mac. Intel Mac support is either tested or stated as untested.
+On Apple silicon, build and install from a fresh clone with only the README.
+Verify desktop input, shutdown, relaunch and removal. Measure each
+[key criterion](../arch/key-criteria.md) and bring any miss to Fred.
+A newcomer must complete the trial without help. State whether Intel
+Mac support has been tested.
 
 ## Dependencies
 

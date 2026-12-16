@@ -1,35 +1,23 @@
 # Overview
 
-Planned design. Nothing is built yet.
-
-## The parts
-
-- **Guest image:** a disk holding Arch Linux and Tamlinux that signs in by
-  itself and opens the desktop. `make` builds it on the user's computer from
-  pinned public sources ([building.md](building.md)).
-- **App:** one per host system, built from source. It checks the computer,
-  runs the image in a virtual machine (VM) and shows the window.
-
-We publish source code only: no app and no image.
-
-## Why a virtual machine
-
-Tamlinux needs a Linux kernel and a screen it controls. A VM supplies both.
-Containers on Windows and macOS also need a hidden VM, then take the screen
-away. The
-[Podman instructions](https://github.com/greenermoose/tam-bud/blob/dev/docs/install-help.txt)
-remain for people who want only the command-line programs. They need a
-separate container program and do not show the desktop, so they fail
-criterion 9.
+We distribute source only. The two trials share Tamlinux sources and
+[acceptance criteria](key-criteria.md). Their display and startup paths
+differ.
 
 ## Windows
 
-Use QEMU with the
-[Windows Hypervisor Platform](https://www.qemu.org/docs/master/system/whpx.html)
-accelerator, fetched and checked by `make` so
-that nobody installs it; [building.md](building.md) lists the alternatives.
-That Windows feature must be turned on first, which causes the administrator
-prompt and restart. Unconfirmed: that Windows 11 Home offers it.
+Install Windows Subsystem for Linux before cloning. Build and run the
+desktop inside the Linux distribution. First try a nested `tam-pane`
+window on WSLg, with the dock and applications connected to that
+compositor. [P02](../plans/P02-windows-app.md) tests input, focus and
+shutdown on Windows. This design is unverified.
+
+## Guest image
+
+[P01](../plans/P01-guest-image.md) uses an Arch Linux virtual machine
+to check the desktop and identify its dependencies. The Mac app will
+boot a guest image built locally from pinned sources. The Windows
+trial reuses the dependency work and runs directly inside WSL.
 
 ## macOS
 
@@ -41,7 +29,7 @@ Apple publishes a
 from macOS 13. Unproved: how fast `tam-pane` feels there without 3D
 acceleration.
 
-Intel Macs can use the same x86_64 image as Windows. Apple silicon needs an
+Intel Macs can use the x86_64 image from P01. Apple silicon needs an
 ARM64 image. Tamlinux supports only x86_64 today, and Arch Linux has no
 official ARM64 release; Arch Linux ARM is a separate project.
 

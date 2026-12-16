@@ -1,0 +1,32 @@
+W4 WINDOWS TRIAL INSIDE WSL
+
+Date: 2026-12-16
+AI harness: Codex 0.178.0
+AI model: gpt-6.3-astra
+Transcript retained privately by the author.
+
+GUIDANCE
+
+  Fred: "wsl is an acceptable solution for Windows. Note this decision. We
+    can have users run wsl.exe --install on their Windows machine before
+    they git clone and build Tamlinux. I don't think we need to write a
+    native Windows app for people to try Tamlinux. Instead, the install
+    pathway for Windows will require them to first install Windows Subsystem
+    for Linux. I can test Tamlinux under that subsystem on my Windows
+    machine."
+  Fred: "Update the tam-zest implementation plan. tam-zest will ensure that
+    Tamlinux works under the Windows Subsystem for Linux."
+
+DONE
+
+  - Revised P02 and supporting documents. WSL is required. WSLg is
+    the first display path to try. Checked local links and the diff.
+
+FAILED
+
+  Nothing. Windows compatibility remains untested.
+
+HANDOFF
+
+  Keep the Linux VM as a reference. Verify the actual desktop inside
+  WSL on Windows before claiming support.

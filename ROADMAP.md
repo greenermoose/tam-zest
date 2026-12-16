@@ -26,8 +26,8 @@ All by Fred on 2026-12-16:
 - Windows users install WSL before cloning. macOS gets a native app. Tamlinux
   is a source-code-only-installs project: no binaries, no disk images, and
   nothing in the Apple or Microsoft stores.
-- The only requirement is a C build chain. Clone, `make` and `make install`
-  give a working demo; someone who already has a build chain is good to go
+- Use a C build chain inside WSL or on macOS. After setup, clone the
+  source and run `make` and `make install` in that environment
   ([building.md](arch/building.md)).
 - The source must compile and run on a wide variety of computers and
   rootstocks ([portable source](arch/building.md#portable-source)). GitLab

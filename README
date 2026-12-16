@@ -1,21 +1,30 @@
 TAM-ZEST - GET A ZEST FOR TAMLINUX
 
-tam-zest is source code for native apps that let you try and test Tamlinux
-on your Windows or macOS computer. All you need is a build chain that can
-compile and run C programs. Clone this repository, then run
+tam-zest will let you try the Tamlinux desktop in a window. The Windows
+trial comes first. It is still in development. There is no demo to build
+yet, and the desktop has yet to be tested on Windows.
 
+On Windows, first install Windows Subsystem for Linux (WSL) if needed.
+In an administrator terminal, run
+
+    wsl.exe --install
+
+Restart if prompted and finish setting up your Linux account. Then use
+the Linux terminal for everything below. On macOS use Terminal.
+
+With Git, Make and a C compiler in that environment, the planned steps are
+
+    git clone https://github.com/greenermoose/tam-zest.git
+    cd tam-zest
     make
     make install
 
-then open the app and see the Tamlinux desktop in a window. Your own
-system stays as it is, and make uninstall removes the demo.
+The installer will tell you how to start the desktop. Running make
+uninstall will remove the demo and leave WSL and your Linux files alone.
 
 The whole point is to make trying Tamlinux as easy as possible. When ease
 conflicts with speed, features or elegance, ease wins.
 <arch/key-criteria.md> says what that means and how it is measured.
-
-Status: planned. There is nothing to build yet. Windows comes first, then
-macOS.
 
 We release source code only. There are no ready-made apps or disk images
 to download.
@@ -25,10 +34,9 @@ Follows the tam-idol 1.8.0 standard.
 
 HOW IT WILL WORK
 
-  The app      a small native program for Windows or macOS that starts,
-               shows and stops the demo
-  The image    a disk with Arch Linux and Tamlinux, which make builds on
-               your computer and the app runs in a virtual machine
+  Windows      Build and run inside WSL. The first trial will use WSLg
+               to show the desktop. See <plans/P02-windows-app.md>.
+  macOS        Build a native Mac app and a Linux guest image locally.
 
   <arch/overview.md> explains the choice and <arch/building.md> the
   build.
