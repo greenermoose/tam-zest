@@ -1,60 +1,107 @@
-# P03 — Mac app
+# P03 — Try Tamlinux on macOS
 
-- **Phase:** PH03
-- **Status:** Not started. Follows the WSL trial.
-- **Versions:** 0.3.0 to 0.3.2. No Tamlinux version is assigned yet.
+- **Phase** PH03, planned. Current tam-zest version 0.2.0 on dev.
+- **Milestones** 0.3.0 through 0.3.4. No Tamlinux version assigned.
 
 ## Goal
 
-Someone with a C build chain on a Mac clones the repository, runs `make` and `make install`, opens the
-app and sees Tamlinux. We publish the source, not the app.
+A newcomer clones tam-zest, runs `make` and `make install`, opens a native
+Mac app and tries the real Tamlinux desktop in a window. We distribute
+source only. The Mac builds the app and its Linux guest locally.
 
-## Slice 7 — First window (0.3.0, open; needs Fred's Mac)
+On 2026-12-17 Fred chose the desktop, dock, terminal and Chromium as the
+first working demo. [Full ARM64 support](P04-arm64.md) proceeds separately.
+Windows feasibility is accepted. Its remaining trials can wait.
 
-Build the app in C and Objective-C with Apple's Virtualization framework on an M1 MacBook Pro with
-16 GB of memory and macOS 27. Any stock ARM64 Linux image will do to prove the
-window, keyboard, pointer and scaling. Build and install it with `make` and
-`make install`, as [building.md](../arch/building.md) says, with no developer
-account.
+## Slice 7 — First Mac window (0.3.0)
 
-Because `make` builds for the Mac it runs on, one source should serve Intel
-and Apple silicon. Settle whether it can. Keep two only if one cannot meet
-the [key criteria](../arch/key-criteria.md). Call Intel untested until an Intel
-Mac running macOS 13 or later is found. An agent can write the code and build
-script without the Mac, but must not claim that it works.
+1. On Fred's M1 MacBook Pro (16 GB), verify the architecture, macOS version
+   (expected 27) and Command Line Tools. Check that a locally signed app
+   with the [virtualization entitlement](https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.security.virtualization)
+   can start a VM without a developer account. Apple's
+   [GUI Linux sample](https://developer.apple.com/documentation/virtualization/running-gui-linux-in-a-virtual-machine-on-a-mac)
+   is a reference. Test the account-free build directly.
+2. Add a Darwin build path using C17 and Objective-C for AppKit and
+   Virtualization. Keep the Linux build and tests intact. Build one
+   source tree for the host CPU. Use a verified stock ARM64 Linux guest
+   for this trial. Development builds may use `make IMAGE=<file>`.
+3. Follow the [build contract](../arch/building.md). Install the app in
+   `~/Applications` as the current user and honor `PREFIX`. Open it from
+   Finder, type, click, scroll, resize and check Retina text and pointer
+   alignment. Close the window, confirm the VM stops, then reopen it.
 
-## Slice 8 — Tamlinux on ARM64 (0.3.1, open)
+**Done when** Fred can repeat those checks on the Mac. Record the toolchain,
+prompts and results. If signing or graphics blocks the trial, document the
+failure and evaluate QEMU against the same setup criteria before proceeding.
+Keep Intel untested until the same checks pass on an Intel Mac with macOS
+13 or later. Split sources only if measurements show one cannot meet the
+[criteria](../arch/key-criteria.md).
 
-Choose an ARM64 base and record why. Build every component in the `tamlinux`
-repository's `components.lock` there, starting with `libtam` and `tam-pane`,
-and list each failure. Grow in `tam-bud` and `rootstocks.json` in `tamlinux`
-must accept the new architecture. Then make the slice 3 recipe work
-for ARM64. Split this slice by component group. Emulation is fine for
-compiling; judge speed only on the Mac.
+## Slice 8 — First Tamlinux desktop (0.3.1)
 
-## Slice 9 — Mac trial and source release (0.3.2, open; needs Fred)
+- Evaluate Arch Linux ARM first. Check boot, graphics, input, toolchain
+  and sandboxed Chromium availability. Record the base, verification
+  method, package versions, sizes and any blockers in the
+  [dependency audit](../arch/dependencies.md). Justify any alternative.
+- Start from [the five demo pins](../pins.mk). Build libtam and tam-atom,
+  then tam-pane, tam-last and tam-twig's tam-dock. Record failures by
+  component. Include the fonts, terminfo and session services they need.
+- Start tam-pane on the guest's virtual display and input devices with
+  software rendering. The WSL launcher expects a parent Wayland server.
+  Reuse the demo layout and menu without that assumption.
 
-Repeat the desktop checks and unaided newcomer trial on macOS.
+**Done when** Fred sees the dock, types in a terminal, opens a second
+terminal on tag 2 and returns to tag 1 by clicking. Check Meta shortcuts
+and record which macOS intercepts. Launch sandboxed Chromium to a normal
+new tab, browse and return to the terminal. Use the local form only in
+tests. A manually prepared guest is sufficient here. Measure interaction
+on the Mac before considering accelerated graphics.
 
-## Acceptance
+## Slice 9 — Automatic guest build (0.3.2)
 
-On Apple silicon, build and install from a fresh clone with only the README.
-Verify desktop input, shutdown, relaunch and removal. Measure each
-[key criterion](../arch/key-criteria.md) and bring any miss to Fred.
-A newcomer must complete the trial without help. State whether Intel
-Mac support has been tested.
+Take up the [P01 recipe](P01-guest-image.md#slice-3--image-recipe)
+for the ARM64 base chosen in slice 8. Plain `make` checks prerequisites,
+reports download sizes and progress, verifies inputs and builds pinned
+public sources inside a disposable VM. Keep completed steps across retries.
+Record versions and sizes in the guest manifest. Start an ordinary demo
+account, desktop and short tour automatically. Generate machine identity
+on first boot. Enable no SSH server, host folder shares or inbound listeners.
 
-## Dependencies
+**Done when** two clean builds with a 4 GB guest each reach the desktop
+unattended after install and launch. Automate boot and browser typing
+checks under `make test`. Interrupt a download and retry. Check missing
+tools and invalid images give a useful next step. Verify custom prefixes,
+repeat install, manifest-based uninstall and cleanup. Preserve unrelated
+files. Repeat Linux regression checks on a private display.
 
-Apple's Virtualization framework if it passes slice 7, otherwise QEMU.
+## Slice 10 — Fred's Mac trial (0.3.3)
 
-## Risks
+From a fresh clone, repeat slices 7–9 using the README. Test keyboard
+focus across Mac and guest apps, Meta, clickable tags, resizing, shutdown
+from the guest and window close, quick relaunch and removal. Check for
+leftover processes and files. Leave host settings and personal files alone.
 
-- **ARM64 is a port** of every component and may take long.
-- **Apple may limit the Virtualization framework to apps signed with an
-  account.** Check this first in slice 7, using an app signed locally.
+**Done when** Fred reviews the experience and the results against
+[all twelve criteria](../arch/key-criteria.md). Measure setup prompts,
+build time, bytes fetched, disk use, launch time, peak memory and idle CPU.
+Aim for 20 minutes to desktop at 50 Mbit/s, 30 seconds to relaunch,
+under 1.5 GB fetched and operation on an 8 GB Mac. Record misses and
+untested hardware explicitly. A 16 GB trial alone cannot verify 8 GB.
 
-## Open points
+## Slice 11 — Newcomer trial (0.3.4)
 
-- One Mac source or two. Slice 7 settles it.
-- Which Tamlinux version carries the Mac app. Fred decides.
+Give a newcomer only the repository link. Observe setup, build, launch,
+tour, terminal, browsing, tag switching, exit and removal. Record where
+help was needed, fix the instructions or behavior and repeat unaided.
+
+**Done when** a newcomer completes the trial independently, Fred accepts
+any remaining misses and the README states exactly which Macs were tested.
+This establishes readiness for a source release. Publication is separate.
+
+## Dependencies, risks and open points
+
+Use the Mac system frameworks and C toolchain. Keep distro tools in the
+guest. No extra host package manager, VM installer or developer account
+should be needed. Track blockers in bugs/ and link them here. The largest
+unknowns are local signing, ARM64 packages and software rendering speed.
+Fred decides which Tamlinux version carries the Mac app.

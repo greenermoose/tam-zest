@@ -391,3 +391,11 @@ tam-atom are linked into the programs. tam-pane embeds its own Lua.
 tam-twig supplies tam-dock and tam-last supplies the terminal and terminfo.
 No bootloader, guest kernel, VM, system desktop services or Grow installation
 are involved. The test can use grim for optional screenshots.
+
+## Planned Mac trial
+
+[P03](../plans/P03-mac-app.md) will test Apple's Command Line Tools,
+AppKit and Virtualization with a stock ARM64 guest. Recheck the five
+demo pins, guest kernel, virtual graphics and input, fonts and Chromium
+on the selected ARM64 base. Record measured package versions and sizes
+separately from the x86_64 figures above. No Mac results yet.

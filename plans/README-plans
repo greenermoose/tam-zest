@@ -42,4 +42,7 @@ IN THIS REPOSITORY
   PH02 / P02-windows-app.md   Tamlinux inside WSL for Tamlinux 0.8.6
   PH03 / P03-mac-app.md       The Mac app, after Windows
 
-  Work slices are numbered once across the three plans.
+  P04-arm64.md         Full ARM64 support, independent of PH03
+
+  Work slices are numbered once across the phase plans.
+  P04 uses A1 through A4 for its separate milestones.

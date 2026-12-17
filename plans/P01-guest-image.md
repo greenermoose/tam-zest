@@ -2,7 +2,7 @@
 
 - **Phase:** PH01
 - **Status:** Deferred after 0.1.1. Fred moved the WSL trial ahead of slice 3 on 2026-12-16.
-- **Versions:** 0.1.0 and 0.1.1, recipe version deferred
+- **Versions:** 0.1.0 and 0.1.1, ARM64 recipe scheduled in PH03 0.3.2
 
 ## Goal
 
@@ -163,7 +163,7 @@ Empty the package cache explicitly. The noninteractive double-clean
 left the archives behind. Preserve the installed Grow stage. After each
 step Grow verification passed, both terminals remained usable, typing
 `tam --version` returned 0.8.5, clicking Go opened the menu and switching
-to tag 2 and back hid and restored both windows. The tour starts in slice 3.
+to tag 2 and back hid and restored both windows. The tour starts with the image recipe.
 
 After trimming free blocks and powering off, converting with
 `qemu-img convert -c -O qcow2` produced a standalone 1,157,300,224-byte
@@ -210,13 +210,17 @@ three browser checks (default, package and executable).
 
 **Decision on 2026-12-16.** Fred wants Chromium in the Tamlinux experience
 because it shows that people can do real work. Keep it in the guest.
-Slice 2 checked its installation. Slice 3 should exercise the browser.
+Slice 2 checked its installation. The image recipe should exercise the browser.
 
 For [P35](https://github.com/greenermoose/tamlinux/blob/dev/plans/P35-dependency-shrink.md),
 test whether the compiler prerequisites alone can replace
 base-devel, which brought in debugedit, gdb, Python and Boost.
 
-## Slice 3 — Image recipe (deferred, renumber before resuming)
+## Slice 3 — Image recipe
+
+On 2026-12-17 the ARM64 recipe moved to [P03 slice 9](P03-mac-app.md#slice-9--automatic-guest-build-032).
+Track that work under 0.3.2. The original x86_64 recipe below remains
+deferred. Use the base selected in P03 slice 8 on Apple silicon.
 
 Write the guest recipe for Linux testing and the Mac app
 ([building.md](../arch/building.md)). It starts the official Arch image in a VM,

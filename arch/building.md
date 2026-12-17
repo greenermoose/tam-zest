@@ -35,16 +35,18 @@ Windows trial and [P03](../plans/P03-mac-app.md) for the Mac trial.
 
 ## Building the guest image for macOS
 
-On the Mac, `make` starts the official Arch Linux image in a VM and
-runs the image recipe inside it. The recipe fetches pinned public Tamlinux
-sources and Arch packages, builds, removes what the demo does not need, and
+From 0.3.2, `make` will start a VM with a verified base matching the Mac
+processor. Use the official Arch image for x86_64 trials. Evaluate Arch
+Linux ARM separately for Apple silicon in slice 8. The recipe fetches
+pinned public Tamlinux sources and distro packages inside the VM,
+builds the desktop, removes what the demo does not need, and
 saves a compact image. Nothing in it comes from us ready-made.
 
 `make IMAGE=<file>` reuses an image built earlier. It is for development and
 tests, and is not a supported way to get Tamlinux.
 
-On Apple silicon this needs the ARM64 work in
-[P03](../plans/P03-mac-app.md) first.
+The first two [Mac milestones](../plans/P03-mac-app.md) allow a stock
+or manually prepared guest while the automatic build is pending.
 
 ## Build tools
 

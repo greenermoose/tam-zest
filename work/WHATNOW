@@ -1,24 +1,25 @@
 WHATNOW
 
-What tam-zest is doing now and what comes next. Read this first; revise
-it at the end of every session (work/README-work).
+Read this first. Revise it at the end of each session (work/README-work).
 
-Updated: 2026-12-17, with W6
+Updated: 2026-12-17, with W7
 
 STATE
 
-  0.2.0 on dev. Fred accepted Windows feasibility on 2026-12-17.
-  The desktop, Terminal and Chromium ran under Arch WSLg. Meta failed.
-  Clickable tags and normal Chromium startup passed on Linux (dd45b38).
-  Remaining Windows checks and the image recipe are deferred. See P02.
+  0.2.0 on dev. Fred accepted Windows feasibility in W6. Meta failed
+  under WSLg. Clickable tags passed on Linux. See P02 for deferred checks.
+  W7 planned the Mac demo through 0.3.4. No Mac code or results yet.
+  P04 tracks full ARM64 support independently of the demo.
 
 NEXT
 
-  1. Start plans/P03-mac-app.md slice 7 on Fred's Mac. Check access,
-     architecture and build tools. Use Apple's Virtualization framework
-     with a stock ARM64 Linux guest for the first window.
-  2. Verify make, make install, keyboard, pointer and scaling on macOS.
-     Leave the Tamlinux ARM64 guest build for slice 8.
+  1. Start plans/P03-mac-app.md slice 7 on Fred's M1 Mac. Verify the
+     OS, CPU and build tools. Check that a locally signed app can start
+     a VM with Apple's Virtualization framework without an account.
+  2. Build and install a native window for a stock ARM64 Linux guest.
+     Verify keyboard, pointer, Retina scaling, close and relaunch.
+  3. Record Mac results in P03. The desktop follows in slice 8 and
+     the automatic guest recipe in slice 9.
 
 WAITING FOR FRED
 
@@ -26,7 +27,6 @@ WAITING FOR FRED
 
 WATCH OUT
 
-  The prototype needs a one-time distro package setup. Work as an
-  ordinary user after setup. Do not disable Chromium's sandbox.
-  Never restart the host desktop. Use only private displays for tests.
-  Leave the product pins and stages alone. Publish no images or apps.
+  Preserve the Windows install and Chromium sandbox. Use private test
+  displays. Never restart the host desktop. Leave product pins and
+  stages alone. Publish no images or apps.

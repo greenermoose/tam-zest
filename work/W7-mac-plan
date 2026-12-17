@@ -1,0 +1,35 @@
+W7 MAC DEMO AND ARM64 PLANS
+
+Date: 2026-12-17
+AI harness: Codex 0.178.0
+AI model: gpt-6.3-astra
+Commits: With this record
+Continues: W6
+
+GUIDANCE
+
+  Fred: "Create a plan for Tamlinux on MacOS. This should be done in the
+  tam-zest repo. Create a plan and milestones there."
+
+  Fred: "A working desktop, dock, terminal and Chromium first, with full
+  ARM64 coverage tracked separately"
+
+  Fred: "I just need you to write up these plans and milestones in the
+  tam-zest repo. Other sessions will implement."
+
+  Fred: "Plan accepted. Proceed."
+
+DONE
+
+  Expanded P03 to five milestones and separated P04 from the demo.
+  Aligned the roadmap, guest recipe and build notes. Checked links,
+  milestone numbering and whitespace. No builds or Mac trials.
+
+FAILED
+
+  Nothing.
+
+HANDOFF
+
+  Start with local signing and a stock guest on the M1 Mac.
+  See WHATNOW and P03 slice 7.

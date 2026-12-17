@@ -30,9 +30,12 @@ Apple publishes a
 from macOS 13. Unproved: how fast `tam-pane` feels there without 3D
 acceleration.
 
-Intel Macs can use the x86_64 image from P01. Apple silicon needs an
+Plan one source tree for both CPUs. Intel Mac trials can start from the
+x86_64 work in P01. Intel remains untested. Apple silicon needs an
 ARM64 image. Tamlinux supports only x86_64 today, and Arch Linux has no
 official ARM64 release; Arch Linux ARM is a separate project.
+[P03](../plans/P03-mac-app.md) starts with the five demo components.
+[P04](../plans/P04-arm64.md) tracks the complete port independently.
 
 ## Graphics
 

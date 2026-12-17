@@ -6,7 +6,7 @@ and in a native app on macOS: "Get a zest for Tamlinux".
 - **Current version:** `0.2.0` (branch `dev`)
 - **Progress:** Windows feasibility accepted on 2026-12-17. Next is
   [P03 slice 7](plans/P03-mac-app.md), the first native Mac window.
-  The guest image recipe remains deferred.
+  The Mac guest recipe follows the first desktop in slice 9.
 - **Versioning:** Minor versions follow the phases. Patch versions mark
   milestones and fixes within a phase.
 
@@ -46,7 +46,7 @@ All by Fred on 2026-12-16:
 | --- | --- | --- |
 | **0.1.0** | Slice 1: the Tamlinux desktop seen in a plain virtual machine on Linux | Done |
 | **0.1.1** | Slice 2: every package in the image justified, replaced or dropped | Done |
-| **TBD** | Slice 3: a recipe builds, inside a virtual machine, an image that opens the desktop by itself | Planned |
+| **Deferred** | Slice 3 — Original x86_64 image recipe | ARM64 work moved to PH03 slice 9 |
 
 ### Phase PH02: Windows trial inside WSL (0.2.x) — [P02-windows-app.md](plans/P02-windows-app.md)
 
@@ -60,9 +60,18 @@ All by Fred on 2026-12-16:
 
 | Version | Milestone | Status |
 | --- | --- | --- |
-| **0.3.0** | Slice 7: first window on a Mac with `make` and `make install`; one app or two settled | Planned |
-| **0.3.1** | Slice 8: Tamlinux and its image on ARM64 | Planned |
-| **0.3.2** | Slice 9: Mac trial, newcomer trial, ready for source release | Deferred |
+| **0.3.0** | Slice 7 — Open a stock ARM64 Linux guest in a locally built Mac window without a developer account | Planned |
+| **0.3.1** | Slice 8 — Use the Tamlinux desktop, dock, terminal and Chromium on Apple silicon | Planned |
+| **0.3.2** | Slice 9 — Build the guest automatically and reach the desktop unattended | Planned |
+| **0.3.3** | Slice 10 — Fred verifies the Mac experience, resource use and removal | Planned |
+| **0.3.4** | Slice 11 — A newcomer completes the README unaided, ready for source release | Planned |
+
+### Supporting plan — [P04, full ARM64 support](plans/P04-arm64.md)
+
+Planned separately on 2026-12-17. Audit every locked component (A1),
+build and test them (A2), verify Grow and rootstock selection (A3),
+then verify a complete source installation (A4). No version assigned.
+The Mac demo can proceed independently.
 
 ## How a milestone is done
 
