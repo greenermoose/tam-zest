@@ -201,7 +201,7 @@ during the trial.
 | wayland | 1.26.0-1 | 153145 | 897135 | Desktop | Keep | scanner and client libraries |
 | libvorbis | 1.3.7-4 | 186353 | 874147 | Desktop | Keep | Needed by libsndfile |
 | device-mapper | 2.03.44-1 | 0 | 873603 | Base | Keep | Needed by cryptsetup, grub |
-| luajit | 2.1.1795877850+b82d612-1 | 350482 | 872067 | Bootstrap | Keep | runs tam and desktop scripts |
+| luajit | 2.1.1795877850+b82d612-1 | 350482 | 872067 | Bootstrap | Drop | Retired under Plan 73; replaced by `lua` (Lua 5.5) |
 | libinput | 1.33.0-1 | 245209 | 862793 | Desktop | Keep | keyboard and mouse |
 | libxslt | 1.1.45-5 | 219745 | 829989 | Desktop | Keep | Needed by chromium |
 | libcups | 2:2.4.21-1 | 291672 | 828340 | Desktop | Keep | Needed by chromium, gtk3 |
