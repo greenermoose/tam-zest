@@ -1,6 +1,6 @@
 # Building on Windows and macOS
 
-Linux prototype and planned Mac build. We publish no binaries or disk images.
+Linux prototype and initial Mac build path (awaiting hardware trial). We publish no binaries or disk images.
 
 ## Before cloning
 
@@ -44,6 +44,8 @@ saves a compact image. Nothing in it comes from us ready-made.
 
 `make IMAGE=<file>` reuses an image built earlier. It is for development and
 tests, and is not a supported way to get Tamlinux.
+
+Slice 7 accepts an ARM64 live ISO via `make IMAGE=<file> IMAGE_SHA256=<verified digest>`; subsequent builds reuse the local copy. The app uses Apple frameworks and is signed ad hoc.
 
 The first two [Mac milestones](../plans/P03-mac-app.md) allow a stock
 or manually prepared guest while the automatic build is pending.

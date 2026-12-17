@@ -1,29 +1,27 @@
 WHATNOW
 
-Read this first. Revise it at the end of each session (work/README-work).
-
-Updated: 2026-12-17, with W7
+Updated: 2026-12-17, with W8
 
 STATE
 
   0.2.0 on dev. Fred accepted Windows feasibility in W6. Meta failed
   under WSLg. Clickable tags passed on Linux. See P02 for deferred checks.
-  W7 planned the Mac demo through 0.3.4. No Mac code or results yet.
+  W8 added the Darwin app and build path for a verified ARM64 live ISO.
+  Linux make test passed. Mac compilation and boot remain unverified.
   P04 tracks full ARM64 support independently of the demo.
 
 NEXT
 
-  1. Start plans/P03-mac-app.md slice 7 on Fred's M1 Mac. Verify the
-     OS, CPU and build tools. Check that a locally signed app can start
-     a VM with Apple's Virtualization framework without an account.
-  2. Build and install a native window for a stock ARM64 Linux guest.
-     Verify keyboard, pointer, Retina scaling, close and relaunch.
-  3. Record Mac results in P03. The desktop follows in slice 8 and
-     the automatic guest recipe in slice 9.
+  1. On Fred's M1 Mac, follow the README Mac development trial. Verify
+     the OS, CPU and tools; build with a verified stock ARM64 live ISO.
+     Check local signing, Finder launch, input, Retina, resize and exit.
+  2. Run make test there; record actual results and any failures in P03
+     and the dependency audit. Advance to 0.3.0 only after acceptance.
+  3. Start slice 8, the Tamlinux desktop, when slice 7 is accepted.
 
 WAITING FOR FRED
 
-  Mac access if needed. Keep follow-up commits local.
+  Access to the M1 Mac for verification. Keep commits local.
 
 WATCH OUT
 

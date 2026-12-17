@@ -1,0 +1,35 @@
+W8 FIRST MAC WINDOW SOURCE
+
+Date: 2026-12-17
+AI harness: Codex 0.178.0
+AI model: gpt-6.2-sol
+Commits: With this record
+Continues: W7
+
+GUIDANCE
+
+  Fred: "Do the next work slice of tam-zest and update the plans and
+  work files in the tamlinux repo, too. We are getting Tamlinux
+  working on Windows and MacOS."
+  Fred: "Implement the plan."
+
+DONE
+
+  Added the Darwin Make path, AppKit window, Virtualization guest,
+  signing entitlement, read-only stock ISO and private EFI state.
+  Added install/removal checks and Mac instructions. Linux make -j4
+  test passed against the five pinned local Git sources in a disposable
+  checkout. Mac plists parse and shell syntax and dry-run checks pass.
+  Recorded the current status in both repositories.
+
+FAILED
+
+  No M1 access or Mac SDK here. Compilation, signing, GUI behavior
+  and actual Mac resource measurements remain unverified.
+  The dependency audit is reserved by another session; P03 records
+  the planned dependencies.
+
+HANDOFF
+
+  Build and try the stock live guest on the M1, then run make test.
+  Keep version 0.2.0 until the slice 7 Mac checks and acceptance pass.

@@ -109,4 +109,32 @@ Use the same absolute PREFIX for install and uninstall if overriding
 make test uses a private headless Wayland display. Add BROWSER_TEST=1
 to exercise Chromium with its sandbox enabled. With grim installed,
 screenshots go in build/. See plans/P02-windows-app.md for the laptop
-trial and work/WHATNOW for the handoff. The Mac image recipe is deferred.
+trial and work/WHATNOW for the handoff. The Mac image recipe is deferred until slice 9.
+
+
+MACOS DEVELOPMENT TRIAL (SLICE 7)
+
+The first Mac window is a development prototype for Apple silicon.
+It boots a stock Linux live desktop. The Tamlinux guest follows in
+slice 8. Command Line Tools are required (xcode-select --install).
+No developer account is intended to be needed; this remains untested.
+
+For this trial obtain the official Fedora Workstation aarch64 live ISO
+from https://fedoraproject.org/workstation/download/ and verify its
+signed checksum using Fedora's instructions. The ISO is about 2.8 GiB.
+Use the verified SHA-256 digest and absolute ISO path:
+
+    make IMAGE="/absolute/path/to/live.iso" IMAGE_SHA256="<verified digest>"
+    make install
+
+The app and its private copy of the live image are built in build/.
+Rebuilding without IMAGE reuses that copy. Open Tam Zest.app in
+~/Applications (or your absolute PREFIX directory). Choose the live
+desktop inside the guest. This trial uses 4 GiB of RAM, four CPUs and
+a read-only virtual ISO. Guest changes disappear when it closes.
+No host directories or network devices are attached.
+
+Close the window or use Command+Q, then reopen it to repeat the trial.
+Run make test to check signing and temporary-prefix installation and
+removal. Quit the app before running make uninstall or make clean.
+The original ISO and other applications are preserved.

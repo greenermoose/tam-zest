@@ -5,7 +5,7 @@ and in a native app on macOS: "Get a zest for Tamlinux".
 
 - **Current version:** `0.2.0` (branch `dev`)
 - **Progress:** Windows feasibility accepted on 2026-12-17. Next is
-  [P03 slice 7](plans/P03-mac-app.md), the first native Mac window.
+  [P03 slice 7](plans/P03-mac-app.md), the first native Mac window (source implemented; Mac trial pending).
   The Mac guest recipe follows the first desktop in slice 9.
 - **Versioning:** Minor versions follow the phases. Patch versions mark
   milestones and fixes within a phase.
@@ -16,7 +16,7 @@ and in a native app on macOS: "Get a zest for Tamlinux".
 | --- | --- | --- | --- | --- |
 | **PH01** | 0.1.x | Tamlinux starts by itself in a small virtual machine | [P01-guest-image.md](plans/P01-guest-image.md) | Deferred |
 | **PH02** | 0.2.x | A newcomer tries Tamlinux on Windows (Tamlinux 0.8.6) | [P02-windows-app.md](plans/P02-windows-app.md) | Feasibility accepted, newcomer trial deferred |
-| **PH03** | 0.3.x | A newcomer tries Tamlinux on a Mac | [P03-mac-app.md](plans/P03-mac-app.md) | Planned |
+| **PH03** | 0.3.x | A newcomer tries Tamlinux on a Mac | [P03-mac-app.md](plans/P03-mac-app.md) | In progress |
 
 ## Decided
 
@@ -60,7 +60,7 @@ All by Fred on 2026-12-16:
 
 | Version | Milestone | Status |
 | --- | --- | --- |
-| **0.3.0** | Slice 7 — Open a stock ARM64 Linux guest in a locally built Mac window without a developer account | Planned |
+| **0.3.0** | Slice 7 — Open a stock ARM64 Linux guest in a locally built Mac window without a developer account | Source implemented; Mac validation pending |
 | **0.3.1** | Slice 8 — Use the Tamlinux desktop, dock, terminal and Chromium on Apple silicon | Planned |
 | **0.3.2** | Slice 9 — Build the guest automatically and reach the desktop unattended | Planned |
 | **0.3.3** | Slice 10 — Fred verifies the Mac experience, resource use and removal | Planned |

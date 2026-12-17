@@ -1,6 +1,6 @@
 # P03 — Try Tamlinux on macOS
 
-- **Phase** PH03, planned. Current tam-zest version 0.2.0 on dev.
+- **Phase** PH03, in progress. Current tam-zest version 0.2.0 on dev.
 - **Milestones** 0.3.0 through 0.3.4. No Tamlinux version assigned.
 
 ## Goal
@@ -36,6 +36,24 @@ failure and evaluate QEMU against the same setup criteria before proceeding.
 Keep Intel untested until the same checks pass on an Intel Mac with macOS
 13 or later. Split sources only if measurements show one cannot meet the
 [criteria](../arch/key-criteria.md).
+
+### Implementation progress, 2026-12-17
+
+The Darwin build path is implemented locally with AppKit and Virtualization,
+an ad-hoc entitlement, a read-only live ISO, 4 GiB RAM and four CPUs.
+The initial stock guest will be Fedora Workstation aarch64
+([official download and verification](https://fedoraproject.org/workstation/download/)).
+Its roughly 2.8 GiB ISO exceeds the final download target; the smaller
+Tamlinux recipe comes later. No guest image has been downloaded or published.
+Dependencies for this slice are the Mac Command Line Tools and system
+frameworks as anticipated in the dependency audit.
+
+The source is prepared on Linux. The existing Linux `make -j4 test` suite
+passed from a disposable snapshot using the five pinned local Git sources.
+The Mac property lists parse, the test script passes shell syntax checks,
+and the Darwin Makefile expands. Compilation, signing, VM boot, input,
+Retina scaling, close/relaunch and Mac installation tests remain pending
+on the M1. Keep VERSION at 0.2.0 until the slice passes.
 
 ## Slice 8 — First Tamlinux desktop (0.3.1)
 

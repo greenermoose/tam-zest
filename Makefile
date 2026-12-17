@@ -1,3 +1,6 @@
+ifeq ($(shell uname -s),Darwin)
+include src/mac/Makefile
+else
 include pins.mk
 PREFIX ?= $(HOME)/.local
 ROOT := $(CURDIR)/build/stage
@@ -79,3 +82,5 @@ test: all
 	timeout 40 sh tests/nested.sh "$$prefix/lib/tam-zest"; \
 	touch "$$prefix/bin/unrelated"; $(MAKE) uninstall PREFIX="$$prefix"; \
 	test -f "$$prefix/bin/unrelated" && test ! -e "$$prefix/lib/tam-zest" && test ! -L "$$prefix/bin/tam-zest"
+
+endif
