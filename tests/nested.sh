@@ -22,7 +22,7 @@ tp.on("startup", function()
 end)
 END
 fi
-LIBGL_ALWAYS_SOFTWARE=1 WLR_BACKENDS=headless WLR_HEADLESS_OUTPUTS=1 build/parent -c "$parent/init.lua" >build/host.log 2>&1 &
+(cd "$parent" && exec env LIBGL_ALWAYS_SOFTWARE=1 WLR_BACKENDS=headless WLR_HEADLESS_OUTPUTS=1 "$OLDPWD/build/parent" -c "$parent/init.lua") >build/host.log 2>&1 &
 host=$!
 trap cleanup EXIT
 sleep 1
@@ -40,18 +40,28 @@ msg windows
 msg windows | grep tam-last
 msg monitors | grep "usable_y=[1-9]"
 
-sleep 2
-sleep 2
+input() { touch "$parent/$1"; sleep 0.5; }
+input go
+sleep 1
+input terminal
+sleep 1
 msg windows
 
 test "$(msg windows |grep -c tam-last)" = 2
 msg dispatch close
 sleep 0.2
-msg dispatch tag view 2
-msg tags | grep view=2
-msg dispatch tag view 1
-msg tags | grep view=1
 outer=$(find "$parent/tam-pane" -type s | head -1)
+input tag2
+msg tags | grep -w view=2
+input tag1
+msg tags | grep -w view=1
+host_key() { TAM_PANE_SOCKET="$outer" "$bin/tam-pane" msg dispatch send_key "$1"; sleep 0.3; }
+host_key Alt+2
+msg tags | grep -w view=1
+host_key Meta+2
+msg tags | grep -w view=2
+host_key Meta+1
+msg tags | grep -w view=1
 before=$(msg monitors)
 TAM_PANE_SOCKET="$outer" "$bin/tam-pane" msg dispatch toggle_fullscreen
 sleep 0.4
@@ -59,6 +69,10 @@ test "$(msg monitors)" != "$before"
 if [ "${BROWSER_TEST:-}" = 1 ]; then
     msg dispatch spawn tam-zest browser
     sleep 3
+    msg windows | grep app_id=chromium
+    if msg windows | grep -q "Local notes"; then exit 1; fi
+    msg dispatch spawn env ZEST_TEST_FORM=1 tam-zest browser
+    sleep 1
     msg windows | grep "Local notes"
     id=$(msg focused | cut -f3 | cut -d= -f2)
     for key in z e s t; do msg dispatch send_key_if_focused "$id" "$key"; done

@@ -3,13 +3,22 @@ W6 WINDOWS TRIAL MEASUREMENTS
 Date: 2026-12-17
 AI harness: Codex 0.178.0
 AI model: gpt-6.3-astra
-Commits: this commit
+Commits: 3f5dadc
 Continues: W5
 Transcript retained privately by the author.
 
 GUIDANCE
 
   Fred: "continue Tamlinux 0.8.6 from the Windows trial handoff"
+
+  Fred: "tam-zest works, but I don't know how to switch tags. Terminal and
+  chromium work. But chromium shows a form that says "Press Alt+J to
+  return to the terminal." First of all, that is a bizarre keybinding
+  chord. Second, why? I can just close the window. I'm not sure why this
+  form is showing and what I'm supposed to do with it in Chromium."
+  Fred: "No, I don't want Alt to be the keybinding key. Tamlinux uses the
+  Meta key. Why can't we use Meta for that?"
+  Fred: "Meta does not work."
 
 DONE
 
@@ -18,9 +27,16 @@ DONE
   short run without samples. A clean local build and the private Linux
   suite with Chromium passed. P02 records timings and memory limits.
 
+  Codex enabled the dock's workspace buttons, reserved their click area,
+  removed Alt bindings and limited the form to the automated test.
+  The Linux parent switched tags by click and Meta. Alt+2 stayed on 1.
+  Chromium opened a new tab and passed the separate form check.
+
 FAILED
 
-  No test failures. The first setup notes lack download and time totals.
+  The headless parent advertised a keyboard without attaching one.
+  Added a test keyboard and checked view separately from prev_view.
+  The first setup notes lack download and time totals.
 
 HANDOFF
 

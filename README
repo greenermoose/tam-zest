@@ -77,9 +77,21 @@ these requests. Both gestures worked on Arch under WSLg 1.0.79.
 On a quick relaunch, WSLg can take a few seconds to respond. The demo
 retries a slow connection failure once before opening a window.
 
-Click Go, open Chromium and type a note. Alt+J changes focus, Alt+Enter
-opens a terminal and Alt+1 or Alt+2 switches tags. Close the outer window
-or press Alt+Shift+E to exit. The demo uses a temporary home and browser
+Click Go to open Chromium or another terminal. Click either window
+to use it. Chromium opens a new tab. The local typing exercise runs
+only during the browser test.
+
+The numbers at the top right are tags (workspaces). Click 2 for a
+second workspace. Open a terminal there, then click 1 to return to
+your first workspace. The brackets mark the current tag.
+
+Meta is the Windows key on most PC keyboards. Meta+1 through Meta+9
+select tags, Meta+Enter opens a terminal and Meta+B opens Chromium.
+Meta+J cycles through windows. Windows may keep some shortcuts for
+itself. You can use the numbered buttons and Go menu with the mouse.
+
+Choose Go > Leave Tamlinux, close the outer window or press
+Meta+Shift+E to exit. The demo uses a temporary home and browser
 profile. Both are deleted on exit. This is a real shell with your account's
 access to files. Save work you want to keep outside the demo home.
 

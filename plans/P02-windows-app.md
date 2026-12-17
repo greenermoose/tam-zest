@@ -136,6 +136,20 @@ record the Windows and WSL application versions and measure first-time
 setup, total traffic and peak memory. Full removal of the normal install
 is deferred while Fred uses it.
 
+### Live feedback, 2026-12-17
+
+Fred reported that Terminal and Chromium worked, Meta did not work
+and the typing form was confusing. The old demo bound both Alt and
+Meta. It had no visible tag selector. The new trial uses Meta alone,
+shows clickable tag numbers and opens Chromium normally. The offline
+form is for the automated typing check. Retest on Windows. Whether
+the host forwards the Windows key remains unknown.
+
+On Linux the private parent with a virtual keyboard sent Meta+2 and
+Meta+1 to the nested compositor. Both switched tags. Alt+2 left tag 1
+active. Clicking the numbered buttons switched tags in both directions.
+Chromium opened a new tab and the separate typing test passed.
+
 ### Measuring the next trial
 
 [First setup notes](../notes/windows.txt) record a reboot, a separate
@@ -156,8 +170,9 @@ the working installation.
    use `make uninstall PREFIX="$trial"` in the same shell.
    Time first visible content separately. The launcher runs until close.
    Note responsiveness and Windows memory use with Task Manager.
-3. Type in Terminal, use Go to open Chromium, type in Local notes and
-   switch tags. Type in a Windows app, return and continue the same note.
+3. Type in Terminal, open Chromium from Go and type in its address bar.
+   Switch tags by clicking 2 then 1. Try Meta+2 and Meta+1 separately.
+   Type in a Windows app, return and continue typing in Chromium.
    Close the outer window, check for leftovers and reopen the demo.
 
 The optional sampler needs Linux ps and awk. It sums resident memory

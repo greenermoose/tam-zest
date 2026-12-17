@@ -39,7 +39,7 @@ static bool start_drag(struct tp_nested_seat *seat, uint32_t serial, double x, d
     /* xdg_toplevel.resize_edge values combine at corners. */
     unsigned edge = (y < 6 ? 1 : y >= h - 6 ? 2 : 0) |
                     (x < 6 ? 4 : x >= w - 6 ? 8 : 0);
-    if (!edge && (y >= 32 || x < 96 || x >= w - 96 ||
+    if (!edge && (y >= 32 || x < 96 || x >= w - 360 ||
                   (x >= w / 2 - 110 && x < w / 2 + 110)))
         return false;
     union tam_wire_arg args[] = {{.o = seat->wl_seat_id}, {.u = serial}, {.u = edge}};

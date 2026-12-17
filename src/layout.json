@@ -1,0 +1,8 @@
+{
+  "centerAnchor": "fred.clock",
+  "layout": {
+    "left": [],
+    "center": ["fred.clock"],
+    "right": ["fred.workspaces"]
+  }
+}

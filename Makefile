@@ -53,9 +53,9 @@ copy-demo:
 	@test "$$(readlink "$(link)")" = "$(demo)/tam-zest" || { test ! -e "$(link)" && test ! -L "$(link)"; }
 	install -d "$(PREFIX)/bin" "$(demo)/terminfo/t"
 	install -m755 build/tam-zest build/src/tam-pane/build/tam-pane build/src/tam-twig/build/tam-dock build/src/tam-last/build/tam-last "$(demo)"
-	install -m644 src/init.lua src/form.html src/menu.jsonc "$(demo)"
+	install -m644 src/init.lua src/layout.json src/form.html src/menu.jsonc "$(demo)"
 	install -m644 build/src/tam-last/build/terminfo/t/tam-last* "$(demo)/terminfo/t"
-	cd "$(demo)" && sha256sum tam-zest tam-pane tam-last tam-dock init.lua form.html menu.jsonc terminfo/t/tam-last terminfo/t/tam-last-direct > manifest
+	cd "$(demo)" && sha256sum tam-zest tam-pane tam-last tam-dock init.lua layout.json form.html menu.jsonc terminfo/t/tam-last terminfo/t/tam-last-direct > manifest
 	ln -sfn "$(demo)/tam-zest" "$(link)"
 	@echo "Start with $(link)"
 
@@ -63,6 +63,7 @@ uninstall:
 	@if test "$$(readlink "$(link)")" = "$(demo)/tam-zest"; then unlink "$(link)"; fi
 	@if test ! -L "$(demo)" && test -f "$(demo)/manifest"; then \
 	cd "$(demo)" && sha256sum -c --quiet manifest && \
+	if grep -Fq "  layout.json" manifest; then rm layout.json; fi && \
 	rm tam-zest tam-pane tam-last tam-dock init.lua form.html menu.jsonc terminfo/t/tam-last terminfo/t/tam-last-direct manifest && \
 	{ rmdir terminfo/t terminfo && rmdir "$(demo)" || echo "Additional files remain in $(demo)"; }; fi
 	@echo 'Distro packages and build/ remain. Run make clean to remove build/.'

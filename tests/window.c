@@ -70,6 +70,7 @@ int main(void) {
     assert(sent == 1 && opcode == 5 && forwarded == 1);
     assert(!start_drag(&seat, 42, 40, 20));
     assert(!start_drag(&seat, 42, 640, 20));
+    assert(!start_drag(&seat, 42, 1080, 20));
     assert(!start_drag(&seat, 42, 400, 300));
     assert(start_drag(&seat, 42, 1278, 718) && opcode == 6 && edge == 10);
     assert(start_drag(&seat, 42, 1, 1) && edge == 5);

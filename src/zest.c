@@ -59,8 +59,9 @@ static int browser(void) {
   if (asprintf(&profile, "--user-data-dir=%s/chromium",
                getenv("XDG_RUNTIME_DIR")) < 0)
     return 1;
-  char *url;
-  if (asprintf(&url, "file://%s/form.html", getenv("ZEST_ROOT")) < 0)
+  char *url = NULL;
+  if (getenv("ZEST_TEST_FORM") &&
+      asprintf(&url, "file://%s/form.html", getenv("ZEST_ROOT")) < 0)
     return 1;
   const char *name =
       access("/usr/bin/chromium", X_OK) == 0 ? "chromium" : "chromium-browser";
@@ -74,11 +75,15 @@ int main(int argc, char **argv) {
     if (!strcmp(argv[1], "browser"))
       return browser();
     if (!strcmp(argv[1], "tour")) {
-      puts("\033[1;36mGet a zest for Tamlinux\033[0m   Bear Swamp\n\nClick Go "
-           "for Terminal or Chromium. Try typing in the form.\nAlt+Enter   new "
-           "terminal     Alt+B    browser\nAlt+1 / 2   switch tags      Alt+J  "
-           "  next window\nAlt+W       close window     Alt+Shift+E   leave "
-           "demo\nDrag blank top bar to move, edges to resize.\n\nThis is a real Linux shell. Demo home is temporary.\n");
+      puts("\033[1;36mGet a zest for Tamlinux\033[0m   Bear Swamp\n\n"
+           "Click Go to open Chromium or another terminal.\n"
+           "Click a window to use it.\n\n"
+           "Tags are workspaces. Click 2 on the top bar for an empty\n"
+           "workspace, then 1 to return. Meta+2 and Meta+1 do the same\n"
+           "when your host passes the keys through.\n\n"
+           "Drag the blank top bar to move, edges to resize.\n"
+           "Choose Go > Leave Tamlinux to exit.\n\n"
+           "This is a real Linux shell. Demo home is temporary.\n");
       fflush(stdout);
       execl("/bin/bash", "bash", "--norc", (char *)NULL);
       return 1;
@@ -109,6 +114,7 @@ int main(int argc, char **argv) {
   env("ZEST_ROOT", root);
   env("PATH", join(root, ":/usr/bin:/bin:/snap/bin"));
   env("TERMINFO", join(root, "terminfo"));
+  env("TAMLINUX_BAR_LAYOUT", join(root, "layout.json"));
   env("TAMLINUX_MENU_DEFAULT", join(root, "menu.jsonc"));
   env("TAMLINUX_CLOCK_OFFLINE", "1");
   if (!access("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", R_OK)) {

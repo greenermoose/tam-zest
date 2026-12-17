@@ -13,13 +13,15 @@ STATE
   launches passed. Private tests passed with software rendering.
   W6 tested the optional memory sampler on Linux. P02 describes how
   to measure setup, build and desktop use separately.
+  Fred reported Terminal and Chromium work but Meta does not. W6 adds
+  clickable tags, drops Alt and keeps the form in the browser test.
   The Linux/Mac image recipe (slice 3) is deferred.
 
 NEXT
 
-  1. Finish slice 5 in plans/P02-windows-app.md. Check keyboard input,
-     focus back to Windows and manual close. Record setup and resource
-     limits separately from the existing-install retest.
+  1. Finish slice 5 in plans/P02-windows-app.md. Retest Meta and
+     clickable tags, focus back to Windows and manual close.
+     Record setup and resource limits separately from the retest.
   2. Fix failures and repeat on the laptop. Before slice 6, ensure
      the source is available to a newcomer with Fred's agreement.
 
