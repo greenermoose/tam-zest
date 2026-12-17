@@ -1,0 +1,28 @@
+W6 WINDOWS TRIAL MEASUREMENTS
+
+Date: 2026-12-17
+AI harness: Codex 0.178.0
+AI model: gpt-6.3-astra
+Commits: this commit
+Continues: W5
+Transcript retained privately by the author.
+
+GUIDANCE
+
+  Fred: "continue Tamlinux 0.8.6 from the Windows trial handoff"
+
+DONE
+
+  Codex clarified account changes in README and added an optional Linux
+  process tree sampler. It preserved exit codes 1 and 7 and reported a
+  short run without samples. A clean local build and the private Linux
+  suite with Chromium passed. P02 records timings and memory limits.
+
+FAILED
+
+  No test failures. The first setup notes lack download and time totals.
+
+HANDOFF
+
+  Collect the live laptop observations and separate first setup figures
+  as described in P02. Keep the working installation intact.

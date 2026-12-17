@@ -136,6 +136,40 @@ record the Windows and WSL application versions and measure first-time
 setup, total traffic and peak memory. Full removal of the normal install
 is deferred while Fred uses it.
 
+### Measuring the next trial
+
+[First setup notes](../notes/windows.txt) record a reboot, a separate
+Arch installation, a root shell and a new ordinary account. They give
+no prompt count, timings or byte totals. The README now shows where to
+return after changing accounts. Verify this on a fresh setup. Preserve
+the working installation.
+
+1. Record the Windows build from `winver` and the component versions from
+   `wsl.exe --version`. On a first install record elapsed time, restarts,
+   prompts, traffic and disk changes separately for WSL, Arch, packages
+   and the clone. Record pacman's download and installed sizes. Note
+   unrelated traffic when using Windows network counters.
+2. For an instrumented run use `sh tests/measure.sh make -j4` in a clean
+   checkout. On a laptop with an existing install, choose a new directory
+   with `trial=$(mktemp -d)`, then use `make install PREFIX="$trial"` and
+   `sh tests/measure.sh "$trial/bin/tam-zest"`. After the relaunch check
+   use `make uninstall PREFIX="$trial"` in the same shell.
+   Time first visible content separately. The launcher runs until close.
+   Note responsiveness and Windows memory use with Task Manager.
+3. Type in Terminal, use Go to open Chromium, type in Local notes and
+   switch tags. Type in a Windows app, return and continue the same note.
+   Close the outer window, check for leftovers and reopen the demo.
+
+The optional sampler needs Linux ps and awk. It sums resident memory
+across the command and descendants about every 200 ms. Shared pages
+can count more than once and brief peaks can be missed. It excludes
+Windows and the WSL VM overhead.
+
+On Linux on 2026-12-17 a clean four-job build from local pinned Git
+sources took 30.86 s and peaked at 266,180 KiB sampled RSS. The full
+private test with Chromium passed in 15.73 s at 1,479,324 KiB sampled
+RSS, including the test compositor. Neither run measures the laptop.
+
 ## Slice 6 — Newcomer trial and source release (0.2.2)
 
 Give a newcomer only the repository link. Observe setup through removal,

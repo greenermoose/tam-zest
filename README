@@ -18,34 +18,48 @@ install command normally selects Ubuntu. To select Arch instead, use
 
     wsl.exe --install archlinux
 
-Open Arch Linux. Check whoami. If it says root, create an ordinary
-account if needed (for example, useradd -m zest). Do the package step
-as root, then use su - zest or open the existing ordinary account.
-Never run the desktop as root.
+To reopen Arch from PowerShell, use wsl.exe -d archlinux. Check whoami
+in Arch. Never run the desktop as root.
 
 
 ARCH LINUX SETUP
 
-Unpack the source archive in your Linux home directory. If using Git,
-install git first and use
+If Arch opened as root, use the following sequence. The example
+account is zest. Substitute your username in useradd, su and /home/zest.
+Skip useradd if the account already exists. Review each pacman
+transaction before accepting it.
 
+    useradd -m zest
+    pacman -Syu --needed git
+    su - zest
+
+As your ordinary user, clone into your Linux home, outside /mnt/c.
+Use a path without spaces. If you already have Git and an ordinary
+account, start here.
+
+    cd ~
     git clone -b dev https://github.com/greenermoose/tam-zest.git
 
-From the tam-zest directory, review arch/packages. This one-time step
-updates Arch and installs the compiler, libraries, fonts and Chromium.
-Review pacman's proposed upgrade and download size before accepting.
-Run as root or use your distribution's privilege tool.
+Alternatively, unpack the source archive into ~/tam-zest. Then run
 
-    pacman -Syu --needed - < arch/packages
+    cd ~/tam-zest
+    cat arch/packages
 
-If root unpacked the archive, unpack a separate copy as your ordinary
-user under that user's home. Use a path without spaces, outside /mnt/c.
+For the one-time package setup, return to the root shell with exit if
+you used su above. Otherwise open an Arch root shell separately.
+Review the list and download size. This updates Arch and installs
+the compiler, libraries, fonts and Chromium.
+
+    pacman -Syu --needed - < /home/zest/tam-zest/arch/packages
+
+Return to your ordinary account (su - zest if still in the root shell).
 
 
 BUILD AND START
 
 As your ordinary user, inside the source directory, run
 
+    cd ~/tam-zest
     make -j4
     make install
     ~/.local/bin/tam-zest
