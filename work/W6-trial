@@ -3,7 +3,7 @@ W6 WINDOWS TRIAL MEASUREMENTS
 Date: 2026-12-17
 AI harness: Codex 0.178.0
 AI model: gpt-6.3-astra
-Commits: 3f5dadc
+Commits: 3f5dadc, dd45b38
 Continues: W5
 Transcript retained privately by the author.
 
@@ -19,6 +19,7 @@ GUIDANCE
   Fred: "No, I don't want Alt to be the keybinding key. Tamlinux uses the
   Meta key. Why can't we use Meta for that?"
   Fred: "Meta does not work."
+  Fred: "Record acceptance. Next session will work on Tamlinux on MacOS."
 
 DONE
 
@@ -40,5 +41,5 @@ FAILED
 
 HANDOFF
 
-  Collect the live laptop observations and separate first setup figures
-  as described in P02. Keep the working installation intact.
+  Fred accepted Windows feasibility. Start P03 slice 7 on macOS next.
+  Keep the working Windows installation intact.

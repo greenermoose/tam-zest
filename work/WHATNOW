@@ -7,27 +7,22 @@ Updated: 2026-12-17, with W6
 
 STATE
 
-  0.2.0 on dev. Arch WSLg 1.0.79 launched 7a17355 with no display
-  export. Fred moved and resized the window. The normal launcher
-  includes the follow-up retry for slow WSLg connections. Four rapid
-  launches passed. Private tests passed with software rendering.
-  W6 tested the optional memory sampler on Linux. P02 describes how
-  to measure setup, build and desktop use separately.
-  Fred reported Terminal and Chromium work but Meta does not. W6 adds
-  clickable tags, drops Alt and keeps the form in the browser test.
-  The Linux/Mac image recipe (slice 3) is deferred.
+  0.2.0 on dev. Fred accepted Windows feasibility on 2026-12-17.
+  The desktop, Terminal and Chromium ran under Arch WSLg. Meta failed.
+  Clickable tags and normal Chromium startup passed on Linux (dd45b38).
+  Remaining Windows checks and the image recipe are deferred. See P02.
 
 NEXT
 
-  1. Finish slice 5 in plans/P02-windows-app.md. Retest Meta and
-     clickable tags, focus back to Windows and manual close.
-     Record setup and resource limits separately from the retest.
-  2. Fix failures and repeat on the laptop. Before slice 6, ensure
-     the source is available to a newcomer with Fred's agreement.
+  1. Start plans/P03-mac-app.md slice 7 on Fred's Mac. Check access,
+     architecture and build tools. Use Apple's Virtualization framework
+     with a stock ARM64 Linux guest for the first window.
+  2. Verify make, make install, keyboard, pointer and scaling on macOS.
+     Leave the Tamlinux ARM64 guest build for slice 8.
 
 WAITING FOR FRED
 
-  Remaining Windows observations. Keep follow-up commits local.
+  Mac access if needed. Keep follow-up commits local.
 
 WATCH OUT
 

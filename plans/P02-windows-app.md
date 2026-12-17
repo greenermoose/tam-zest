@@ -1,7 +1,7 @@
 # P02 — Try Tamlinux inside WSL
 
 - **Phase:** PH02
-- **Status:** Slice 4 passed on Linux. Slice 5 is in progress. Fred saw the desktop on WSLg.
+- **Status:** Fred accepted Windows feasibility on 2026-12-17. Further trials are deferred.
 - **Versions:** 0.2.0 to 0.2.2. This phase covers Tamlinux 0.8.6.
 
 ## Goal
@@ -150,7 +150,14 @@ Meta+1 to the nested compositor. Both switched tags. Alt+2 left tag 1
 active. Clicking the numbered buttons switched tags in both directions.
 Chromium opened a new tab and the separate typing test passed.
 
-### Measuring the next trial
+### Acceptance on 2026-12-17
+
+Fred accepted the working desktop, Terminal and Chromium on Arch WSLg
+as proof of feasibility. Work moves to [macOS](P03-mac-app.md).
+Live Meta and tag checks, focus, manual close, full removal, first-time
+measurements and the newcomer trial remain deferred.
+
+### Measuring a future trial
 
 [First setup notes](../notes/windows.txt) record a reboot, a separate
 Arch installation, a root shell and a new ordinary account. They give
@@ -191,7 +198,7 @@ Give a newcomer only the repository link. Observe setup through removal,
 fix stumbling blocks and repeat without coaching. Fred gives separate
 Package, Test, Run and Release words. A release is tagged source code.
 
-## Acceptance
+## Full acceptance criteria for a future trial
 
 - A fresh clone builds and installs inside WSL following only `README`.
 - Fred verifies the working desktop, input, shutdown and relaunch on
@@ -210,5 +217,4 @@ build dependencies. Test those assumptions early. Measure memory on the
 
 ## Open points
 
-Which distribution versions and graphics configurations work remains
-open until the Windows trial.
+Other distributions and graphics configurations remain unverified.

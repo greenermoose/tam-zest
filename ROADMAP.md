@@ -4,8 +4,9 @@
 and in a native app on macOS: "Get a zest for Tamlinux".
 
 - **Current version:** `0.2.0` (branch `dev`)
-- **Progress:** 0 of 3 phases done. Next is slice 5 in
-  [P02](plans/P02-windows-app.md). Fred deferred slice 3 to try WSL first.
+- **Progress:** Windows feasibility accepted on 2026-12-17. Next is
+  [P03 slice 7](plans/P03-mac-app.md), the first native Mac window.
+  The guest image recipe remains deferred.
 - **Versioning:** Minor versions follow the phases. Patch versions mark
   milestones and fixes within a phase.
 
@@ -14,7 +15,7 @@ and in a native app on macOS: "Get a zest for Tamlinux".
 | Phase | Versions | Goal | Plan | Status |
 | --- | --- | --- | --- | --- |
 | **PH01** | 0.1.x | Tamlinux starts by itself in a small virtual machine | [P01-guest-image.md](plans/P01-guest-image.md) | Deferred |
-| **PH02** | 0.2.x | A newcomer tries Tamlinux on Windows (Tamlinux 0.8.6) | [P02-windows-app.md](plans/P02-windows-app.md) | In progress |
+| **PH02** | 0.2.x | A newcomer tries Tamlinux on Windows (Tamlinux 0.8.6) | [P02-windows-app.md](plans/P02-windows-app.md) | Feasibility accepted, newcomer trial deferred |
 | **PH03** | 0.3.x | A newcomer tries Tamlinux on a Mac | [P03-mac-app.md](plans/P03-mac-app.md) | Planned |
 
 ## Decided
@@ -52,8 +53,8 @@ All by Fred on 2026-12-16:
 | Version | Milestone | Status |
 | --- | --- | --- |
 | **0.2.0** | Slice 4: build and launch inside WSL, with preliminary Linux checks | Done on Linux |
-| **0.2.1** | Slice 5: trial on Fred's Windows 11 laptop | In progress |
-| **0.2.2** | Slice 6: newcomer trial, ready for source release | Planned |
+| **0.2.1** | Slice 5: trial on Fred's Windows 11 laptop | Feasibility accepted, remaining checks deferred |
+| **0.2.2** | Slice 6: newcomer trial, ready for source release | Deferred |
 
 ### Phase PH03: Mac app (0.3.x) — [P03-mac-app.md](plans/P03-mac-app.md)
 
@@ -61,7 +62,7 @@ All by Fred on 2026-12-16:
 | --- | --- | --- |
 | **0.3.0** | Slice 7: first window on a Mac with `make` and `make install`; one app or two settled | Planned |
 | **0.3.1** | Slice 8: Tamlinux and its image on ARM64 | Planned |
-| **0.3.2** | Slice 9: Mac trial, newcomer trial, ready for source release | Planned |
+| **0.3.2** | Slice 9: Mac trial, newcomer trial, ready for source release | Deferred |
 
 ## How a milestone is done
 
