@@ -59,7 +59,9 @@ The launcher tries /mnt/wslg/runtime-dir/wayland-0 if the default
 display is missing after switching users. Drag an empty part of the
 top bar between Go and the clock to move. Drag the outer six pixels
 of an edge or corner to resize. The host decides whether to honor
-these requests. Windows verification is pending.
+these requests. Both gestures worked on Arch under WSLg 1.0.79.
+On a quick relaunch, WSLg can take a few seconds to respond. The demo
+retries a slow connection failure once before opening a window.
 
 Click Go, open Chromium and type a note. Alt+J changes focus, Alt+Enter
 opens a terminal and Alt+1 or Alt+2 switches tags. Close the outer window

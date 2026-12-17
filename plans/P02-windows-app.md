@@ -95,8 +95,46 @@ Tamlinux in a window. Fred could neither move nor resize it.
 The follow-up tries that socket automatically and asks the parent
 compositor to move or resize the window on a left drag. Linux tests
 cover request serials, edges, corners and exclusions for Go and the
-clock. Repeat on Windows without the manual export and complete the
-remaining checks above before advancing the version.
+clock.
+
+### Windows retest, 2026-12-17
+
+Built 7a17355 in a separate directory on the laptop under Arch Linux
+x86_64, WSL 2 kernel 6.18.58.1 and WSLg 1.0.79. Four build jobs took
+39 seconds. Git packs totaled 4,420,542 bytes, the build tree 59 MiB
+and the private install 12 MiB. The distro packages were already there.
+These figures exclude setup and network overhead.
+
+Without WAYLAND_DISPLAY, XDG_RUNTIME_DIR or WSL_DISTRO_NAME, the launcher
+found the WSLg socket. Mesa 26.3.2 used llvmpipe. Compositor startup took
+180 ms. Fred moved and resized the window. Output changed from 1280 by
+720 to 1391 by 867. The live desktop mapped terminals and Chromium.
+
+The separate headless test parent initially failed to create a renderer
+because EGL_EXT_image_dma_buf_import was missing. Software rendering
+matched the demo and let the private test exercise Go, tags, Chromium 159
+form entry, focus return, close and removal. This test uses simulated
+input. Keep the live laptop observations separate from these checks.
+
+The installed build opened and closed three times with two seconds
+between launches. The terminal reported visible content after 450, 231
+and 223 ms. Each temporary directory disappeared. With no pause, the
+second launch failed at backend creation on two separate runs, once
+after 2,047 ms. The cause inside WSLg is unknown. The compositor, dock
+and terminal together used about 128 to 139 MiB of RSS in three samples.
+These are startup samples, not peak memory or Windows overhead.
+
+The follow-up retries a slow failure once while creating the backend
+on the standard WSLg socket. Four immediate launches reached terminal
+content in 211, 2170, 2255 and 2196 ms. The final three recovered on
+retry. All four removed their temporary directories. No retry happens
+after the desktop starts. Unit tests cover a first-time success,
+recovery, persistent failure, a fast failure and a non-WSLg display.
+
+Still open: complete the live Windows keyboard, focus and close checks,
+record the Windows and WSL application versions and measure first-time
+setup, total traffic and peak memory. Full removal of the normal install
+is deferred while Fred uses it.
 
 ## Slice 6 — Newcomer trial and source release (0.2.2)
 

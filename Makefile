@@ -30,7 +30,7 @@ build/desktop.stamp: src/window.c src/menu.c pins.mk src/compat/drm/drm_fourcc.h
 	$(MAKE) -C build/src/libtam PREFIX=$(ROOT) install-core install-dbus install-wire install-keymap install-kms install-tam-session
 	$(MAKE) -C build/src/tam-atom PREFIX=$(ROOT) install
 	$(CC) $(flags) $(window_flags) -c src/window.c -o build/window.o
-	$(MAKE) -C build/src/tam-pane -W src/main.c LDFLAGS="-Wl,--wrap=tp_nested_seat_event $(CURDIR)/build/window.o" CFLAGS="-O2 -g -I$(CURDIR)/src/compat" build/tam-pane
+	$(MAKE) -C build/src/tam-pane -W src/main.c LDFLAGS="-Wl,--wrap=tp_nested_seat_event,--wrap=tp_nested_backend_create $(CURDIR)/build/window.o" CFLAGS="-O2 -g -I$(CURDIR)/src/compat" build/tam-pane
 	$(MAKE) -C build/src/tam-last all
 	$(MAKE) -C build/src/tam-twig -W VERSION LDFLAGS="-Wl,--wrap=tam_spawn_detached $(CURDIR)/src/menu.c" build/tam-dock
 	touch $@

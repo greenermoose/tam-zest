@@ -22,7 +22,7 @@ tp.on("startup", function()
 end)
 END
 fi
-WLR_BACKENDS=headless WLR_HEADLESS_OUTPUTS=1 build/parent -c "$parent/init.lua" >build/host.log 2>&1 &
+LIBGL_ALWAYS_SOFTWARE=1 WLR_BACKENDS=headless WLR_HEADLESS_OUTPUTS=1 build/parent -c "$parent/init.lua" >build/host.log 2>&1 &
 host=$!
 trap cleanup EXIT
 sleep 1

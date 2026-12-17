@@ -1,8 +1,29 @@
 /* The trial has one parent window. Send interactive grabs to its Wayland
  * host, leaving the regular dock controls and the desktop to tam-pane. */
 #include <linux/input-event-codes.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 #include <tam_wire_protocol.h>
 #include "nested_internal.h"
+
+/* WSLg can stall during the first registry exchange on an immediate
+ * relaunch. Retry once with a new connection, before creating a window.
+ * Never restart an existing desktop or retry a fast configuration error. */
+struct tp_hw_backend *__real_tp_nested_backend_create(tam_loop_t *, struct tp_hw_event_loop *);
+
+struct tp_hw_backend *__wrap_tp_nested_backend_create(tam_loop_t *loop,
+                                                       struct tp_hw_event_loop *output) {
+    const char *display = getenv("WAYLAND_DISPLAY");
+    bool wslg = display && !strcmp(display, "/mnt/wslg/runtime-dir/wayland-0");
+    int64_t start = tp_nested_now_msec();
+    struct tp_hw_backend *backend = __real_tp_nested_backend_create(loop, output);
+    if (!backend && wslg && tp_nested_now_msec() - start >= TP_NESTED_PUMP_TIMEOUT_MS) {
+        fputs("WSLg did not respond in time. Retrying once.\n", stderr);
+        backend = __real_tp_nested_backend_create(loop, output);
+    }
+    return backend;
+}
 
 void __real_tp_nested_seat_event(struct tp_nested_backend *, struct tam_wire_closure *);
 

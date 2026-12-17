@@ -3,7 +3,7 @@ W5 NESTED DESKTOP FOR WSL
 Date: 2026-12-16
 AI harness: Codex 0.178.0
 AI model: gpt-6.3-astra
-Commits: 6fe8619
+Commits: 6fe8619, 7a17355
 Continues: W4
 Transcript retained privately by the author.
 
@@ -25,12 +25,18 @@ GUIDANCE
   enabled."
   Fred: "The export command worked! It's showing in a window that
   cannot be moved or resized on Windows. But I do see Tamlinux running."
+  Fred: "Great, keep going."
+  Fred: "Continue"
+  Fred: "I can move and resize the window."
+  Fred: "Yes, update ~/.local/bin/tam-zest and keep a backup"
 
 DONE
 
   Codex implemented the private build, launcher, demo and Linux tests.
   Verified source pins, nested desktop, terminal, tags, Chromium form,
   focus, close and removal. P02 records limits and measurements.
+  Installed 7a17355 on Arch WSL and verified the backup. Set the test
+  parent to use the same software renderer as the demo.
 
 FAILED
 
@@ -39,8 +45,11 @@ FAILED
   The headless test parent needed to advertise a keyboard.
   Clicking Terminal exposed a systemd user scope dependency. The
   private dock now launches only the three demo actions directly.
+  WSL lacked a graphics extension for the test parent. The software
+  path passed. Rapid relaunch could time out. One bounded retry
+  recovered all three timeouts in four consecutive starts.
 
 HANDOFF
 
-  Fred confirmed the first window on Arch WSL. Recheck automatic
-  display discovery and the new host move/resize gestures on Windows.
+  On Dec 17 Fred confirmed moving and resizing under WSLg. Automatic
+  display discovery worked. See P02 for the remaining laptop checks.

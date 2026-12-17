@@ -17,7 +17,37 @@ void __real_tp_nested_seat_event(struct tp_nested_backend *backend,
     forwarded++;
 }
 
+static int attempts, succeed_on;
+static int64_t now, elapsed;
+static struct tp_hw_backend result;
+
+int64_t tp_nested_now_msec(void) { return now; }
+
+struct tp_hw_backend *__real_tp_nested_backend_create(tam_loop_t *loop,
+                                                       struct tp_hw_event_loop *output) {
+    (void)loop;
+    (void)output;
+    now += elapsed;
+    return ++attempts == succeed_on ? &result : NULL;
+}
+
+static void check_start(const char *display, int delay, int success, int count) {
+    assert(setenv("WAYLAND_DISPLAY", display, 1) == 0);
+    attempts = 0;
+    elapsed = delay;
+    succeed_on = success;
+    struct tp_hw_backend *backend = __wrap_tp_nested_backend_create(NULL, NULL);
+    assert(attempts == count);
+    assert(backend == (count == success ? &result : NULL));
+}
+
 int main(void) {
+    const char *wslg = "/mnt/wslg/runtime-dir/wayland-0";
+    check_start(wslg, 2000, 1, 1);
+    check_start(wslg, 2000, 2, 2);
+    check_start(wslg, 2000, 0, 2);
+    check_start(wslg, 1, 0, 1);
+    check_start("/tmp/wayland-0", 2000, 0, 1);
     struct tp_nested_backend backend = {0};
     struct tp_nested_output output = {.xdg_toplevel_id = 23};
     output.wlr.width = 1280;

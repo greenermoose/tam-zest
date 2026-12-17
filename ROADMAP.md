@@ -52,7 +52,7 @@ All by Fred on 2026-12-16:
 | Version | Milestone | Status |
 | --- | --- | --- |
 | **0.2.0** | Slice 4: build and launch inside WSL, with preliminary Linux checks | Done on Linux |
-| **0.2.1** | Slice 5: trial on Fred's Windows 11 laptop | Planned |
+| **0.2.1** | Slice 5: trial on Fred's Windows 11 laptop | In progress |
 | **0.2.2** | Slice 6: newcomer trial, ready for source release | Planned |
 
 ### Phase PH03: Mac app (0.3.x) — [P03-mac-app.md](plans/P03-mac-app.md)
