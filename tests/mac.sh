@@ -9,15 +9,16 @@ app="$prefix/Tam Zest.app"
 touch "$prefix/unrelated"
 make copy-mac PREFIX="$prefix"
 codesign --verify --strict "$app"
-if test -f "$app/Contents/Resources/root.ext4"; then
+if test -f "$prefix/.tam-zest-guest/root.ext4"; then
     "$app/Contents/MacOS/tam-zest" --test
 fi
 make copy-mac PREFIX="$prefix"
-if test -f "$app/Contents/Resources/root.ext4"; then
+if test -f "$prefix/.tam-zest-guest/root.ext4"; then
     "$app/Contents/MacOS/tam-zest" --test
 fi
 make uninstall PREFIX="$prefix"
 test ! -e "$app"
+test ! -e "$prefix/.tam-zest-guest"
 test -f "$prefix/unrelated"
 mkdir "$app"
 touch "$app/unrelated"

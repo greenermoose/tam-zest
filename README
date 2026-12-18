@@ -134,9 +134,10 @@ space and time for both downloads. Interrupted downloads resume on retry.
 Completed guest build steps are kept in build/.
 
 Open Tam Zest.app in ~/Applications (or your absolute PREFIX directory).
-On the M1 trial, the first launch took over a minute before the window
-appeared; the Mac Dock icon bounced during that wait. Later launches
-were much quicker.
+The window opens immediately with a startup indicator while the guest
+boots (about 10–15 seconds). The guest image is stored alongside the app
+in a hidden .tam-zest-guest directory so macOS launches the app without
+re-hashing the disk image, and make uninstall removes both.
 The guest signs in automatically and opens the desktop and tour. It uses
 software rendering, four virtual CPUs, 4 GiB RAM and NAT networking. Each
 start uses a disposable writable copy of the guest. Save nothing you
