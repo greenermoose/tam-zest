@@ -137,7 +137,7 @@ int main(int argc, const char **argv) {
         VZLinuxBootLoader *boot = [[VZLinuxBootLoader alloc]
             initWithKernelURL:file(dir, @"Image")];
         boot.initialRamdiskURL = file(dir, bootstrap ? @"bootstrap.img" : @"initramfs-linux.img");
-        NSString *command = @"root=/dev/vda rw rootwait console=tty0 console=hvc0 systemd.mask=sshd.service systemd.mask=sshd.socket";
+        NSString *command = @"root=/dev/vda rw rootwait console=tty0 console=hvc0 systemd.mask=sshd.service systemd.mask=sshd.socket systemd.mask=serial-getty@hvc0.service";
         if (bootstrap) {
             command = [command stringByAppendingString:@" rdinit=/zest-init"];
         } else if (provision) {
