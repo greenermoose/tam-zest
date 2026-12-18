@@ -148,9 +148,11 @@ Run make test for installation, guest boot, browser typing, workspace
 switching, sandbox verification and removal checks. Quit the app before
 running make uninstall or make clean.
 
-The automated recipe passed on an M1 with macOS 27.2.1. The newcomer
-review is pending. The base digest comes from the signed August 2026
-generic ARM64 archive; if upstream replaces that archive, a newly
+Tested on: Apple Silicon MacBook Pro (MacBookPro17,1, Apple M1, 8-core,
+16 GB RAM, macOS 27.2.1 build 26B131, Command Line Tools SDK 27.3, Apple
+clang 21.0.0). 8 GB Apple Silicon Macs and Intel Macs are untested. The
+newcomer review is pending. The base digest comes from the signed August
+2026 generic ARM64 archive; if upstream replaces that archive, a newly
 verified pin is required.
 
 

@@ -288,6 +288,16 @@ help was needed, fix the instructions or behavior and repeat unaided.
 any remaining misses and the README states exactly which Macs were tested.
 This establishes readiness for a source release. Publication is separate.
 
+### Trial hardware recorded, 2026-12-18
+
+- **Model:** MacBook Pro (`MacBookPro17,1`, Model Number `G11C3LL/A`)
+- **Chip / architecture:** Apple M1, 8 cores (4 Performance, 4 Efficiency), `arm64`
+- **Memory:** 16 GB
+- **macOS:** 27.2.1 (Build `26B131`, Darwin 27.2.0 `RELEASE_ARM64_T8103`)
+- **Toolchain:** Apple Command Line Tools, macOS SDK 27.3, Apple clang 21.0.0 (`clang-2100.5.3.3`)
+
+Interactive walkthrough pending.
+
 ## Dependencies, risks and open points
 
 Use the Mac system frameworks and C toolchain. Keep distro tools in the
