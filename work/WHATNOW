@@ -4,7 +4,7 @@ Updated: 2026-12-18, with W12
 
 STATE
 
-  0.3.2 on dev. Fred accepted Windows feasibility in W6. Meta failed
+  0.3.3 on dev. Fred accepted Windows feasibility in W6. Meta failed
   under WSLg. Clickable tags passed on Linux. See P02 for deferred checks.
   W9 passed the stock Mac window trial. W10 booted verified Arch Linux
   ARM and built all five demo pins on M1. The opt-in playpen software
@@ -15,25 +15,23 @@ STATE
   tag and sandbox checks. The final test took 7m 20s. The guest uses
   3.56 GB on its filesystem after trimming. Downloads were 1.70 GB,
   above the working target. See P03 and the dependency audit.
-  W12 began Fred's fresh-clone interactive trial. He confirmed the
-  desktop and quick relaunch, but Leave Tamlinux restarted the guest
-  session. The corrected guest shuts down on session exit in two
-  automated tests and is installed for Fred's retest. First launch was
-  slow with a bouncing icon. See P03 for measurements and pending checks.
+  W12 completed Fred's fresh-clone interactive trial. The guest shutdown
+  fix passed both automated and interactive tests. Fred confirmed all
+  interactions and no prompts. Uninstall and cleanup passed. First
+  launch was slow with a bouncing icon. See P03 for measurements and
+  all twelve criteria, including the size and untested hardware misses.
   P04 tracks full ARM64 support independently of the demo.
 
 NEXT
 
-  1. Finish P03 slice 10 (0.3.3). Fred retests Leave Tamlinux in the
-     corrected app already installed on the M1.
-  2. Check focus, keys, clickable tags, resize and removal, measure
-     idle CPU, and review all twelve key criteria with Fred.
-  3. Record any size and performance misses, untested hardware and
-     remaining issues before the newcomer trial in slice 11.
+  1. Start P03 slice 11 (0.3.4) when a newcomer can follow the README
+     unaided. Improve first-launch feedback and review the size miss.
+  2. Record exactly which Macs were tested and obtain Fred's acceptance
+     of remaining misses before source-release readiness.
 
 WAITING FOR FRED
 
-  Fred's interactive retest and criteria review. Keep commits local.
+  Fred's newcomer trial. Keep commits local.
 
 REACHING THE M1
 

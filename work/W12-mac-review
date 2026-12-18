@@ -3,7 +3,7 @@ W12 MAC EXPERIENCE REVIEW
 Date: 2026-12-18
 AI harness: Codex 0.178.0
 AI model: gpt-6.2-sol
-Commits: With this record
+Commits: 6d0fb77, with this record
 Continues: W11
 Transcript: Retained privately by the author.
 
@@ -14,6 +14,9 @@ GUIDANCE
   Fred: "Relaunch was quick. I have to close the enclosing window to get
   Tamlinux to end."
   Fred: "Briefly disappears then reappears."
+  Fred: "Leave Tamlinux works."
+  Fred: "It all works."
+  Fred: "No prompts"
 
 DONE
 
@@ -21,8 +24,9 @@ DONE
   Fred confirmed the desktop and quick relaunch. Measured 1.70 GB
   downloaded and a sampled build VM peak of 5,070,384 KiB RSS.
   The guest login unit now powers off on session exit. Two automated
-  launches exercised the changed path, and make test passed. Installed
-  the corrected app for Fred to try. See P03 for detailed measurements.
+  launches exercised the changed path, and make test passed. Fred
+  confirmed Leave Tamlinux, all interactive checks and no prompts.
+  Default uninstall and cleanup passed. See P03 for all twelve criteria.
 
 FAILED
 
@@ -31,5 +35,5 @@ FAILED
 
 HANDOFF
 
-  Keep version 0.3.2 until Fred completes the interactive retest and
-  remaining criteria review. The corrected app is ready on the M1.
+  Slice 10 passed. Start the 0.3.4 newcomer trial. First-launch feedback,
+  download size and hardware breadth remain open.

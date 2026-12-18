@@ -1,6 +1,6 @@
 # P03 — Try Tamlinux on macOS
 
-- **Phase** PH03, in progress. Current tam-zest version 0.3.2 on dev. Slices 7–9 done.
+- **Phase** PH03, in progress. Current tam-zest version 0.3.3 on dev. Slices 7–10 done.
 - **Milestones** 0.3.0 through 0.3.4. No Tamlinux version assigned.
 
 ## Goal
@@ -243,12 +243,40 @@ login unit now powers off on session exit instead of restarting. The
 automated test reports its result before quitting the compositor, then
 relies on the same login shutdown path as the interactive session.
 Both rebuilt guest test launches powered off and the full `make test`
-passed, including repeat installation and removal. The corrected app is
-installed for Fred to retest Leave Tamlinux in a normal window.
+passed, including repeat installation and removal. Fred reopened the
+corrected app and confirmed Leave Tamlinux worked. He also confirmed
+focus across Mac and guest apps, typing, scrolling, resize, text clarity,
+Chromium browsing, clickable tags and Meta shortcuts. No prompts
+required his input. The corrected relaunch reached the VM immediately.
 
-**Pending:** Fred's retest, focus, resizing, browser and tag review,
-idle CPU measurement, default-prefix removal and final criteria review.
-Keep 0.3.2 until interactive acceptance is complete.
+During a 30-second quiet desktop interval, 29 host process samples
+averaged 4.90% CPU in the VM service and 1.22% in the app (100% is one
+CPU core). Peak sampled RSS across the final interactive session was
+2,192,080 KiB for the VM service and 95,568 KiB for the app. After Leave
+Tamlinux both processes and the temporary session directory were gone.
+Plain `make uninstall` and `make clean` removed the app and build tree;
+the source checkout remained.
+
+### Twelve-criteria review
+
+| Criterion | Slice 10 result |
+|---|---|
+| 1. Two commands | Passed, fresh clone and default make/install. |
+| 2. Minimal tools | Passed, existing Command Line Tools and Mac frameworks. |
+| 3. Missing prerequisites | Actionable tool/SDK checks passed in slice 9. |
+| 4. No technical questions | Passed, Fred reported no prompts. |
+| 5. Little interruption | Passed, no privilege prompts or restarts. |
+| 6. Quick | Build/install about 4m 21s; relaunch quick. First launch had 71s with no window. Exact 50 Mbit/s target untested. |
+| 7. Size | 1.70 GB measured downloads; above 1.5 GB target. |
+| 8. Ordinary hardware | M1 16 GB passed; 8 GB and Intel Macs untested. |
+| 9. Worth looking at | Fred confirmed desktop interaction, browsing and workspaces. |
+| 10. Safe | Disposable guest, NAT, no host shares or guest inbound services; no host settings changed. |
+| 11. Easy to leave | Passed after shutdown fix; default uninstall and clean verified. |
+| 12. Failures explain themselves | Missing tools, invalid image and download retry verified in slice 9; first-launch feedback remains open. |
+
+**Slice 10 passed on 2026-12-18.** Version 0.3.3 records Fred's
+interactive Mac acceptance. Carry the download-size miss, first-launch
+feedback and untested hardware into the newcomer trial.
 
 ## Slice 11 — Newcomer trial (0.3.4)
 
