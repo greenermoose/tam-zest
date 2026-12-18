@@ -41,19 +41,28 @@ Keep Intel untested until the same checks pass on an Intel Mac with macOS
 
 The Darwin build path is implemented locally with AppKit and Virtualization,
 an ad-hoc entitlement, a read-only live ISO, 4 GiB RAM and four CPUs.
-The initial stock guest will be Fedora Workstation aarch64
+The initial stock guest is Fedora Workstation 45 aarch64
 ([official download and verification](https://fedoraproject.org/workstation/download/)).
 Its roughly 2.8 GiB ISO exceeds the final download target; the smaller
-Tamlinux recipe comes later. No guest image has been downloaded or published.
+Tamlinux recipe comes later. Fred downloaded and verified the stock ISO locally; no image was published.
 Dependencies for this slice are the Mac Command Line Tools and system
 frameworks as anticipated in the dependency audit.
 
-The source is prepared on Linux. The existing Linux `make -j4 test` suite
-passed from a disposable snapshot using the five pinned local Git sources.
-The Mac property lists parse, the test script passes shell syntax checks,
-and the Darwin Makefile expands. Compilation, signing, VM boot, input,
-Retina scaling, close/relaunch and Mac installation tests remain pending
-on the M1. Keep VERSION at 0.2.0 until the slice passes.
+The existing Linux `make -j4 test` suite passed from a disposable snapshot.
+On the M1 Mac (macOS 27.2.1), the installed Command Line Tools initially
+provided SDK 11.3. After Fred installed updated tools, SDK 27.3 and Apple
+clang 21.0.0 were active. Corrected the Objective-C CPUCount property and
+removed a compiler extension warning. `make`, ad-hoc signing, `make install`
+and `make test` passed. The signed app has the virtualization entitlement.
+The installation tests covered repeated installation, removal and preservation
+of unrelated files. Fred confirmed that Fedora booted to its live installer
+prompt. With the VM running, a process sample showed 4,905,008 KiB RSS for
+the virtualization service and 23,680 KiB for the app; this is one sample,
+not a peak or total system memory measurement.
+
+Interactive input, Retina scaling and close/relaunch are pending. Keep
+VERSION at 0.2.0 until the slice passes.
+
 
 ## Slice 8 — First Tamlinux desktop (0.3.1)
 

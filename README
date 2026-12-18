@@ -116,8 +116,9 @@ MACOS DEVELOPMENT TRIAL (SLICE 7)
 
 The first Mac window is a development prototype for Apple silicon.
 It boots a stock Linux live desktop. The Tamlinux guest follows in
-slice 8. Command Line Tools are required (xcode-select --install).
-No developer account is intended to be needed; this remains untested.
+slice 8. Current Command Line Tools are required (xcode-select --install).
+Check xcrun --show-sdk-version; the SDK must be at least 13.
+Local app signing and launch passed without a developer signing account.
 
 For this trial obtain the official Fedora Workstation aarch64 live ISO
 from https://fedoraproject.org/workstation/download/ and verify its

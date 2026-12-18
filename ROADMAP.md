@@ -5,7 +5,7 @@ and in a native app on macOS: "Get a zest for Tamlinux".
 
 - **Current version:** `0.2.0` (branch `dev`)
 - **Progress:** Windows feasibility accepted on 2026-12-17. Next is
-  [P03 slice 7](plans/P03-mac-app.md), the first native Mac window (source implemented; Mac trial pending).
+  [P03 slice 7](plans/P03-mac-app.md), the first native Mac window (built and booted Fedora on M1; interactive checks pending).
   The Mac guest recipe follows the first desktop in slice 9.
 - **Versioning:** Minor versions follow the phases. Patch versions mark
   milestones and fixes within a phase.
@@ -60,7 +60,7 @@ All by Fred on 2026-12-16:
 
 | Version | Milestone | Status |
 | --- | --- | --- |
-| **0.3.0** | Slice 7 — Open a stock ARM64 Linux guest in a locally built Mac window without a developer account | Source implemented; Mac validation pending |
+| **0.3.0** | Slice 7 — Open a stock ARM64 Linux guest in a locally built Mac window without a developer account | Mac build, signing and Fedora boot passed; interactive checks pending |
 | **0.3.1** | Slice 8 — Use the Tamlinux desktop, dock, terminal and Chromium on Apple silicon | Planned |
 | **0.3.2** | Slice 9 — Build the guest automatically and reach the desktop unattended | Planned |
 | **0.3.3** | Slice 10 — Fred verifies the Mac experience, resource use and removal | Planned |

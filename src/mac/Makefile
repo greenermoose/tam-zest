@@ -7,7 +7,7 @@ image := $(app)/Contents/Resources/guest.iso
 
 check:
 	@for t in $(firstword $(CC)) codesign xcrun shasum ditto plutil; do command -v "$$t" >/dev/null || { echo "Missing $$t. Install Apple's Command Line Tools."; exit 1; }; done
-	@xcrun --show-sdk-path >/dev/null
+	@sdk=$$(xcrun --show-sdk-version) && test "$${sdk%%.*}" -ge 13 || { echo 'macOS SDK 13 or newer required. Update Apple Command Line Tools.'; exit 1; }
 	@test "$$(uname -m)" = arm64 || { echo 'Slice 7 requires an Apple silicon Mac.'; exit 1; }
 
 all: check

@@ -392,10 +392,20 @@ tam-twig supplies tam-dock and tam-last supplies the terminal and terminfo.
 No bootloader, guest kernel, VM, system desktop services or Grow installation
 are involved. The test can use grim for optional screenshots.
 
-## Planned Mac trial
+## Mac guest dependency audit
 
-[P03](../plans/P03-mac-app.md) will test Apple's Command Line Tools,
+[P03](../plans/P03-mac-app.md) tests Apple's Command Line Tools,
 AppKit and Virtualization with a stock ARM64 guest. Recheck the five
 demo pins, guest kernel, virtual graphics and input, fonts and Chromium
 on the selected ARM64 base. Record measured package versions and sizes
-separately from the x86_64 figures above. No Mac results yet.
+separately from the x86_64 figures above.
+
+## First Mac VM trial, 2026-12-17
+
+M1 MacBook Pro, 16 GB, macOS 27.2.1. Command Line Tools SDK 11.3 was
+too old; SDK 27.3 with Apple clang 21.0.0 compiled the corrected app.
+The app uses the system AppKit and Virtualization frameworks and local
+codesign. Fedora Workstation 45 aarch64 live ISO (2.8 GiB) matched its
+verified checksum and booted. No extra Mac packages or developer
+signing account were used. The guest is read-only with no host sharing
+or network device. ARM64 Tamlinux package selection remains slice 8.

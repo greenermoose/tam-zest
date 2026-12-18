@@ -59,7 +59,7 @@
     VZVirtualMachineConfiguration *config = [[VZVirtualMachineConfiguration alloc] init];
     config.platform = [[VZGenericPlatformConfiguration alloc] init];
     config.bootLoader = boot;
-    config.cpuCount = 4;
+    config.CPUCount = 4;
     config.memorySize = 4ULL * 1024 * 1024 * 1024;
     config.storageDevices = @[[[VZUSBMassStorageDeviceConfiguration alloc]
         initWithAttachment:attachment]];
@@ -87,7 +87,11 @@
     NSError *error = nil;
     VZVirtualMachineConfiguration *config = [self configuration:&error];
     if (config == nil) {
-        [self showError:error.localizedDescription ?: @"Check the guest ISO and temporary directory, then rebuild."];
+        NSString *message = error.localizedDescription;
+        if (message == nil) {
+            message = @"Check the guest ISO and temporary directory, then rebuild.";
+        }
+        [self showError:message];
         [NSApp terminate:nil];
         return;
     }

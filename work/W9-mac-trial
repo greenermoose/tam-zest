@@ -1,0 +1,33 @@
+W9 FIRST MAC BUILD AND LIVE GUEST
+
+Date: 2026-12-17
+AI harness: Codex 0.178.0
+AI model: gpt-6.2-sol
+Commits: With this record
+Continues: W8
+
+GUIDANCE
+
+  Fred: "Installed"
+  Fred: "Fedora has booted and is asking me whether to install to the
+  hard drive."
+
+DONE
+
+  Verified the M1 and macOS 27.2.1. The SDK was 11.3; Fred installed
+  newer Command Line Tools (SDK 27.3, Apple clang 21.0.0).
+  Fixed CPUCount spelling and a compiler warning, checked SDK age.
+  The Fedora Workstation 45 aarch64 ISO checksum matched.
+  Build, ad-hoc signing, install and Mac make test passed.
+  Opened the app; the VM service ran and Fred confirmed Fedora boot.
+
+FAILED
+
+  The old SDK lacked required APIs. Initial compile with the new SDK
+  exposed Objective-C CPUCount spelling. Both resolved.
+  Live interaction and close/relaunch are still pending.
+
+HANDOFF
+
+  Finish the live desktop checks and seek slice 7 acceptance.
+  Only then advance VERSION to 0.3.0 and start slice 8.
