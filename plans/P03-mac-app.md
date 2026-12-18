@@ -215,6 +215,41 @@ Aim for 20 minutes to desktop at 50 Mbit/s, 30 seconds to relaunch,
 under 1.5 GB fetched and operation on an 8 GB Mac. Record misses and
 untested hardware explicitly. A 16 GB trial alone cannot verify 8 GB.
 
+### Implementation progress, 2026-12-18
+
+Fred built and installed from a fresh clone of 0.3.2 on the M1 using
+plain `make` and `make install`. The sampled build ran for 3m 41s, and
+installation for 40s. The first Finder launch spent 71 seconds before
+the virtualization service appeared, with only a bouncing Dock icon.
+macOS logged an ad-hoc signing warning. The next launch was immediate
+at the process level, and Fred confirmed a quick relaunch. The signing
+warning does not establish the cause of the entire delay.
+
+The base archive and guest network counter totalled 1,696,417,984 bytes,
+above the 1.5 GB target. This excludes the source clone and host network
+overhead. Guest filesystem use was 3,555,360,768 bytes. The Mac reported
+9,435,860 KiB allocated to build/ and 3,622,244 KiB to the installed app;
+APFS clones share blocks. The observed VM-service RSS peak during the
+build was 5,070,384 KiB; during the first interactive run it was
+1,880,032 KiB. The Mac already had roughly 3.7 GiB swap in use before
+the build, and its reported memory free percentage ranged from 63–73%
+during the original trial. The connection was not limited to 50 Mbit/s,
+and neither the 8 GB nor Intel Mac target is verified.
+
+Fred confirmed the desktop and quick relaunch, and found that Leave
+Tamlinux briefly exited the compositor before returning to a new desktop.
+Closing the native window stopped both the app and VM. The guest's
+login unit now powers off on session exit instead of restarting. The
+automated test reports its result before quitting the compositor, then
+relies on the same login shutdown path as the interactive session.
+Both rebuilt guest test launches powered off and the full `make test`
+passed, including repeat installation and removal. The corrected app is
+installed for Fred to retest Leave Tamlinux in a normal window.
+
+**Pending:** Fred's retest, focus, resizing, browser and tag review,
+idle CPU measurement, default-prefix removal and final criteria review.
+Keep 0.3.2 until interactive acceptance is complete.
+
 ## Slice 11 — Newcomer trial (0.3.4)
 
 Give a newcomer only the repository link. Observe setup, build, launch,

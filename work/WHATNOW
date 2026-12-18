@@ -1,6 +1,6 @@
 WHATNOW
 
-Updated: 2026-12-18, with W11
+Updated: 2026-12-18, with W12
 
 STATE
 
@@ -15,21 +15,25 @@ STATE
   tag and sandbox checks. The final test took 7m 20s. The guest uses
   3.56 GB on its filesystem after trimming. Downloads were 1.70 GB,
   above the working target. See P03 and the dependency audit.
+  W12 began Fred's fresh-clone interactive trial. He confirmed the
+  desktop and quick relaunch, but Leave Tamlinux restarted the guest
+  session. The corrected guest shuts down on session exit in two
+  automated tests and is installed for Fred's retest. First launch was
+  slow with a bouncing icon. See P03 for measurements and pending checks.
   P04 tracks full ARM64 support independently of the demo.
 
 NEXT
 
-  1. Start P03 slice 10 (0.3.3). Fred follows the README from a fresh
-     Mac checkout and tries the installed app in a normal window.
-  2. Check focus, keys, clickable tags, resize, guest shutdown, window
-     close, quick relaunch and removal. Measure Mac resource use and
-     review all twelve key criteria with Fred.
+  1. Finish P03 slice 10 (0.3.3). Fred retests Leave Tamlinux in the
+     corrected app already installed on the M1.
+  2. Check focus, keys, clickable tags, resize and removal, measure
+     idle CPU, and review all twelve key criteria with Fred.
   3. Record any size and performance misses, untested hardware and
      remaining issues before the newcomer trial in slice 11.
 
 WAITING FOR FRED
 
-  Fred's slice 10 interactive Mac review. Keep commits local.
+  Fred's interactive retest and criteria review. Keep commits local.
 
 REACHING THE M1
 

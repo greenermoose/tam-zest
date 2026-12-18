@@ -5,7 +5,7 @@ for attempt in {1..180}; do
     if test -f /home/zest/.zest-test-passed; then
         cat /home/zest/.zest-test-log
         echo 'ZEST: desktop test complete'
-        systemctl poweroff
+        touch /run/zest-test-reported
         exit 0
     fi
     sleep 1

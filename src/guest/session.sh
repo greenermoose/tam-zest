@@ -7,6 +7,5 @@ fi
 /usr/local/lib/zest/launch
 if grep -qw 'zest.test=1' /proc/cmdline; then
     wait
-    exit 0
 fi
-systemctl poweroff
+# Ending the login session lets the system getty unit power off the VM.

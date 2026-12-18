@@ -131,12 +131,16 @@ space and time for both downloads. Interrupted downloads resume on retry.
 Completed guest build steps are kept in build/.
 
 Open Tam Zest.app in ~/Applications (or your absolute PREFIX directory).
+On the M1 trial, the first launch took over a minute before the window
+appeared; the Mac Dock icon bounced during that wait. Later launches
+were much quicker.
 The guest signs in automatically and opens the desktop and tour. It uses
 software rendering, four virtual CPUs, 4 GiB RAM and NAT networking. Each
 start uses a disposable writable copy of the guest. Save nothing you
 need to keep inside the trial.
 
-Close the window or use Command+Q, then reopen it to repeat the trial.
+Choose Go > Leave Tamlinux, close the window or use Command+Q, then
+reopen it to repeat the trial.
 Run make test for installation, guest boot, browser typing, workspace
 switching, sandbox verification and removal checks. Quit the app before
 running make uninstall or make clean.

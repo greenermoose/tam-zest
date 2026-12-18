@@ -1,0 +1,35 @@
+W12 MAC EXPERIENCE REVIEW
+
+Date: 2026-12-18
+AI harness: Codex 0.178.0
+AI model: gpt-6.2-sol
+Commits: With this record
+Continues: W11
+Transcript: Retained privately by the author.
+
+GUIDANCE
+
+  Fred: "Do slice 10 of tam-zest, the interactive Mac experience review."
+  Fred: "Implement the plan."
+  Fred: "Relaunch was quick. I have to close the enclosing window to get
+  Tamlinux to end."
+  Fred: "Briefly disappears then reappears."
+
+DONE
+
+  Fresh 0.3.2 source clone, plain make and make install on the M1.
+  Fred confirmed the desktop and quick relaunch. Measured 1.70 GB
+  downloaded and a sampled build VM peak of 5,070,384 KiB RSS.
+  The guest login unit now powers off on session exit. Two automated
+  launches exercised the changed path, and make test passed. Installed
+  the corrected app for Fred to try. See P03 for detailed measurements.
+
+FAILED
+
+  First Finder launch showed only a bouncing icon for over a minute.
+  Leave Tamlinux restarted the desktop in the original build.
+
+HANDOFF
+
+  Keep version 0.3.2 until Fred completes the interactive retest and
+  remaining criteria review. The corrected app is ready on the M1.

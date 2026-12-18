@@ -55,4 +55,10 @@ test -n "$renderer"
 grep -E '^Seccomp:[[:space:]]*2$' "/proc/$renderer/status"
 grep -E '^NoNewPrivs:[[:space:]]*1$' "/proc/$renderer/status"
 touch "$HOME/.zest-test-passed"
+# Wait for the test service to report the result before leaving the desktop.
+for attempt in {1..10}; do
+    test -f /run/zest-test-reported && break
+    sleep 1
+done
+test -f /run/zest-test-reported
 tam-pane msg dispatch quit
