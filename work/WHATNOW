@@ -1,6 +1,6 @@
 WHATNOW
 
-Updated: 2026-12-18, with W13
+Updated: 2026-12-18, with W14
 
 STATE
 
@@ -24,13 +24,21 @@ STATE
   W13 brought tam-zest up to the tam-idol 1.8.1 standard (README
   declaration, playpen/README-playpen, tools/make-timer.lua, and
   Makefile TIMING wiring).
+  W14 recorded exact tested Mac specs (MacBookPro17,1, Apple M1 16 GB,
+  macOS 27.2.1, SDK 27.3) and fixed three walkthrough friction issues:
+  ANSI escape stripping on guest serial stdout (src/mac/ansi.h +
+  tests/ansi.c), out-of-bundle .tam-zest-guest layout (shrinking
+  Tam Zest.app to 92 KB) plus immediate startup window in main.m, and
+  masking serial-getty@hvc0.service during unattended make runs. Fred
+  confirmed make, make install, and opening Tam Zest.app run much
+  faster.
 
 NEXT
 
-  1. Start P03 slice 11 (0.3.4) when a newcomer can follow the README
-     unaided. Improve first-launch feedback and review the size miss.
-  2. Record exactly which Macs were tested and obtain Fred's acceptance
-     of remaining misses before source-release readiness.
+  1. Complete P03 slice 11 (0.3.4) with an independent unaided newcomer
+     following the README, and review the 1.70 GB download-size miss.
+  2. Obtain Fred's acceptance of remaining misses (download size, 8 GB
+     and Intel Macs untested) before source-release readiness.
 
 WAITING FOR FRED
 

@@ -288,15 +288,40 @@ help was needed, fix the instructions or behavior and repeat unaided.
 any remaining misses and the README states exactly which Macs were tested.
 This establishes readiness for a source release. Publication is separate.
 
-### Trial hardware recorded, 2026-12-18
+### Walkthrough and fixes, 2026-12-18
 
+Tested hardware recorded (`6687a85`, also in `README`):
 - **Model:** MacBook Pro (`MacBookPro17,1`, Model Number `G11C3LL/A`)
 - **Chip / architecture:** Apple M1, 8 cores (4 Performance, 4 Efficiency), `arm64`
 - **Memory:** 16 GB
 - **macOS:** 27.2.1 (Build `26B131`, Darwin 27.2.0 `RELEASE_ARM64_T8103`)
 - **Toolchain:** Apple Command Line Tools, macOS SDK 27.3, Apple clang 21.0.0 (`clang-2100.5.3.3`)
 
-Interactive walkthrough pending.
+Fred walked through the Mac build, install and launch and found three
+newcomer-friction issues, all fixed on `dev`:
+1. **Cursor Position Report leak after `make` (`0237fc6`):** systemd's
+   `ESC[6n` query on `hvc0` caused the Mac terminal to write a Cursor
+   Position Report (`;48...;141R`) onto the shell prompt after `make`
+   exited. Added a stateful C17 ANSI/VT filter (`src/mac/ansi.h`) for
+   stdout forwarding in `src/mac/guest.m` and `src/mac/main.m` (raw
+   serial logs preserved on disk) plus `tests/ansi.c`.
+2. **Slow first launch and `make install` (`6b3b0da`):** storing the
+   3.6 GB `root.ext4` inside `Tam Zest.app/Contents/Resources/` forced
+   `codesign` and macOS first-launch signature verification to hash the
+   entire disk image (~71 s bouncing Dock icon, ~40 s `make install`).
+   Moved the guest files into a hidden `.tam-zest-guest` sibling
+   directory alongside `Tam Zest.app` (shrinking the signed `.app` to
+   92 KB, still cleaned up by `make uninstall`) and added an immediate
+   "Starting Tamlinux…" startup window with spinner in `src/mac/main.m`.
+3. **Misleading `alarm login:` pause during `make` (`dc1bdfa`):** masked
+   `serial-getty@hvc0.service` on `guest-builder`'s kernel command line
+   so unattended `make` runs no longer display an unusable login prompt
+   while `provision.service` waits on DNS and installs packages.
+
+Fred re-ran `make`, `make install`, and `Tam Zest.app` on the M1 and
+confirmed all three run much faster. Independent unaided newcomer trial,
+download size (1.70 GB vs 1.5 GB target), and 8 GB / Intel Mac breadth
+remain open for closing 0.3.4.
 
 ## Dependencies, risks and open points
 

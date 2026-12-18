@@ -1,0 +1,61 @@
+W14 MAC WALKTHROUGH AND NEWCOMER-FRICTION FIXES
+
+Date: 2026-12-18
+AI harness: Antigravity 1.6.0
+AI model: Gemini 4 Neon
+Commits: 6687a85, 0237fc6, 6b3b0da, dc1bdfa, with this record
+Continues: W13
+Transcript: Retained privately by the author.
+
+GUIDANCE
+
+  Fred: "I'm going to go through this process. Please use SSH to record
+  exactly which Mac this is being tested on."
+  Fred: "After the make command, I see a line of text starting with ;48
+  and ending with ;141R on the command line. This happened last time,
+  too. What is that about?"
+  Fred: "Do that stripping."
+  Fred: "Is there any way to have something show sooner besides a
+  bouncing icon the first time you try the Tam Zest.app. It takes so
+  long to open!"
+  Fred: "When I run make it seems to linger on alarm login:. Am I
+  supposed to do something at that point? It eventually continues."
+  Fred: "The new make and make install and open Tam Zest.app run much
+  faster! Great work."
+
+DONE
+
+  Recorded exact tested Apple Silicon Mac specs (MacBookPro17,1, Apple
+  M1 8-core, 16 GB RAM, macOS 27.2.1 build 26B131, SDK 27.3, Apple
+  clang 21.0.0) in README and P03.
+
+  Stripped ANSI/VT escape sequences from Mac guest serial stdout via a
+  stateful C17 filter (src/mac/ansi.h) in guest.m and main.m, with
+  unit tests in tests/ansi.c run on Linux and macOS. Raw on-disk serial
+  logs remain unchanged.
+
+  Moved the guest disk image out of the signed Tam Zest.app bundle into
+  a hidden .tam-zest-guest sibling directory (shrinking Tam Zest.app to
+  92 KB, removed by make uninstall) and added an immediate "Starting
+  Tamlinux..." window with spinner in main.m while preparing the VM on
+  a background queue.
+
+  Masked serial-getty@hvc0.service on guest-builder's kernel command
+  line so unattended make runs do not display an unusable alarm login:
+  prompt.
+
+  Verified C unit tests, strict -Werror Apple clang builds, and
+  tests/mac.sh install/uninstall/signing checks on the M1. Fred
+  confirmed make, make install, and opening Tam Zest.app run much
+  faster.
+
+FAILED
+
+  Nothing failed in the final checks.
+
+HANDOFF
+
+  First-launch feedback, ANSI prompt leak, and alarm login: pause are
+  resolved. Independent unaided newcomer trial (P03 slice 11 / 0.3.4),
+  download size (1.70 GB vs 1.5 GB target), and 8 GB / Intel Mac
+  breadth remain open.
