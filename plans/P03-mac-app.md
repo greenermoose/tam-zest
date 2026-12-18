@@ -1,6 +1,6 @@
 # P03 — Try Tamlinux on macOS
 
-- **Phase** PH03, in progress. Current tam-zest version 0.2.0 on dev.
+- **Phase** PH03, in progress. Current tam-zest version 0.3.0 on dev. Slice 7 done.
 - **Milestones** 0.3.0 through 0.3.4. No Tamlinux version assigned.
 
 ## Goal
@@ -59,8 +59,15 @@ of unrelated files. Fred saw the full graphical Fedora live desktop after bootin
 the virtualization service and 23,680 KiB for the app; this is one sample,
 not a peak or total system memory measurement.
 
-Interactive input, Retina scaling and close/relaunch are pending. Keep
-VERSION at 0.2.0 until the slice passes.
+Fred confirmed that moving and resizing the window, typing, clicking,
+scrolling, Retina text and pointer alignment, and closing and relaunching
+all worked. The app and virtualization service had new process IDs after
+relaunch, and the initial processes were gone. A second RSS sample after
+relaunch showed 6,953,712 KiB for the VM service and 78,816 KiB for the app.
+This increases the importance of measuring memory on an 8 GB Mac later.
+
+**Slice 7 passed on 2026-12-17.** Version 0.3.0 records the first native
+Mac window, local signing and stock ARM64 guest trial. Start slice 8.
 
 
 ## Slice 8 — First Tamlinux desktop (0.3.1)

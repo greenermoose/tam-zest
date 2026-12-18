@@ -11,6 +11,8 @@ GUIDANCE
   Fred: "Installed"
   Fred: "Fedora has booted and is asking me whether to install to the
   hard drive."
+  Fred: "Move, resize and relaunch all work for Tam Zest."
+  Fred confirmed typing, clicking, scrolling and Retina alignment.
 
 DONE
 
@@ -20,15 +22,16 @@ DONE
   The Fedora Workstation 45 aarch64 ISO checksum matched.
   Build, ad-hoc signing, install and Mac make test passed.
   Opened the app; the VM service ran and Fred confirmed that the full
-  graphical Fedora desktop appeared.
+  graphical Fedora desktop appeared. Fred verified all interaction and
+  relaunch checks. Process identities confirmed a fresh VM after exit.
+  Slice 7 passed; advanced VERSION to 0.3.0.
 
 FAILED
 
   The old SDK lacked required APIs. Initial compile with the new SDK
   exposed Objective-C CPUCount spelling. Both resolved.
-  Live interaction and close/relaunch are still pending.
 
 HANDOFF
 
-  Finish the live desktop checks and seek slice 7 acceptance.
-  Only then advance VERSION to 0.3.0 and start slice 8.
+  Start slice 8 (0.3.1): evaluate an ARM64 rootstock and build the
+  actual Tamlinux desktop. See P03 and WHATNOW.

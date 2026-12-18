@@ -4,22 +4,24 @@ Updated: 2026-12-17, with W9
 
 STATE
 
-  0.2.0 on dev. Fred accepted Windows feasibility in W6. Meta failed
+  0.3.0 on dev. Fred accepted Windows feasibility in W6. Meta failed
   under WSLg. Clickable tags passed on Linux. See P02 for deferred checks.
   W9 built, signed and installed the Mac app on M1 with SDK 27.3.
-  Mac make test passed. Fred saw Fedora boot. Input and exit pending.
+  Mac make test passed. Fred verified Fedora, input, resize and relaunch.
   P04 tracks full ARM64 support independently of the demo.
 
 NEXT
 
-  1. Try the Fedora live desktop in the installed Mac app. Check
-     keyboard, pointer, scrolling, resize, Retina, close and relaunch.
-  2. Record acceptance in P03 and advance to 0.3.0 once the checks pass.
-  3. Start slice 8, the first Tamlinux desktop.
+  1. Start P03 slice 8 (0.3.1). Evaluate Arch Linux ARM as the guest
+     base. Verify package provenance, boot, graphics and Chromium.
+  2. Build the five pinned Tamlinux desktop components in ARM64 Linux.
+     Start tam-pane with virtual display and input devices.
+  3. Verify the dock, terminal, clickable tags and sandboxed Chromium
+     on the M1. Record resource use, blockers and results in P03.
 
 WAITING FOR FRED
 
-  Interactive Mac trial results. Keep commits local.
+  Tamlinux desktop trial once slice 8 is ready. Keep commits local.
 
 WATCH OUT
 
