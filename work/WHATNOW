@@ -23,6 +23,13 @@ WAITING FOR FRED
 
   Tamlinux desktop trial once slice 8 is ready. Keep commits local.
 
+REACHING THE M1
+
+  From bosgame, run `ssh m1` (a private alias in ~/.ssh/config, key and
+  host key already set up). Codex's sandbox has no network: request
+  escalation for every ssh, scp or rsync to the Mac, as W9 did. Do not
+  ask Fred for the address and do not stop at "no access"; try first.
+
 WATCH OUT
 
   Preserve the Windows install and Chromium sandbox. Use private test
