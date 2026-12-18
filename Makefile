@@ -120,6 +120,8 @@ _test: _all
 	@$(RUN_STAGE) "Run tam-zest tests" $(MAKE) --no-print-directory _test-run
 
 _test-run:
+	$(CC) $(flags) tests/ansi.c -o build/test-ansi
+	build/test-ansi
 	$(CC) $(flags) $(window_flags) tests/window.c build/stage/lib/libtam-wire.a build/stage/lib/libtam.a -o build/test-window
 	build/test-window
 	sh tests/recovery.sh

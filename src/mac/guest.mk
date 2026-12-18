@@ -6,7 +6,7 @@ guest := build/guest
 guest_builder := build/guest-builder
 guest_sources := $(shell find src/guest playpen/mac-arm64 -type f) pins.mk arch/packages Makefile
 
-$(guest_builder): src/mac/guest.m src/mac/entitlements.plist | check
+$(guest_builder): src/mac/guest.m src/mac/ansi.h src/mac/entitlements.plist | check
 	@mkdir -p build
 	$(CC) -std=c17 -fobjc-arc -Wall -Wextra -Wpedantic -O2 -mmacosx-version-min=13.0 -framework Foundation -framework Virtualization $< -o $@
 	codesign --force --sign - --entitlements src/mac/entitlements.plist $@

@@ -1,5 +1,8 @@
 #!/bin/sh
 set -eu
+mkdir -p build
+"${CC:-cc}" -std=c17 -Wall -Wextra -Wpedantic -O2 tests/ansi.c -o build/test-ansi
+build/test-ansi
 prefix=$(mktemp -d)
 trap 'rm -rf "$prefix"' EXIT
 app="$prefix/Tam Zest.app"

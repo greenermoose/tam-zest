@@ -5,6 +5,7 @@
 #include <errno.h>
 #include <stdlib.h>
 #include <string.h>
+#include "ansi.h"
 
 @interface Zest : NSObject <NSApplicationDelegate, NSWindowDelegate,
                             VZVirtualMachineDelegate>
@@ -253,8 +254,14 @@
         NSURL *logURL = [self.sessionDirectory URLByAppendingPathComponent:@"test.log"];
         NSData *log = [NSData dataWithContentsOfURL:logURL];
         NSData *marker = [@"ZEST: desktop test complete" dataUsingEncoding:NSUTF8StringEncoding];
-        if (log) {
-            [[NSFileHandle fileHandleWithStandardOutput] writeData:log];
+        if (log.length) {
+            NSMutableData *clean = [NSMutableData dataWithLength:log.length];
+            ansi_strip_state state = ANSI_TEXT;
+            size_t len = ansi_strip_bytes(&state, log.bytes, log.length, clean.mutableBytes);
+            if (len) {
+                clean.length = len;
+                [[NSFileHandle fileHandleWithStandardOutput] writeData:clean];
+            }
         }
         if (!log || [log rangeOfData:marker options:0 range:NSMakeRange(0, log.length)].location == NSNotFound) {
             [self showError:@"Automatic desktop test did not report completion."];

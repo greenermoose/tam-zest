@@ -3,6 +3,7 @@
 #include <fcntl.h>
 #include <sys/stat.h>
 #include <unistd.h>
+#include "ansi.h"
 
 static NSURL *file(NSURL *directory, NSString *name) {
     return [directory URLByAppendingPathComponent:name];
@@ -42,6 +43,7 @@ static VZVirtioBlockDeviceConfiguration *disk(NSURL *url, BOOL readOnly,
 @property(nonatomic) BOOL done;
 @property(nonatomic) BOOL timedOut;
 @property(nonatomic) int result;
+@property(nonatomic) ansi_strip_state ansiState;
 @end
 
 @implementation GuestBuilder
@@ -49,7 +51,14 @@ static VZVirtioBlockDeviceConfiguration *disk(NSURL *url, BOOL readOnly,
     NSData *data = [self.logReader availableData];
     if (data.length) {
         [self.log appendData:data];
-        [[NSFileHandle fileHandleWithStandardOutput] writeData:data];
+        NSMutableData *clean = [NSMutableData dataWithLength:data.length];
+        ansi_strip_state state = self.ansiState;
+        size_t len = ansi_strip_bytes(&state, data.bytes, data.length, clean.mutableBytes);
+        self.ansiState = state;
+        if (len) {
+            clean.length = len;
+            [[NSFileHandle fileHandleWithStandardOutput] writeData:clean];
+        }
     }
 }
 
