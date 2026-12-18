@@ -55,8 +55,7 @@ clang 21.0.0 were active. Corrected the Objective-C CPUCount property and
 removed a compiler extension warning. `make`, ad-hoc signing, `make install`
 and `make test` passed. The signed app has the virtualization entitlement.
 The installation tests covered repeated installation, removal and preservation
-of unrelated files. Fred confirmed that Fedora booted to its live installer
-prompt. With the VM running, a process sample showed 4,905,008 KiB RSS for
+of unrelated files. Fred saw the full graphical Fedora live desktop after booting from the ISO. With the VM running, a process sample showed 4,905,008 KiB RSS for
 the virtualization service and 23,680 KiB for the app; this is one sample,
 not a peak or total system memory measurement.
 

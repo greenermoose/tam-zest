@@ -19,7 +19,8 @@ DONE
   Fixed CPUCount spelling and a compiler warning, checked SDK age.
   The Fedora Workstation 45 aarch64 ISO checksum matched.
   Build, ad-hoc signing, install and Mac make test passed.
-  Opened the app; the VM service ran and Fred confirmed Fedora boot.
+  Opened the app; the VM service ran and Fred confirmed that the full
+  graphical Fedora desktop appeared.
 
 FAILED
 
