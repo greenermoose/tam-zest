@@ -1,6 +1,6 @@
 # P03 — Try Tamlinux on macOS
 
-- **Phase** PH03, in progress. Current tam-zest version 0.3.0 on dev. Slice 7 done.
+- **Phase** PH03, in progress. Current tam-zest version 0.3.1 on dev. Slices 7 and 8 done.
 - **Milestones** 0.3.0 through 0.3.4. No Tamlinux version assigned.
 
 ## Goal
@@ -89,6 +89,56 @@ and record which macOS intercepts. Launch sandboxed Chromium to a normal
 new tab, browse and return to the terminal. Use the local form only in
 tests. A manually prepared guest is sufficient here. Measure interaction
 on the Mac before considering accelerated graphics.
+
+### Implementation progress, 2026-12-17
+
+The [dependency audit](../arch/dependencies.md#arch-linux-arm-trial-2026-12-17)
+records the verified generic Arch Linux ARM base and initial package
+resolution. A separate manual development runner under
+`playpen/mac-arm64/` uses the existing AppKit window with a direct
+Linux boot loader, a private writable virtual disk, a serial console
+and NAT. It built and passed local code signature verification with
+SDK 27.3. The guest booted on the M1, with virtio DRM, render and input
+devices, and reached its login prompt. Outbound HTTPS and the package
+keyring worked. The Fedora ISO installation remains available.
+
+The signed dependency transaction completed. All five pins built from
+source as the ordinary guest user, and the installed demo manifest
+verified. The manual build omits the nested WSL window wrapper.
+The kernel upgraded to 7.3.8-2; the matching signed kernel and generated
+initramfs were copied alongside the Mac runner and hash-checked. The
+updated guest booted again successfully.
+
+The unmodified compositor reached native KMS and libinput on the active
+tty1 seat, but rejected Mesa's software EGL device by policy. The narrow
+opt-in experiment `playpen/mac-arm64/software-kms.patch` allowed the
+software device for this trial. The existing component pins remain
+unchanged. With this patch, tam-pane 0.8.41 started on the virtual DRM
+output using EGL 1.5, llvmpipe (LLVM 23.1.7), tam GBM and direct libinput.
+It modeset Virtual-1 to 1000×625 at 59.95 Hz and mapped tam-last; tam-dock
+and tam-last ran as the ordinary user. The compositor logged 196.5 ms
+startup time (not total VM boot time).
+
+Fred tried the desktop on the M1 and confirmed that the trial worked.
+He explicitly confirmed successful Chromium browsing, clickable
+workspace tags, and Meta+1 and Meta+2. No Mac interception of those two
+shortcuts was observed. Chromium used the existing ordinary-user
+launcher without sandbox-disabling flags. A separate process-level
+sandbox status sample was unavailable because Fred closed the trial
+after acceptance. Guest shutdown unmounted the filesystem cleanly and
+the Mac app and VM service had both exited.
+
+The development disk occupied 11 GiB on the Mac at shutdown. During the
+package transaction the VM service reached a sampled RSS of 3,438,480
+KiB, and during the native build a sample showed 2,487,216 KiB. These
+are individual samples, not a measured peak or a desktop idle sample.
+The initial package transaction exceeds the download target. Keep the
+manual trial available for repeat testing and reduce the image in slice 9.
+
+**Slice 8 passed on 2026-12-17.** Version 0.3.1 records the accepted
+manual ARM64 Tamlinux desktop trial. The automatic guest recipe follows
+in slice 9, including an explicit software rendering path and repeatable
+Chromium sandbox verification.
 
 ## Slice 9 — Automatic guest build (0.3.2)
 

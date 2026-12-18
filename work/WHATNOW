@@ -1,27 +1,29 @@
 WHATNOW
 
-Updated: 2026-12-17, with W9
+Updated: 2026-12-17, with W10
 
 STATE
 
-  0.3.0 on dev. Fred accepted Windows feasibility in W6. Meta failed
+  0.3.1 on dev. Fred accepted Windows feasibility in W6. Meta failed
   under WSLg. Clickable tags passed on Linux. See P02 for deferred checks.
-  W9 built, signed and installed the Mac app on M1 with SDK 27.3.
-  Mac make test passed. Fred verified Fedora, input, resize and relaunch.
+  W9 passed the stock Mac window trial. W10 booted verified Arch Linux
+  ARM and built all five demo pins on M1. The opt-in playpen software
+  EGL patch enabled native KMS. Fred verified the desktop, Chromium,
+  clickable tags and Meta+1/2. The trial is closed and available to retry.
   P04 tracks full ARM64 support independently of the demo.
 
 NEXT
 
-  1. Start P03 slice 8 (0.3.1). Evaluate Arch Linux ARM as the guest
-     base. Verify package provenance, boot, graphics and Chromium.
-  2. Build the five pinned Tamlinux desktop components in ARM64 Linux.
-     Start tam-pane with virtual display and input devices.
-  3. Verify the dock, terminal, clickable tags and sandboxed Chromium
-     on the M1. Record resource use, blockers and results in P03.
+  1. Start P03 slice 9 (0.3.2). Automate the verified ARM64 base,
+     package installation, kernel/initramfs handling and pinned builds.
+  2. Make the software rendering path explicit, preserve Chromium's
+     sandbox, and automate the guest account and desktop startup.
+  3. Build twice from clean inputs, verify install/relaunch/removal and
+     browser sandbox status. Measure resource use and download/disk size.
 
 WAITING FOR FRED
 
-  Tamlinux desktop trial once slice 8 is ready. Keep commits local.
+  Nothing for slice 8. Keep commits local.
 
 REACHING THE M1
 
@@ -34,4 +36,5 @@ WATCH OUT
 
   Preserve the Windows install and Chromium sandbox. Use private test
   displays. Never restart the host desktop. Leave product pins and
-  stages alone. Publish no images or apps.
+  stages alone. Publish no images or apps. The separate manual Mac trial
+  can be reopened for development; see playpen/mac-arm64/README.md.

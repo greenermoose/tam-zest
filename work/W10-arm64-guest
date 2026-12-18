@@ -1,0 +1,49 @@
+W10 FIRST ARM64 TAMLINUX DESKTOP
+
+Date: 2026-12-17
+AI harness: Codex 0.178.0
+AI model: gpt-6.2-sol
+Commits: With this record
+Continues: W9
+Transcript: Retained privately by the author.
+
+GUIDANCE
+
+  Fred: "Advance slice 8 now"
+  Fred: "Worked!"
+  Fred: "I closed it down."
+  Fred: "Yes, Chromium browsed successfully and Meta + 1 and Meta + 2
+  shortcut worked as well as clicking the workspace tags."
+
+DONE
+
+  GPG verified the generic Arch Linux ARM base against the published
+  fingerprint. Booted it with a separate signed Mac development runner.
+  Virtio KMS, render and input devices appeared; NAT and the required
+  package-signature policy worked. Installed the signed package
+  transaction and rebuilt the updated kernel/initramfs boot pair.
+  All five pinned components built as the ordinary ARM64 guest user.
+  Installed the native demo and verified its manifest.
+  The opt-in software EGL trial patch started tam-pane with native KMS,
+  GBM and llvmpipe. Tam-dock and tam-last ran; terminal content mapped.
+  Fred accepted the interactive trial, Chromium browsing, clickable
+  tags and both Meta shortcuts. The guest shut down cleanly. Recorded
+  package sizes, versions, download total and RSS samples in P03 and
+  the dependency audit. The guest remains available as a manual trial.
+
+FAILED
+
+  SSH intermittently lost reachability; resumed after reconnection.
+  The original renderer refused software EGL on a DRM fd. The explicit
+  development-only patch resolved the failure; product pins unchanged.
+  Serial kernel export was interrupted by guest console output. The
+  separately downloaded signed kernel package matched the installed
+  kernel hash; the generated initramfs export also matched its hash.
+  No live Chromium sandbox-status sample before Fred closed the trial;
+  the existing launch path uses no sandbox-disabling flags.
+  The download and disk size exceed the demo's working targets.
+
+HANDOFF
+
+  Slice 8 accepted, version 0.3.1. Start slice 9, the automatic ARM64
+  guest recipe with a repeatable sandbox check and size measurements.

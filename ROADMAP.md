@@ -3,11 +3,11 @@
 `tam-zest` is source code for trying Tamlinux inside WSL on Windows
 and in a native app on macOS: "Get a zest for Tamlinux".
 
-- **Current version:** `0.3.0` (branch `dev`)
+- **Current version:** `0.3.1` (branch `dev`)
 - **Progress:** Windows feasibility accepted on 2026-12-17. The first
-  native Mac window passed all slice 7 checks on the M1. Next is
-  [P03 slice 8](plans/P03-mac-app.md), the first Tamlinux desktop.
-  The Mac guest recipe follows the first desktop in slice 9.
+  native Mac window passed all slice 7 checks on the M1. Fred accepted
+  the manual ARM64 Tamlinux desktop in slice 8. Next is the automatic
+  Mac guest recipe in [P03 slice 9](plans/P03-mac-app.md).
 - **Versioning:** Minor versions follow the phases. Patch versions mark
   milestones and fixes within a phase.
 
@@ -62,7 +62,7 @@ All by Fred on 2026-12-16:
 | Version | Milestone | Status |
 | --- | --- | --- |
 | **0.3.0** | Slice 7 — Open a stock ARM64 Linux guest in a locally built Mac window without a developer account | Done (2026-12-17, M1) |
-| **0.3.1** | Slice 8 — Use the Tamlinux desktop, dock, terminal and Chromium on Apple silicon | Planned |
+| **0.3.1** | Slice 8 — Use the Tamlinux desktop, dock, terminal and Chromium on Apple silicon | Done (2026-12-17, M1) |
 | **0.3.2** | Slice 9 — Build the guest automatically and reach the desktop unattended | Planned |
 | **0.3.3** | Slice 10 — Fred verifies the Mac experience, resource use and removal | Planned |
 | **0.3.4** | Slice 11 — A newcomer completes the README unaided, ready for source release | Planned |

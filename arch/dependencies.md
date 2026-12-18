@@ -409,3 +409,53 @@ codesign. Fedora Workstation 45 aarch64 live ISO (2.8 GiB) matched its
 verified checksum and booted. No extra Mac packages or developer
 signing account were used. The guest is read-only with no host sharing
 or network device. ARM64 Tamlinux package selection remains slice 8.
+
+## Arch Linux ARM trial, 2026-12-17
+
+The [generic AArch64 release](https://archlinuxarm.org/platforms/armv8/generic)
+was 829,367,415 bytes (791 MiB, dated 2026-08-05). Its detached signature
+verified against the full [published signing fingerprint](https://archlinuxarm.org/about/package-signing)
+`68B3537F39A313B3E574D06777193F152BDBE6A6`. The SHA-256 was
+`42a4eeaa038994ffd31fa173256ef2f0ef511358eeb41b9ea1f8626391b9b319`.
+The project documents an HTTP archive URL; its HTTPS certificate did
+not match the download hostname. The public key was retrieved over
+HTTPS and independently checked against the published fingerprint.
+
+The base contained 165 packages, kernel 7.1.6-1-aarch64-ARCH,
+systemd 261.2-1 and pacman 7.1.0.r9.g54d9411-2. A 16 GiB sparse ext4
+guest disk was prepared from the signed tarball using `mke2fs -d`.
+The kernel and initramfs occupied 44,100,096 and 15,371,767 bytes.
+The initial sparse disk occupied 2.1 GiB on Linux and 9.7 GiB on the
+Mac after transfer. This is a development image, to be reduced in
+slice 9.
+
+On Apple silicon, the separately signed development runner booted
+the image using `VZLinuxBootLoader`. It exposed the virtual DRM card,
+render node and input devices. NAT networking reached GitHub over
+HTTPS. The guest's SSH service was masked and had no TCP SSH listener.
+The package keyring initialized and repository resolution succeeded
+with required package signatures and optional database signatures.
+
+The initial full upgrade and desktop/toolchain dependency transaction
+resolved 251 packages and 813,204,408 download bytes, before package
+signature and repository metadata overhead. The base and this
+transaction total 1,642,571,823 bytes, above the 1.5 GB working target.
+
+| Package | Resolved version | Download bytes |
+| --- | --- | ---: |
+| chromium | 159.0.8154.58-1 | 133799264 |
+| linux-aarch64 | 7.3.8-2 | 70045456 |
+| gcc | 16.1.1+r12+g301eb08fa2c5-1 | 46558316 |
+| mesa | 1:26.3.2-1 | 12888792 |
+
+The signed transaction completed successfully. Installed versions matched
+the table; libinput 1.33.0-1 and Wayland 1.26.0-1 were also installed.
+All five pinned Tamlinux sources then built successfully inside the
+guest as its ordinary user, and the native demo files passed installation.
+The initial unmodified compositor refused software EGL on a DRM device.
+An opt-in development patch allowed EGL 1.5 and llvmpipe (LLVM 23.1.7)
+on the virtual card, using GBM and the native KMS and input backends.
+Fred verified Chromium browsing and tag switching on the Mac.
+The development disk occupied 11 GiB after the successful trial.
+See [P03 slice 8](../plans/P03-mac-app.md#slice-8--first-tamlinux-desktop-031)
+for acceptance and resource samples.

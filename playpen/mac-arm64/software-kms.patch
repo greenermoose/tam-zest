@@ -1,0 +1,12 @@
+diff --git a/src/backend/egl_platform.c b/src/backend/egl_platform.c
+--- a/src/backend/egl_platform.c
++++ b/src/backend/egl_platform.c
+@@ -542,5 +542,7 @@
+ struct tp_egl *tp_egl_create_with_drm_fd(int drm_fd) {
+-	bool allow_software = drm_fd < 0;
++	const char *trial = getenv("TAM_ZEST_SOFTWARE_KMS");
++	bool allow_software = drm_fd < 0 ||
++		(trial && strcmp(trial, "1") == 0);
+ 	struct tp_egl *egl = egl_create_common();
+ 	if (!egl) {
+ 		return NULL;
