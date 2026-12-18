@@ -17,7 +17,7 @@ and in a native app on macOS: "Get a zest for Tamlinux".
 | Phase | Versions | Goal | Plan | Status |
 | --- | --- | --- | --- | --- |
 | **PH01** | 0.1.x | Tamlinux starts by itself in a small virtual machine | [P01-guest-image.md](plans/P01-guest-image.md) | Deferred |
-| **PH02** | 0.2.x | A newcomer tries Tamlinux on Windows (Tamlinux 0.8.6) | [P02-windows-app.md](plans/P02-windows-app.md) | Feasibility accepted, newcomer trial deferred |
+| **PH02** | 0.2.x | A newcomer tries Tamlinux on Windows (Tamlinux 0.8.6) | [P02-windows-app.md](plans/P02-windows-app.md) | Feasibility accepted for Tamlinux 0.8.6; full trial moved to Tamlinux 0.8.9 |
 | **PH03** | 0.3.x | A newcomer tries Tamlinux on a Mac | [P03-mac-app.md](plans/P03-mac-app.md) | In progress |
 
 ## Decided
@@ -55,8 +55,8 @@ All by Fred on 2026-12-16:
 | Version | Milestone | Status |
 | --- | --- | --- |
 | **0.2.0** | Slice 4: build and launch inside WSL, with preliminary Linux checks | Done on Linux |
-| **0.2.1** | Slice 5: trial on Fred's Windows 11 laptop | Feasibility accepted, remaining checks deferred |
-| **0.2.2** | Slice 6: newcomer trial, ready for source release | Deferred |
+| **0.2.1** | Slice 5: trial on Fred's Windows 11 laptop | Feasibility accepted; remaining checks moved to Tamlinux 0.8.9 |
+| **0.2.2** | Slice 6: newcomer trial, ready for source release | Moved to Tamlinux 0.8.9 |
 
 ### Phase PH03: Mac app (0.3.x) — [P03-mac-app.md](plans/P03-mac-app.md)
 

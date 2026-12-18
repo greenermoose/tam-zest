@@ -1,8 +1,11 @@
 # P02 — Try Tamlinux inside WSL
 
 - **Phase:** PH02
-- **Status:** Fred accepted Windows feasibility on 2026-12-17. Further trials are deferred.
-- **Versions:** 0.2.0 to 0.2.2. This phase covers Tamlinux 0.8.6.
+- **Status:** Fred accepted Windows feasibility on 2026-12-17 and closed
+  the Tamlinux 0.8.6 milestone at feasibility on 2026-12-18. The full
+  trial moves to Tamlinux 0.8.9.
+- **Versions:** 0.2.0 to 0.2.2. Feasibility covers Tamlinux 0.8.6; the
+  remaining checks and slice 6 belong to Tamlinux 0.8.9.
 
 ## Goal
 
@@ -155,7 +158,7 @@ Chromium opened a new tab and the separate typing test passed.
 Fred accepted the working desktop, Terminal and Chromium on Arch WSLg
 as proof of feasibility. Work moves to [macOS](P03-mac-app.md).
 Live Meta and tag checks, focus, manual close, full removal, first-time
-measurements and the newcomer trial remain deferred.
+measurements and the newcomer trial move to Tamlinux 0.8.9.
 
 ### Measuring a future trial
 
