@@ -1,6 +1,6 @@
 WHATNOW
 
-Updated: 2026-12-18, with W12
+Updated: 2026-12-18, with W13
 
 STATE
 
@@ -21,6 +21,9 @@ STATE
   launch was slow with a bouncing icon. See P03 for measurements and
   all twelve criteria, including the size and untested hardware misses.
   P04 tracks full ARM64 support independently of the demo.
+  W13 brought tam-zest up to the tam-idol 1.8.1 standard (README
+  declaration, playpen/README-playpen, tools/make-timer.lua, and
+  Makefile TIMING wiring).
 
 NEXT
 

@@ -1,4 +1,0 @@
-Run make test BROWSER_TEST=1 from the project root for a private
-headless trial. For an interactive session run make install and use
-the printed launcher from a Wayland desktop or WSLg. Close the outer
-window to quit. See README for the tour and removal.

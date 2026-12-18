@@ -1,0 +1,32 @@
+W13 TAM-IDOL 1.8.1 STANDARD
+
+Date: 2026-12-18
+AI harness: Antigravity 1.6.0
+AI model: Gemini 4 Neon
+Continues: W12
+Transcript: Retained privately by the author.
+
+GUIDANCE
+
+  Bring tam-zest up to the tam-idol 1.8.1 standard on branch dev without
+  bumping VERSION.
+
+DONE
+
+  - Added "Follows the tam-idol 1.8.1 standard." to README.
+  - Replaced playpen/README with playpen/README-playpen using tam-idol's
+    standard preamble above IN THIS REPOSITORY and keeping the existing
+    playpen notes underneath.
+  - Copied tam-idol/tools/make-timer.lua to tools/make-timer.lua and
+    wired Makefile targets (all, check, sources, desktop, install, test,
+    uninstall, clean) with LUA ?= lua, TIMING ?= 1, export TIMING,
+    RUN_SESSION, and RUN_STAGE (including fallback when Makefile is
+    copied standalone during tests/recovery.sh).
+  - Verified with tam-idol/tools/idol-check (passed: follows the
+    tam-idol 1.8.1 standard), make (with local SOURCE), make test,
+    make TIMING=0 check, and make TIMING=0 clean.
+
+HANDOFF
+
+  tam-zest follows the tam-idol 1.8.1 standard. Next work remains P03
+  slice 11 (0.3.4) and Fred's newcomer trial.
