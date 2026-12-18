@@ -1,0 +1,13 @@
+[Unit]
+Description=Check automated Tam Zest desktop test result
+ConditionKernelCommandLine=zest.test=1
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/bash /usr/local/lib/zest/test-result
+StandardOutput=journal+console
+StandardError=journal+console
+TimeoutStartSec=200
+
+[Install]
+WantedBy=multi-user.target

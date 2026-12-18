@@ -35,17 +35,16 @@ Windows trial and [P03](../plans/P03-mac-app.md) for the Mac trial.
 
 ## Building the guest image for macOS
 
-From 0.3.2, `make` will start a VM with a verified base matching the Mac
-processor. Use the official Arch image for x86_64 trials. Evaluate Arch
-Linux ARM separately for Apple silicon in slice 8. The recipe fetches
+The 0.3.2 recipe starts a VM with the verified Arch Linux ARM base on
+Apple silicon. Use the official Arch image for x86_64 trials. The recipe fetches
 pinned public Tamlinux sources and distro packages inside the VM,
 builds the desktop, removes what the demo does not need, and
 saves a compact image. Nothing in it comes from us ready-made.
 
-`make IMAGE=<file>` reuses an image built earlier. It is for development and
-tests, and is not a supported way to get Tamlinux.
-
-Slice 7 accepts an ARM64 live ISO via `make IMAGE=<file> IMAGE_SHA256=<verified digest>`; subsequent builds reuse the local copy. The app uses Apple frameworks and is signed ad hoc.
+The optional slice 7 path accepts an ARM64 live ISO via
+`make IMAGE=<file> IMAGE_SHA256=<verified digest>`; subsequent development
+installations use `make ISO=1 install` (and `make ISO=1 test`). The app uses
+Apple frameworks and is signed ad hoc.
 
 The first two [Mac milestones](../plans/P03-mac-app.md) allow a stock
 or manually prepared guest while the automatic build is pending.

@@ -1,0 +1,42 @@
+W11 AUTOMATIC ARM64 GUEST
+
+Date: 2026-12-18
+AI harness: Codex 0.178.0
+AI model: gpt-6.2-sol
+Commits: With this record
+Continues: W10
+Transcript: Retained privately by the author.
+
+GUIDANCE
+
+  Fred: "Do the next work slice of tam-zest"
+  Fred: "Implement the plan."
+  Fred: "Figure out how to move forward on implementation and M1
+  acceptance testing."
+
+DONE
+
+  The Mac build uses the verified base and a bootstrap initramfs to
+  create the guest filesystem without privileged host tools. The
+  provisioning boot installs signed packages, builds the five pins,
+  trims build data, exports the boot pair and configures autologin.
+  The signed app clones its guest for each disposable session.
+  Three clean builds passed. The latter two installed apps each booted
+  twice, exercised sandboxed Chromium and tags, and removed cleanly.
+  Download resume, missing prerequisites, invalid images, unrelated
+  prefix files and the Linux browser regression suite passed.
+  The final 10 GiB image used 3.56 GB in the guest, and the full test
+  took 7m 20s. Total measured downloads were 1.70 GB. See P03 and the
+  dependency audit for resource samples and the remaining size miss.
+
+FAILED
+
+  M1 SSH connection dropped twice after downloading the base. It
+  recovered. The first provisioning boot raced DHCP name resolution;
+  waiting for the resolver fixed it. The masked SSH restart hook warned
+  during package upgrades; signed transactions and boot verified.
+
+HANDOFF
+
+  Slice 9 passed, version 0.3.2. Start Fred's interactive Mac review
+  in slice 10. The previous manual trial remains available separately.

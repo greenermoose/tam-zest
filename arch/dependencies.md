@@ -459,3 +459,37 @@ Fred verified Chromium browsing and tag switching on the Mac.
 The development disk occupied 11 GiB after the successful trial.
 See [P03 slice 8](../plans/P03-mac-app.md#slice-8--first-tamlinux-desktop-031)
 for acceptance and resource samples.
+
+## Automatic ARM64 guest, 2026-12-18
+
+The verified generic archive and the same five component pins worked in
+three independent clean builds. The initial signed Arch Linux ARM
+transaction still fetched 775.53 MiB of packages. The final run's guest
+network interface received 867,112,868 bytes, including protocol overhead
+and Git data. Combined with the 829,367,415-byte base, measured traffic
+was 1,696,480,283 bytes, about 1.70 GB. The working 1.5 GB target remains
+open. Host toolchain installation is outside this measurement.
+
+The recipe removed base-devel, Git, GCC, Make, pkgconf, OpenSSH and their
+unused dependencies after verifying the private desktop install. Package
+count fell from 322 to 284; pacman reported 637.19 MiB of removed packages.
+The compiler libraries required by runtime packages remain. Source
+trees, build caches and package archives were deleted inside the guest.
+The final `fstrim` succeeded and released free blocks to the host.
+
+| Final clean build measurement | Bytes |
+| --- | ---: |
+| Guest filesystem used before trimming | 5,073,022,976 |
+| Guest filesystem used after trimming | 3,555,409,920 |
+| Guest virtual disk capacity | 10,737,418,240 |
+| Guest disk allocated on the Mac (`du -k`) | 3,641,622,528 |
+| Signed app allocated on the Mac (`du -k`) | 3,708,669,952 |
+
+APFS clone sharing affects total host storage. The app and guest disk
+measurements describe each file tree's reported allocation and should
+not be added as physical disk consumption. The manifest includes the
+package lists before and after trimming, pinned components, matching boot
+file checksums and filesystem and network samples. Chromium 159.0.8154.58-1,
+linux-aarch64 7.3.8-2 and Mesa 1:26.3.2-1 remain installed. The
+[slice 9 acceptance record](../plans/P03-mac-app.md#slice-9--automatic-guest-build-032)
+records the unattended browser and runtime checks.

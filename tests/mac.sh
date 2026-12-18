@@ -4,9 +4,15 @@ prefix=$(mktemp -d)
 trap 'rm -rf "$prefix"' EXIT
 app="$prefix/Tam Zest.app"
 touch "$prefix/unrelated"
-make install PREFIX="$prefix"
+make copy-mac PREFIX="$prefix"
 codesign --verify --strict "$app"
-make install PREFIX="$prefix"
+if test -f "$app/Contents/Resources/root.ext4"; then
+    "$app/Contents/MacOS/tam-zest" --test
+fi
+make copy-mac PREFIX="$prefix"
+if test -f "$app/Contents/Resources/root.ext4"; then
+    "$app/Contents/MacOS/tam-zest" --test
+fi
 make uninstall PREFIX="$prefix"
 test ! -e "$app"
 test -f "$prefix/unrelated"
@@ -14,5 +20,5 @@ mkdir "$app"
 touch "$app/unrelated"
 if make uninstall PREFIX="$prefix"; then exit 1; fi
 test -f "$app/unrelated"
-if make install PREFIX="$prefix"; then exit 1; fi
+if make copy-mac PREFIX="$prefix"; then exit 1; fi
 test -f "$app/unrelated"

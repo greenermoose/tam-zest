@@ -1,6 +1,6 @@
 # P03 — Try Tamlinux on macOS
 
-- **Phase** PH03, in progress. Current tam-zest version 0.3.1 on dev. Slices 7 and 8 done.
+- **Phase** PH03, in progress. Current tam-zest version 0.3.2 on dev. Slices 7–9 done.
 - **Milestones** 0.3.0 through 0.3.4. No Tamlinux version assigned.
 
 ## Goal
@@ -156,6 +156,50 @@ checks under `make test`. Interrupt a download and retry. Check missing
 tools and invalid images give a useful next step. Verify custom prefixes,
 repeat install, manifest-based uninstall and cleanup. Preserve unrelated
 files. Repeat Linux regression checks on a private display.
+
+### Implementation progress, 2026-12-18
+
+Plain `make` now downloads the previously signature-verified Arch Linux
+ARM archive, verifies its pinned digest and builds a bootstrap initramfs
+using native Mac tools and the base's Linux utilities. A 4 GiB, four-CPU
+VM initializes the guest filesystem, then a second boot installs signed
+packages and builds the five pins as the ordinary demo user. It exports
+the matching kernel and initramfs with checksums, package versions and
+disk and network measurements. The explicit software KMS trial setting
+is reused. The app clones the signed guest disk into a disposable session
+directory, and the guest generates a new machine identity when it boots.
+
+Three independent clean guest builds completed on the M1. The second
+and final trimmed builds each passed two automatic launches of the
+installed app from a temporary custom prefix, repeat installation and
+removal, including preservation of unrelated files. A deliberately
+interrupted base download resumed from 51,463,104 bytes. Missing compiler
+and invalid image checks failed with actionable messages. The first boot
+encountered an early DNS failure; waiting for name resolution before
+the package transaction fixed it. The package upgrade warned when its
+SSH restart hook encountered the masked service, but completed. The
+kernel and initramfs checksums and the desktop installation verified.
+
+The final two launches mapped the terminal, opened Chromium's normal
+new tab, typed four characters in the test form, restored terminal
+focus and switched to tag 2 and back. The renderer reported `Seccomp: 2`
+and `NoNewPrivs: 1` on both. The guests powered off cleanly. The Linux
+private-display regression suite passed with `BROWSER_TEST=1`.
+
+The complete final `make test` run took 7m 20s, including download,
+build, sign, install, two boots and removal. This used a fast connection,
+not the 50 Mbit/s target. At the desktop, guest uptime was 12.02 and
+11.66 seconds, used memory was 253 and 236 MiB, and the four subsequent
+one-second CPU samples on each boot were 99–100% idle. The largest observed
+VM-service RSS sample during final provisioning was 3,430,464 KiB;
+the second build's partial two-second sampling window reached 2,490,976
+KiB. Neither establishes a full-system peak or an 8 GiB Mac pass.
+See the [dependency audit](../arch/dependencies.md#automatic-arm64-guest-2026-12-18)
+for disk and download measurements. The download remains above the
+working target.
+
+**Slice 9 passed on 2026-12-18.** Version 0.3.2 records the unattended
+build and tests. Start slice 10 for Fred's fresh-clone interactive review.
 
 ## Slice 10 — Fred's Mac trial (0.3.3)
 

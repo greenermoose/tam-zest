@@ -109,33 +109,62 @@ Use the same absolute PREFIX for install and uninstall if overriding
 make test uses a private headless Wayland display. Add BROWSER_TEST=1
 to exercise Chromium with its sandbox enabled. With grim installed,
 screenshots go in build/. See plans/P02-windows-app.md for the laptop
-trial and work/WHATNOW for the handoff. The Mac image recipe is deferred until slice 9.
+trial and work/WHATNOW for the handoff.
 
 
-MACOS DEVELOPMENT TRIAL (SLICE 7)
+MACOS DEVELOPMENT TRIAL
 
-The first Mac window is a development prototype for Apple silicon.
-It boots a stock Linux live desktop. The Tamlinux guest follows in
-slice 8. Current Command Line Tools are required (xcode-select --install).
+The Mac trial targets Apple silicon. Current Command Line Tools are
+required (xcode-select --install).
 Check xcrun --show-sdk-version; the SDK must be at least 13.
 Local app signing and launch passed without a developer signing account.
 
-For this trial obtain the official Fedora Workstation aarch64 live ISO
+From the source checkout, run:
+
+    make
+    make install
+
+The build downloads the verified Arch Linux ARM base (829 MB), installs
+signed distro packages and compiles the pinned desktop sources in a 4 GiB
+virtual machine. The initial package transaction exceeds 775 MiB; allow
+space and time for both downloads. Interrupted downloads resume on retry.
+Completed guest build steps are kept in build/.
+
+Open Tam Zest.app in ~/Applications (or your absolute PREFIX directory).
+The guest signs in automatically and opens the desktop and tour. It uses
+software rendering, four virtual CPUs, 4 GiB RAM and NAT networking. Each
+start uses a disposable writable copy of the guest. Save nothing you
+need to keep inside the trial.
+
+Close the window or use Command+Q, then reopen it to repeat the trial.
+Run make test for installation, guest boot, browser typing, workspace
+switching, sandbox verification and removal checks. Quit the app before
+running make uninstall or make clean.
+
+The automated recipe passed on an M1 with macOS 27.2.1. The newcomer
+review is pending. The base digest comes from the signed August 2026
+generic ARM64 archive; if upstream replaces that archive, a newly
+verified pin is required.
+
+
+STOCK MAC ISO DEVELOPMENT TRIAL (OPTIONAL)
+
+To repeat slice 7, obtain the official Fedora Workstation aarch64 live ISO
 from https://fedoraproject.org/workstation/download/ and verify its
 signed checksum using Fedora's instructions. The ISO is about 2.8 GiB.
 Use the verified SHA-256 digest and absolute ISO path:
 
     make IMAGE="/absolute/path/to/live.iso" IMAGE_SHA256="<verified digest>"
-    make install
+    make ISO=1 install
 
 The app and its private copy of the live image are built in build/.
-Rebuilding without IMAGE reuses that copy. Open Tam Zest.app in
+Rebuilding with ISO=1 reuses that copy. Open Tam Zest.app in
 ~/Applications (or your absolute PREFIX directory). Choose the live
 desktop inside the guest. This trial uses 4 GiB of RAM, four CPUs and
 a read-only virtual ISO. Guest changes disappear when it closes.
 No host directories or network devices are attached.
 
 Close the window or use Command+Q, then reopen it to repeat the trial.
-Run make test to check signing and temporary-prefix installation and
+Run make ISO=1 test to check signing and temporary-prefix installation and
 removal. Quit the app before running make uninstall or make clean.
 The original ISO and other applications are preserved.

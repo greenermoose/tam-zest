@@ -1,29 +1,35 @@
 WHATNOW
 
-Updated: 2026-12-17, with W10
+Updated: 2026-12-18, with W11
 
 STATE
 
-  0.3.1 on dev. Fred accepted Windows feasibility in W6. Meta failed
+  0.3.2 on dev. Fred accepted Windows feasibility in W6. Meta failed
   under WSLg. Clickable tags passed on Linux. See P02 for deferred checks.
   W9 passed the stock Mac window trial. W10 booted verified Arch Linux
   ARM and built all five demo pins on M1. The opt-in playpen software
   EGL patch enabled native KMS. Fred verified the desktop, Chromium,
-  clickable tags and Meta+1/2. The trial is closed and available to retry.
+  clickable tags and Meta+1/2. The manual trial remains available to retry.
+  W11 automated the guest build and passed three independent M1 builds.
+  Two launches of each trimmed image passed the installed-app browser,
+  tag and sandbox checks. The final test took 7m 20s. The guest uses
+  3.56 GB on its filesystem after trimming. Downloads were 1.70 GB,
+  above the working target. See P03 and the dependency audit.
   P04 tracks full ARM64 support independently of the demo.
 
 NEXT
 
-  1. Start P03 slice 9 (0.3.2). Automate the verified ARM64 base,
-     package installation, kernel/initramfs handling and pinned builds.
-  2. Make the software rendering path explicit, preserve Chromium's
-     sandbox, and automate the guest account and desktop startup.
-  3. Build twice from clean inputs, verify install/relaunch/removal and
-     browser sandbox status. Measure resource use and download/disk size.
+  1. Start P03 slice 10 (0.3.3). Fred follows the README from a fresh
+     Mac checkout and tries the installed app in a normal window.
+  2. Check focus, keys, clickable tags, resize, guest shutdown, window
+     close, quick relaunch and removal. Measure Mac resource use and
+     review all twelve key criteria with Fred.
+  3. Record any size and performance misses, untested hardware and
+     remaining issues before the newcomer trial in slice 11.
 
 WAITING FOR FRED
 
-  Nothing for slice 8. Keep commits local.
+  Fred's slice 10 interactive Mac review. Keep commits local.
 
 REACHING THE M1
 
