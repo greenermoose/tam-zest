@@ -1,0 +1,40 @@
+W15 MAC SLICE 11 CLOSURE (0.3.4)
+
+Date: 2026-12-19
+AI harness: Antigravity 1.6.1
+AI model: gemini-neon-medium
+Commits: With this record
+Continues: W14
+Transcript: Retained privately by the author.
+
+GUIDANCE
+
+  Fred: "Check to see whether I'm done with the Mac newcomer trial
+  (Plan 76 Slice 7) — independent unaided tam-zest P03 slice 11 trial
+  -- or whether there is more to do. What records do you have for the
+  trial I've already done on my M1 Mac?"
+  Fred: "B" (close Slice 11 / 0.3.4 on M1 trials W12 + W14)
+  Fred: "1. I pushed. 2. yes" (confirming all four carries to 0.8.9)
+
+DONE
+
+  Bumped VERSION from 0.3.3 to 0.3.4 and closed P03 slice 11 on dev
+  for Tamlinux 0.8.7 based on Fred's M1 MacBook Pro (MacBookPro17,1,
+  16 GB, macOS 27.2.1) trials in W12 and W14.
+
+  Recorded four explicit carries to Tamlinux 0.8.9 across README,
+  ROADMAP.md, plans/P03-mac-app.md, and work/WHATNOW:
+  - Independent external newcomer trial (unaided by another person)
+  - Download size (1.70 GB measured vs. 1.5 GB working target)
+  - Hardware breadth (8 GB Apple Silicon and Intel Macs untested)
+  - Bandwidth target (50 Mbit/s build-time limit untested)
+
+FAILED
+
+  Nothing.
+
+HANDOFF
+
+  PH03 / P03 slice 11 is closed at 0.3.4 for Tamlinux 0.8.7. Carried
+  Mac items and the full Windows trial (P02 slice 5-6) wait for
+  Tamlinux 0.8.9.

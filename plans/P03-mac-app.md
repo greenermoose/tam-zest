@@ -1,7 +1,7 @@
 # P03 — Try Tamlinux on macOS
 
-- **Phase** PH03, in progress. Current tam-zest version 0.3.3 on dev. Slices 7–10 done.
-- **Milestones** 0.3.0 through 0.3.4. No Tamlinux version assigned.
+- **Phase** PH03, done for Tamlinux 0.8.7 (with carries to 0.8.9). Current tam-zest version 0.3.4 on dev. Slices 7–11 done.
+- **Milestones** 0.3.0 through 0.3.4. Assigned to Tamlinux 0.8.7 (carries to 0.8.9).
 
 ## Goal
 
@@ -319,9 +319,22 @@ newcomer-friction issues, all fixed on `dev`:
    while `provision.service` waits on DNS and installs packages.
 
 Fred re-ran `make`, `make install`, and `Tam Zest.app` on the M1 and
-confirmed all three run much faster. Independent unaided newcomer trial,
-download size (1.70 GB vs 1.5 GB target), and 8 GB / Intel Mac breadth
-remain open for closing 0.3.4.
+confirmed all three run much faster.
+
+### Acceptance and carries, 2026-12-19
+
+Fred accepted the M1 MacBook Pro (`MacBookPro17,1`, 16 GB) trial results
+from W12 and W14 to close Slice 11 for Tamlinux 0.8.7, carrying four
+unproved items to Tamlinux 0.8.9 final acceptance:
+1. An independent external newcomer trial (unaided by another person).
+2. Download size (`1.70 GB` measured vs. `1.5 GB` working target).
+3. Hardware breadth (`8 GB` Apple Silicon Macs and Intel Macs remain
+   untested).
+4. Bandwidth target (`50 Mbit/s` build-time limit untested; `3m 41s`
+   measured on a fast connection).
+
+**Slice 11 passed on 2026-12-19 (with carries).** Version 0.3.4 records
+Fred's M1 acceptance for Tamlinux 0.8.7 and the carries to Tamlinux 0.8.9.
 
 ## Dependencies, risks and open points
 

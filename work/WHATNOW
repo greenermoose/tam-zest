@@ -1,10 +1,10 @@
 WHATNOW
 
-Updated: 2026-12-18, with W14
+Updated: 2026-12-19, with W15
 
 STATE
 
-  0.3.3 on dev. Fred accepted Windows feasibility in W6. Meta failed
+  0.3.4 on dev. Fred accepted Windows feasibility in W6. Meta failed
   under WSLg. Clickable tags passed on Linux. See P02 for deferred checks.
   W9 passed the stock Mac window trial. W10 booted verified Arch Linux
   ARM and built all five demo pins on M1. The opt-in playpen software
@@ -32,17 +32,22 @@ STATE
   masking serial-getty@hvc0.service during unattended make runs. Fred
   confirmed make, make install, and opening Tam Zest.app run much
   faster.
+  W15 closed P03 slice 11 at 0.3.4 on 2026-12-19 for Tamlinux 0.8.7
+  based on Fred's M1 trials (W12 + W14), carrying four items to
+  Tamlinux 0.8.9: independent external newcomer trial, download size
+  (1.70 GB vs 1.5 GB target), 8 GB / Intel Mac breadth, and 50 Mbit/s
+  bandwidth check.
 
 NEXT
 
-  1. Complete P03 slice 11 (0.3.4) with an independent unaided newcomer
-     following the README, and review the 1.70 GB download-size miss.
-  2. Obtain Fred's acceptance of remaining misses (download size, 8 GB
-     and Intel Macs untested) before source-release readiness.
+  1. For Tamlinux 0.8.9: complete carried Mac items (independent
+     external newcomer trial, download-size review, 8 GB / Intel Mac
+     breadth, 50 Mbit/s check) and the full Windows trial (P02).
 
 WAITING FOR FRED
 
-  Fred's newcomer trial. Keep commits local.
+  None for Tamlinux 0.8.7. Carried Mac items and full Windows trial
+  wait for Tamlinux 0.8.9.
 
 REACHING THE M1
 

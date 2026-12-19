@@ -151,10 +151,12 @@ running make uninstall or make clean.
 
 Tested on: Apple Silicon MacBook Pro (MacBookPro17,1, Apple M1, 8-core,
 16 GB RAM, macOS 27.2.1 build 26B131, Command Line Tools SDK 27.3, Apple
-clang 21.0.0). 8 GB Apple Silicon Macs and Intel Macs are untested. The
-newcomer review is pending. The base digest comes from the signed August
-2026 generic ARM64 archive; if upstream replaces that archive, a newly
-verified pin is required.
+clang 21.0.0). Fred accepted the M1 trial for Tamlinux 0.8.7 (0.3.4).
+Carried to Tamlinux 0.8.9: an independent external newcomer trial,
+download size (1.70 GB measured vs. 1.5 GB target), 8 GB Apple Silicon
+and Intel Macs (untested), and a 50 Mbit/s bandwidth check. The base
+digest comes from the signed August 2026 generic ARM64 archive; if
+upstream replaces that archive, a newly verified pin is required.
 
 
 STOCK MAC ISO DEVELOPMENT TRIAL (OPTIONAL)
