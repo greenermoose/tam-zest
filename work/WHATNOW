@@ -1,10 +1,10 @@
 WHATNOW
 
-Updated: 2026-12-20, with W17
+Updated: 2026-12-20, with W18
 
 STATE
 
-  0.3.5 on dev. Fred accepted Windows feasibility in W6. Meta failed
+  0.3.5 on dev. The Windows retest is complete. Meta+number failed
   under WSLg. Clickable tags worked on Windows. See P02.
   W9 passed the stock Mac window trial. W10 booted verified Arch Linux
   ARM and built all five demo pins on M1. The opt-in playpen software

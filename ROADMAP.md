@@ -70,7 +70,7 @@ All by Fred on 2026-12-16:
 | **0.3.2** | Slice 9 — Build the guest automatically and reach the desktop unattended | Done (2026-12-18, M1) |
 | **0.3.3** | Slice 10 — Fred verifies the Mac experience, resource use and removal | Done (2026-12-18, M1) |
 | **0.3.4** | Slice 11 — Mac walkthrough fixes and M1 acceptance; external newcomer trial and remaining misses carried to Tamlinux 0.8.9 | Done (2026-12-19, M1; with carries) |
-| **0.3.5** | Windows build timer, prerequisite diagnostics and safe removal fixes | Linux regression for P02; Windows trial pending |
+| **0.3.5** | Windows build timer, prerequisite diagnostics and safe removal fixes | Linux regression passed. Existing WSLg trial completed with limits (P02). |
 
 ### Supporting plan — [P04, full ARM64 support](plans/P04-arm64.md)
 
