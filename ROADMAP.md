@@ -11,8 +11,7 @@ and in a native app on macOS: "Get a zest for Tamlinux".
   review in [P03 slice 10](plans/P03-mac-app.md) and walkthrough fixes
   the same day, and closed slice 11 (`0.3.4`) on 2026-12-19 for
   Tamlinux 0.8.7 with remaining items now carried to Tamlinux 0.8.11.
-  Version 0.3.5 corrects the Windows build and removal prerequisites
-  ahead of the Tamlinux 0.8.9 physical trial.
+  Version 0.3.5 passed the existing WSLg retest with limitations.
 - **Versioning:** Minor versions follow the phases. Patch versions mark
   milestones and fixes within a phase.
 
@@ -21,7 +20,7 @@ and in a native app on macOS: "Get a zest for Tamlinux".
 | Phase | Versions | Goal | Plan | Status |
 | --- | --- | --- | --- | --- |
 | **PH01** | 0.1.x | Tamlinux starts by itself in a small virtual machine | [P01-guest-image.md](plans/P01-guest-image.md) | Deferred |
-| **PH02** | 0.2.x | A newcomer tries Tamlinux on Windows (Tamlinux 0.8.6) | [P02-windows-app.md](plans/P02-windows-app.md) | Feasibility accepted for Tamlinux 0.8.6; full trial moved to Tamlinux 0.8.9 |
+| **PH02** | 0.2.x | Try Tamlinux on Windows through WSL | [P02-windows-app.md](plans/P02-windows-app.md) | Feasibility accepted for Tamlinux 0.8.6; existing WSLg retest completed at 0.3.5 |
 | **PH03** | 0.3.x | A newcomer tries Tamlinux on a Mac | [P03-mac-app.md](plans/P03-mac-app.md) | Done for Tamlinux 0.8.7 (0.3.4; carries to 0.8.11) |
 
 ## Decided
@@ -59,8 +58,8 @@ All by Fred on 2026-12-16:
 | Version | Milestone | Status |
 | --- | --- | --- |
 | **0.2.0** | Slice 4: build and launch inside WSL, with preliminary Linux checks | Done on Linux |
-| **0.2.1** | Slice 5: trial on Fred's Windows 11 laptop | Feasibility accepted; remaining checks moved to Tamlinux 0.8.9 |
-| **0.2.2** | Slice 6: newcomer trial, ready for source release | Moved to Tamlinux 0.8.9 |
+| **0.2.1** | Slice 5: trial on Fred's Windows 11 laptop | Feasibility accepted; retested at 0.3.5 |
+| **0.2.2** | Original Windows newcomer trial | Removed from Bear Swamp requirements on 2026-12-20 |
 
 ### Phase PH03: Mac app (0.3.x) — [P03-mac-app.md](plans/P03-mac-app.md)
 

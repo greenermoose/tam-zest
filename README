@@ -2,8 +2,8 @@ TAM-ZEST - GET A ZEST FOR TAMLINUX
 
 Try the Bear Swamp desktop in a window. This prototype builds the actual
 Tamlinux compositor, dock and terminal from source. The desktop ran on
-Arch Linux under WSL 2 with WSLg. Newcomer testing is planned for
-Tamlinux 0.8.9.
+Arch Linux under WSL 2 with WSLg. Testing covered an existing WSL
+installation. First-time setup by a newcomer remains unverified.
 
 Follows the tam-idol 1.8.1 standard.
 

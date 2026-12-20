@@ -1,0 +1,28 @@
+W17 WINDOWS TRIAL SCOPE
+
+Date: 2026-12-20
+AI harness: Codex CLI 0.179.0
+AI model: gpt-6.3-astra
+Commits: With this record
+Transcript: Retained privately by the author.
+
+GUIDANCE
+
+  Fred: "We will not be able to do slice 11. Remove it from the
+  requirements. We will need to release Bear Swamp Tamlinux without
+  that."
+
+DONE
+
+  Removed the Windows newcomer requirement from Bear Swamp. Checked
+  the active acceptance wording against the existing WSLg evidence.
+  Fresh Windows setup remains unverified. Mac scope is unchanged.
+
+FAILED
+
+  Nothing.
+
+HANDOFF
+
+  Use the existing Windows trial and disclose its limitations.
+  No further Windows newcomer session is scheduled.

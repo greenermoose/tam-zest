@@ -44,8 +44,12 @@ tighten it when we can do better.
 12. **Failures explain themselves** in plain words, with the next thing to
     do. Never a raw error alone.
 
-## The final test
+## Newcomer testing
 
-A newcomer with an ordinary Windows or Mac computer, given only the link to
+A newcomer with an ordinary Mac computer, given only the link to
 this repository, follows `README`, reaches the desktop and later removes
 the demo without help.
+
+Bear Swamp uses the [existing WSLg trial](../plans/P02-windows-app.md#acceptance)
+for Windows. The twelve targets guide evaluation. Fresh Windows setup
+and unaided Windows newcomer testing are outside the release requirements.

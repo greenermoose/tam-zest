@@ -1,11 +1,8 @@
 # P02 — Try Tamlinux inside WSL
 
 - **Phase:** PH02
-- **Status:** Fred accepted Windows feasibility on 2026-12-17 and closed
-  the Tamlinux 0.8.6 milestone at feasibility on 2026-12-18. The full
-  trial moves to Tamlinux 0.8.9.
-- **Versions:** 0.2.0 to 0.2.2. Feasibility covers Tamlinux 0.8.6; the
-  remaining checks and slice 6 belong to Tamlinux 0.8.9.
+- **Status:** Existing Windows 11 WSLg retest completed on 2026-12-20.
+- **Versions:** Feasibility at 0.2.x, retest at 0.3.5 for Tamlinux 0.8.9.
 
 ## Goal
 
@@ -158,7 +155,8 @@ Chromium opened a new tab and the separate typing test passed.
 Fred accepted the working desktop, Terminal and Chromium on Arch WSLg
 as proof of feasibility. Work moves to [macOS](P03-mac-app.md).
 Live Meta and tag checks, focus, manual close, full removal, first-time
-measurements and the newcomer trial move to Tamlinux 0.8.9.
+measurements and the newcomer trial were originally planned for 0.8.9.
+See the revised [acceptance](#acceptance) below.
 
 ### Measuring a future trial
 
@@ -195,20 +193,21 @@ sources took 30.86 s and peaked at 266,180 KiB sampled RSS. The full
 private test with Chromium passed in 15.73 s at 1,479,324 KiB sampled
 RSS, including the test compositor. Neither run measures the laptop.
 
-## Slice 6 — Newcomer trial and source release (0.2.2)
+## Acceptance
 
-Give a newcomer only the repository link. Observe setup through removal,
-fix stumbling blocks and repeat without coaching. Fred gives separate
-Package, Test, Run and Release words. A release is tagged source code.
+On 2026-12-20 Fred removed the independent Windows newcomer trial
+from Bear Swamp. The Windows requirement covers an existing WSLg
+installation. Release decisions remain separate.
 
-## Full acceptance criteria for a future trial
+At 0.3.5 on Windows 11 with Arch under WSLg, a fresh checkout built
+in 42.44 seconds and installed in 0.33 seconds. Clickable tags, Chromium
+input, focus return, window resizing, closing, immediate relaunch and
+isolated removal worked. Windows intercepted Meta+number. Original
+installation and backup checksums were unchanged.
 
-- A fresh clone builds and installs inside WSL following only `README`.
-- Fred verifies the working desktop, input, shutdown and relaunch on
-  Windows 11. Record the tested configuration and any limits.
-- Every key criterion has a measurement or observation. Fred accepts any miss.
-- A newcomer reaches the desktop and removes the demo unaided.
-- Removal leaves only disclosed files and preserves existing WSL setups.
+Record remaining limits at acceptance. First-time setup, total downloads,
+controlled bandwidth and peak Windows memory during desktop use remain
+unverified. The build observation of 6.8 GB was total Windows memory use.
 
 ## Dependencies and risks
 
