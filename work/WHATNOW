@@ -1,10 +1,10 @@
 WHATNOW
 
-Updated: 2026-12-19, with W15
+Updated: 2026-12-20, with W16
 
 STATE
 
-  0.3.4 on dev. Fred accepted Windows feasibility in W6. Meta failed
+  0.3.5 on dev. Fred accepted Windows feasibility in W6. Meta failed
   under WSLg. Clickable tags passed on Linux. See P02 for deferred checks.
   W9 passed the stock Mac window trial. W10 booted verified Arch Linux
   ARM and built all five demo pins on M1. The opt-in playpen software
@@ -34,20 +34,25 @@ STATE
   faster.
   W15 closed P03 slice 11 at 0.3.4 on 2026-12-19 for Tamlinux 0.8.7
   based on Fred's M1 trials (W12 + W14), carrying four items to
-  Tamlinux 0.8.9: independent external newcomer trial, download size
+  Tamlinux 0.8.11: independent external newcomer trial, download size
   (1.70 GB vs 1.5 GB target), 8 GB / Intel Mac breadth, and 50 Mbit/s
   bandwidth check.
+  W16 makes build timing optional, identifies missing tools and packages
+  before source downloads, validates removal before unlinking the
+  launcher, and clarifies Windows setup, trial and removal instructions.
 
 NEXT
 
-  1. For Tamlinux 0.8.9: complete carried Mac items (independent
+  1. Review W16, then complete the full Windows trial (P02) for
+     Tamlinux 0.8.9 with a separate checkout and install prefix.
+  2. For Tamlinux 0.8.11: complete the carried Mac items (independent
      external newcomer trial, download-size review, 8 GB / Intel Mac
-     breadth, 50 Mbit/s check) and the full Windows trial (P02).
+     breadth, 50 Mbit/s check).
 
 WAITING FOR FRED
 
-  None for Tamlinux 0.8.7. Carried Mac items and full Windows trial
-  wait for Tamlinux 0.8.9.
+  Full Windows trial and independent newcomer for Tamlinux 0.8.9.
+  Carried Mac items wait for Tamlinux 0.8.11.
 
 REACHING THE M1
 

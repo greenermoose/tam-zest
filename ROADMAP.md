@@ -3,14 +3,16 @@
 `tam-zest` is source code for trying Tamlinux inside WSL on Windows
 and in a native app on macOS: "Get a zest for Tamlinux".
 
-- **Current version:** `0.3.4` (branch `dev`)
+- **Current version:** `0.3.5` (branch `dev`)
 - **Progress:** Windows feasibility accepted on 2026-12-17. The first
   native Mac window passed all slice 7 checks on the M1. Fred accepted
   the manual ARM64 Tamlinux desktop in slice 8. The automatic Mac guest
   recipe passed slice 9 on 2026-12-18. Fred completed the Mac experience
   review in [P03 slice 10](plans/P03-mac-app.md) and walkthrough fixes
   the same day, and closed slice 11 (`0.3.4`) on 2026-12-19 for
-  Tamlinux 0.8.7 with remaining items carried to Tamlinux 0.8.9.
+  Tamlinux 0.8.7 with remaining items now carried to Tamlinux 0.8.11.
+  Version 0.3.5 corrects the Windows build and removal prerequisites
+  ahead of the Tamlinux 0.8.9 physical trial.
 - **Versioning:** Minor versions follow the phases. Patch versions mark
   milestones and fixes within a phase.
 
@@ -20,7 +22,7 @@ and in a native app on macOS: "Get a zest for Tamlinux".
 | --- | --- | --- | --- | --- |
 | **PH01** | 0.1.x | Tamlinux starts by itself in a small virtual machine | [P01-guest-image.md](plans/P01-guest-image.md) | Deferred |
 | **PH02** | 0.2.x | A newcomer tries Tamlinux on Windows (Tamlinux 0.8.6) | [P02-windows-app.md](plans/P02-windows-app.md) | Feasibility accepted for Tamlinux 0.8.6; full trial moved to Tamlinux 0.8.9 |
-| **PH03** | 0.3.x | A newcomer tries Tamlinux on a Mac | [P03-mac-app.md](plans/P03-mac-app.md) | Done for Tamlinux 0.8.7 (0.3.4; carries to 0.8.9) |
+| **PH03** | 0.3.x | A newcomer tries Tamlinux on a Mac | [P03-mac-app.md](plans/P03-mac-app.md) | Done for Tamlinux 0.8.7 (0.3.4; carries to 0.8.11) |
 
 ## Decided
 
@@ -69,6 +71,7 @@ All by Fred on 2026-12-16:
 | **0.3.2** | Slice 9 — Build the guest automatically and reach the desktop unattended | Done (2026-12-18, M1) |
 | **0.3.3** | Slice 10 — Fred verifies the Mac experience, resource use and removal | Done (2026-12-18, M1) |
 | **0.3.4** | Slice 11 — Mac walkthrough fixes and M1 acceptance; external newcomer trial and remaining misses carried to Tamlinux 0.8.9 | Done (2026-12-19, M1; with carries) |
+| **0.3.5** | Windows build timer, prerequisite diagnostics and safe removal fixes | Linux regression for P02; Windows trial pending |
 
 ### Supporting plan — [P04, full ARM64 support](plans/P04-arm64.md)
 

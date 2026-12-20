@@ -1,6 +1,7 @@
 git
 gcc
 make
+diffutils
 pkgconf
 ncurses
 mesa

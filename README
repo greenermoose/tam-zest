@@ -21,16 +21,26 @@ install command normally selects Ubuntu. To select Arch instead, use
 
     wsl.exe --install archlinux
 
-To reopen Arch from PowerShell, use wsl.exe -d archlinux. Check whoami
-in Arch. Never run the desktop as root.
+If Windows asks for a restart, restart and reopen PowerShell. Check
+the distribution list again. If Arch is listed, reopen it with
+
+    wsl.exe -d archlinux
+
+Use the actual distribution name shown by the list in place of
+archlinux in these commands. Complete any first-run account prompts.
+If Arch opens a root shell without asking for an account, follow the
+account setup below. In Arch, use whoami and echo "$HOME" to check the
+current account and its home. Never run the desktop as root.
 
 
 ARCH LINUX SETUP
 
-If Arch opened as root, use the following sequence. The example
-account is zest. Substitute your username in useradd, su and /home/zest.
-Skip useradd if the account already exists. Review each pacman
-transaction before accepting it.
+If Arch opened as root and you have no ordinary account yet, create
+one. This example uses zest. If you already have an ordinary account,
+use its name and skip useradd. If Git is missing, install it as root.
+Review each pacman transaction before accepting it. On an existing
+distribution, pacman -Syu updates the system as well as installing
+packages. Review the proposed changes before proceeding.
 
     useradd -m zest
     pacman -Syu --needed git
@@ -48,14 +58,20 @@ Alternatively, unpack the source archive into ~/tam-zest. Then run
     cd ~/tam-zest
     cat arch/packages
 
-For the one-time package setup, return to the root shell with exit if
-you used su above. Otherwise open an Arch root shell separately.
+For the one-time package setup, note the absolute checkout path from
+pwd. Return to the root shell with exit if you used su above. Otherwise
+open a separate root shell from PowerShell with
+
+    wsl.exe -d archlinux -u root
+
 Review the list and download size. This updates Arch and installs
-the compiler, libraries, fonts and Chromium.
+the compiler, libraries, fonts and Chromium. Replace the example path
+below with the actual checkout path you noted.
 
     pacman -Syu --needed - < /home/zest/tam-zest/arch/packages
 
-Return to your ordinary account (su - zest if still in the root shell).
+Close the separate root shell with exit, or use su - zest to return to
+your ordinary account. Verify whoami and echo "$HOME" before building.
 
 
 BUILD AND START
@@ -69,6 +85,13 @@ As your ordinary user, inside the source directory, run
 
 Git downloads five exact source revisions over HTTPS. Retry make after
 an interruption. For damaged sources use make clean and rebuild.
+The build checks the compiler (gcc), Git (git), Make (make), cmp and diff
+(diffutils), pkg-config (pkgconf), tic (ncurses), wayland-scanner (wayland),
+graphics libraries
+(mesa, libglvnd, libinput), D-Bus (dbus), GIO (glib2), image support
+(gdk-pixbuf2), fonts (ttf-dejavu) and Chromium (chromium) before fetching
+sources. If a prerequisite is missing, follow the printed pacman command
+in the Arch root shell, then return to your ordinary account and retry.
 If the display is missing, check WSL version 2, WSLg and WAYLAND_DISPLAY
 in a fresh Arch shell. Do not run a separate display server.
 
@@ -81,8 +104,10 @@ On a quick relaunch, WSLg can take a few seconds to respond. The demo
 retries a slow connection failure once before opening a window.
 
 Click Go to open Chromium or another terminal. Click either window
-to use it. Chromium opens a new tab. The local typing exercise runs
-only during the browser test.
+to use it. Chromium opens a new tab. Visit a page with a text field,
+such as your preferred search engine, type a few words in the field,
+then click the terminal and type there. Return to Chromium and continue
+typing to check focus.
 
 The numbers at the top right are tags (workspaces). Click 2 for a
 second workspace. Open a terminal there, then click 1 to return to
@@ -92,6 +117,9 @@ Meta is the Windows key on most PC keyboards. Meta+1 through Meta+9
 select tags, Meta+Enter opens a terminal and Meta+B opens Chromium.
 Meta+J cycles through windows. Windows may keep some shortcuts for
 itself. You can use the numbered buttons and Go menu with the mouse.
+Try the tag buttons and Meta shortcuts separately; note which work on
+your Windows setup. Close the outer window and reopen the demo immediately
+to check whether it starts again.
 
 Choose Go > Leave Tamlinux, close the outer window or press
 Meta+Shift+E to exit. The demo uses a temporary home and browser
@@ -101,13 +129,21 @@ access to files. Save work you want to keep outside the demo home.
 
 REMOVAL AND CHECKS
 
+Close the demo before removal. In the same checkout run
+
     make uninstall
     make clean
 
 The first command checks the installed manifest and removes the private
 programs and launcher. The second removes build/ in this checkout.
 Use the same absolute PREFIX for install and uninstall if overriding
-~/.local. WSL, Arch, distro packages and the source directory remain.
+~/.local. If uninstall reports a missing or damaged manifest or changed
+installed file, it preserves the installation and launcher. Restore the
+original files and manifest from a backup of that installation and retry.
+Unrelated files in the private directory are reported and kept. WSL,
+Arch, distro packages, the pacman package cache and the source checkout
+remain. Check that the launcher and private program directory are gone
+after successful removal.
 
 make test uses a private headless Wayland display. Add BROWSER_TEST=1
 to exercise Chromium with its sandbox enabled. With grim installed,
@@ -152,7 +188,7 @@ running make uninstall or make clean.
 Tested on: Apple Silicon MacBook Pro (MacBookPro17,1, Apple M1, 8-core,
 16 GB RAM, macOS 27.2.1 build 26B131, Command Line Tools SDK 27.3, Apple
 clang 21.0.0). Fred accepted the M1 trial for Tamlinux 0.8.7 (0.3.4).
-Carried to Tamlinux 0.8.9: an independent external newcomer trial,
+Carried to Tamlinux 0.8.11: an independent external newcomer trial,
 download size (1.70 GB measured vs. 1.5 GB target), 8 GB Apple Silicon
 and Intel Macs (untested), and a 50 Mbit/s bandwidth check. The base
 digest comes from the signed August 2026 generic ARM64 archive; if

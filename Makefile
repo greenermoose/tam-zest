@@ -2,9 +2,9 @@ LUA ?= lua
 TIMING ?= 1
 export TIMING
 
-MAKE_TIMER  := $(if $(wildcard $(CURDIR)/tools/make-timer.lua),$(LUA) $(CURDIR)/tools/make-timer.lua,)
+MAKE_TIMER  := $(if $(shell $(LUA) "$(CURDIR)/tools/make-timer.lua" session probe true >/dev/null 2>&1 && echo yes),$(LUA) "$(CURDIR)/tools/make-timer.lua",)
 RUN_SESSION  = $(if $(MAKE_TIMER),$(MAKE_TIMER) session,sh -c 'shift; exec "$$@"' _)
-RUN_STAGE    = $(if $(MAKE_TIMER),$(MAKE_TIMER) run,sh -c 'shift; exec "$$@"' _)
+RUN_STAGE    = $(if $(MAKE_TIMER),$(MAKE_TIMER) run,sh -c 'label=$$1; shift; echo "==> [start] $$label"; "$$@"; status=$$?; if test $$status -eq 0; then echo "==> [done] $$label"; else echo "==> [failed ($$status)] $$label"; fi; exit $$status' _)
 
 ifeq ($(shell uname -s),Darwin)
 include src/mac/Makefile
@@ -32,8 +32,18 @@ _check:
 	@$(RUN_STAGE) "Check build prerequisites" $(MAKE) --no-print-directory _check-run
 
 _check-run:
-	@for t in git make $(firstword $(CC)) pkg-config tic wayland-scanner; do command -v "$$t" >/dev/null || { echo "Missing $$t. See README setup."; exit 1; }; done
-	@pkg-config --print-errors --exists egl glesv2 gbm libinput dbus-1 wayland-client gio-unix-2.0 gdk-pixbuf-2.0 || { echo 'Install development packages listed in README.'; exit 1; }
+	@set -e; \
+	missing() { echo "Missing $$1. In the Arch root shell run: pacman -Syu --needed $$2" >&2; exit 1; }; \
+	need() { command -v "$$1" >/dev/null || missing "$$1" "$$2"; }; \
+	need git git; need make make; need $(firstword $(CC)) gcc; \
+	need cmp diffutils; need diff diffutils; \
+	need pkg-config pkgconf; need tic ncurses; need wayland-scanner wayland; \
+	need chromium chromium; need fc-list fontconfig; \
+	pc() { pkg-config --exists "$$1" || missing "$$1 (development library)" "$$2"; }; \
+	pc egl 'mesa libglvnd'; pc glesv2 'mesa libglvnd'; pc gbm mesa; \
+	pc libinput libinput; pc dbus-1 dbus; pc wayland-client wayland; \
+	pc wayland-scanner wayland; pc gio-unix-2.0 glib2; pc gdk-pixbuf-2.0 gdk-pixbuf2; \
+	test -n "$$(fc-list : family)" || missing 'desktop fonts' ttf-dejavu
 	@echo 'Checking five Tamlinux sources (about 5 MB of Git data, plus distro packages installed separately).'
 
 sources:
@@ -81,6 +91,8 @@ _clean:
 
 demo := $(PREFIX)/lib/tam-zest
 link := $(PREFIX)/bin/tam-zest
+demo_files := tam-zest tam-pane tam-last tam-dock init.lua
+demo_tail := form.html menu.jsonc terminfo/t/tam-last terminfo/t/tam-last-direct
 install:
 	+@$(RUN_SESSION) "tam-zest: install" $(MAKE) --no-print-directory _install
 
@@ -94,7 +106,7 @@ copy-demo:
 	install -m755 build/tam-zest build/src/tam-pane/build/tam-pane build/src/tam-twig/build/tam-dock build/src/tam-last/build/tam-last "$(demo)"
 	install -m644 src/init.lua src/layout.json src/form.html src/menu.jsonc "$(demo)"
 	install -m644 build/src/tam-last/build/terminfo/t/tam-last* "$(demo)/terminfo/t"
-	cd "$(demo)" && sha256sum tam-zest tam-pane tam-last tam-dock init.lua layout.json form.html menu.jsonc terminfo/t/tam-last terminfo/t/tam-last-direct > manifest
+	cd "$(demo)" && sha256sum $(demo_files) layout.json $(demo_tail) > manifest
 	ln -sfn "$(demo)/tam-zest" "$(link)"
 	@echo "Start with $(link)"
 
@@ -105,12 +117,23 @@ _uninstall:
 	@$(RUN_STAGE) "Uninstall tam-zest" $(MAKE) --no-print-directory _uninstall-run
 
 _uninstall-run:
-	@if test "$$(readlink "$(link)")" = "$(demo)/tam-zest"; then unlink "$(link)"; fi
-	@if test ! -L "$(demo)" && test -f "$(demo)/manifest"; then \
-	cd "$(demo)" && sha256sum -c --quiet manifest && \
-	if grep -Fq "  layout.json" manifest; then rm layout.json; fi && \
-	rm tam-zest tam-pane tam-last tam-dock init.lua form.html menu.jsonc terminfo/t/tam-last terminfo/t/tam-last-direct manifest && \
-	{ rmdir terminfo/t terminfo && rmdir "$(demo)" || echo "Additional files remain in $(demo)"; }; fi
+	@set -e; \
+	fail() { echo "Cannot uninstall: $$1. Preserving $(demo) and $(link). Restore the original installed files and manifest, then retry." >&2; exit 1; }; \
+	if test ! -e "$(demo)" && test ! -L "$(demo)" && test "$$(readlink "$(link)")" != "$(demo)/tam-zest"; then \
+	  echo 'No demo installation found.'; exit 0; fi; \
+	test ! -L "$(demo)" && test -d "$(demo)" || fail 'missing or invalid demo directory'; \
+	cd "$(demo)"; \
+	test ! -L manifest && test -f manifest || fail 'missing or invalid manifest'; \
+	test ! -L terminfo && test ! -L terminfo/t || fail 'invalid terminfo directory'; \
+	files='$(demo_files) layout.json $(demo_tail)'; \
+	if test ! -e layout.json && test ! -L layout.json; then files='$(demo_files) $(demo_tail)'; fi; \
+	for file in $$files; do test -f "$$file" && test ! -L "$$file" || fail "missing or invalid $$file"; done; \
+	actual=$$(sha256sum $$files) || fail 'unable to read installed files'; \
+	printf '%s\n' "$$actual" | cmp -s manifest - || fail 'manifest is malformed or an installed file checksum differs'; \
+	if test "$$(readlink "$(link)")" = "$(demo)/tam-zest"; then unlink "$(link)"; fi; \
+	rm $$files manifest; \
+	rmdir terminfo/t terminfo 2>/dev/null || true; \
+	rmdir "$(demo)" 2>/dev/null || echo "Additional files remain in $(demo)"
 	@echo 'Distro packages and build/ remain. Run make clean to remove build/.'
 
 test:
@@ -130,7 +153,6 @@ _test-run:
 	$(MAKE) copy-demo PREFIX="$$prefix"; $(MAKE) copy-demo PREFIX="$$prefix"; \
 	if env WAYLAND_DISPLAY=/no/such/zest-socket "$$prefix/bin/tam-zest"; then exit 1; fi; \
 	timeout 40 sh tests/nested.sh "$$prefix/lib/tam-zest"; \
-	touch "$$prefix/bin/unrelated"; $(MAKE) uninstall PREFIX="$$prefix"; \
-	test -f "$$prefix/bin/unrelated" && test ! -e "$$prefix/lib/tam-zest" && test ! -L "$$prefix/bin/tam-zest"
+	sh tests/removal.sh "$$prefix"
 
 endif
