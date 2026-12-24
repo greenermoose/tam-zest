@@ -30,8 +30,12 @@ pack:
 	echo '  unkernel source: https://github.com/pithings/unkernel'; \
 	echo '  wland source: https://github.com/pithings/wland'; \
 	echo '  xterm.js source: https://github.com/xtermjs/xterm.js'; \
-	echo; echo 'Alpine 3.24 packages are listed in packages.txt. Their build recipes, which'; \
-	echo 'name the sources, are at'; \
-	echo 'https://gitlab.alpinelinux.org/alpine/aports/-/tree/3.24-stable'; } > $(site)/SOURCES.txt
+	echo '  Linux 7.3 source (the kernel in unkernel.wasm, with unkernel'\''s'; \
+	echo '  kernel/patches/linux applied): https://cdn.kernel.org/pub/linux/kernel/v7.x/linux-7.3.tar.xz'; \
+	echo '  BusyBox 1.37.0 source (in the kernel bundle): https://busybox.net/downloads/busybox-1.37.0.tar.bz2'; \
+	echo; echo 'Alpine 3.24 packages are listed in packages.txt, with their versions.'; \
+	echo 'Their build recipes, which name each source, are at'; \
+	echo 'https://gitlab.alpinelinux.org/alpine/aports/-/tree/3.24-stable, and their'; \
+	echo 'source archive is at https://distfiles.alpinelinux.org/distfiles/v3.24/'; } > $(site)/SOURCES.txt
 	tar --sort=name --owner=0 --group=0 --numeric-owner -cf $(web)/tamlinux-web.tar -C $(site) .
 	@cd $(web) && sha256sum tamlinux-web.tar && ls -l tamlinux-web.tar
