@@ -1,6 +1,6 @@
 # P05 — Tamlinux in a browser tab
 
-**Status** In progress. Current version 0.5.3. Next: BD06, under Work slices.
+**Status** In progress. Current version 0.5.4. Next: BD06, under Work slices.
 
 ## Goal
 
@@ -141,6 +141,12 @@ for the demo are under Decided.
   package.
 - **Checks:** The demo passes `make check` with the kernel built this way.
 - **Done when:** README explains the command, with measured time and space.
+- **Blocked:** 2026-12-24. `make kernel` is written and its first build
+  ran, but the pinned kernel does not compile with clang 23 (a
+  static-after-extern declaration in its patched header; 22 is
+  upstream's tested version). Needs Fred's approval to install
+  clang22/lld22/llvm22, then re-run `make kernel` (setup.sh resumes)
+  and `make check`. See [W34](../work/W34-kernel-clang22).
 
 ### BD07 — Windows
 

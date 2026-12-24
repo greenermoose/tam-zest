@@ -7,7 +7,7 @@ site := $(web)/site
 guest := node src/web/guest-run.mjs $(web)
 web_page := $(addprefix $(site)/,index.html demo.js isolate.js unkernel wland xterm addon-fit)
 include src/web/try.mk
-.PHONY: _build need lock check _check check-desktop check-speed check-serve check-try
+.PHONY: _build need lock kernel _kernel check _check check-desktop check-speed check-serve check-try
 
 _build: need
 	@$(RUN_STAGE) "Fetch pinned sources" $(MAKE) --no-print-directory _sources
@@ -54,6 +54,50 @@ lock: $(web)/node_modules/unkernel $(web)/dl/alpine.erofs
 	GUEST_NET=1 $(guest) src/web/guest-lock.sh lock 1 $(apks) '$(image_packages)' '$(build_packages)'
 	node src/web/lock.mjs $(web)/out/image.list $(web)/apk $(apks) src/web/image.lock
 	node src/web/lock.mjs $(web)/out/build.list $(web)/apk $(apks) src/web/build.lock
+
+# make kernel: build unkernel's WebAssembly kernel from the source of the
+# pinned release, with its own setup.sh. Linux only (unkernel builds its
+# kernel there), and never part of make. The built bundle replaces the
+# downloaded unkernel.wasm in the unpacked release folder, so make check
+# and the guest runner then use it; make clean restores the download.
+# Zig 0.16.0 is fetched into build/tools (hash checked), and its caches
+# stay in build/ too. The other tools setup.sh needs (cmake, ninja, bc,
+# the LLVM tools) are the reader's to install; --check names any missing.
+# Clang matters: this release does not compile with clang 23, which
+# rejects a static-after-extern declaration in its patched kernel header
+# (22 is upstream's tested version), so /usr/lib/llvm22/bin, when present,
+# goes first in PATH for the kernel build only.
+kernel_tree := build/kernel-src/unkernel
+kernel_bundle := $(kernel_tree)/vendor/build/bundle
+ifeq ($(shell uname -m),aarch64)
+zig_name := zig-aarch64-linux-$(zig_version)
+zig_sha256 := $(zig_aarch64_sha256)
+else
+zig_name := zig-x86_64-linux-$(zig_version)
+zig_sha256 := $(zig_x86_64_sha256)
+endif
+zig_tarball := $(zig_name).tar.xz
+zig := build/tools/$(zig_name)/zig
+kernel_env = PATH=/usr/lib/llvm22/bin:$$PATH ZIG=$(CURDIR)/$(zig) ZIG_GLOBAL_CACHE_DIR=$(CURDIR)/build/zig-global-cache ZIG_LOCAL_CACHE_DIR=$(CURDIR)/build/zig-local-cache
+
+kernel:
+	+@$(RUN_SESSION) "tam-zest: kernel" $(MAKE) --no-print-directory _kernel
+
+_kernel: $(web)/node_modules/unkernel
+	@test "$$(uname -s)" = Linux || { echo 'make kernel needs Linux (see README).' >&2; exit 1; }
+	@set -e; if test ! -d $(kernel_tree)/.git; then git clone --depth 1 --branch '$(notdir $(unkernel))' $(unkernel_repo) $(kernel_tree); fi; \
+	test "`git -C $(kernel_tree) rev-parse HEAD`" = '$(unkernel_commit)' || { echo 'Kernel source is not the pinned release. Run make clean and retry.' >&2; exit 1; }
+	@set -e; if test ! -x $(zig); then mkdir -p build/tools; \
+	curl -fL --retry 2 -o build/tools/$(zig_tarball) https://ziglang.org/download/$(zig_version)/$(zig_tarball); \
+	echo '$(zig_sha256)  build/tools/$(zig_tarball)' | sha256sum --check --status - || { echo 'Zig download does not match its hash in pins.mk.' >&2; exit 1; }; \
+	tar -xJf build/tools/$(zig_tarball) -C build/tools; fi
+	@mkdir -p build/zig-global-cache build/zig-local-cache
+	@$(RUN_STAGE) "Check the kernel build tools" sh -c 'cd $(kernel_tree) && $(kernel_env) ./setup.sh --check'
+	@$(RUN_STAGE) "Build the kernel (about 12 minutes)" sh -c 'cd $(kernel_tree) && $(kernel_env) ./setup.sh'
+	@set -e; test -f $(kernel_bundle)/unkernel.wasm; cp $(kernel_bundle)/*.wasm $(web)/node_modules/unkernel/dist/; \
+	touch $(web)/node_modules/unkernel; rm -rf $(site)/unkernel
+	@$(MAKE) --no-print-directory $(site)/unkernel
+	@echo 'Built kernel installed. Try it with: make check'
 
 $(web)/node_modules/%: $(web)/dl/%.tgz
 	rm -rf $@

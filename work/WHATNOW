@@ -3,11 +3,11 @@ WHATNOW
 What tam-zest is doing now and what comes next. Read this first; revise it
 at the end of every session (work/README-work).
 
-Updated: 2026-12-24, with W33
+Updated: 2026-12-24, with W34
 
 STATE
 
-  0.5.2 on dev. tam-zest is the browser demo only. It starts with the
+  0.5.4 on dev (BD06 started, blocked; W34). tam-zest is the browser demo only. It starts with the
   kernel's text console, and tam-desktop starts the desktop there (W26).
   make builds it, make serve shows it and make check tests it.
   make try runs a ready-made build (W21), but none is published. The web
@@ -32,6 +32,12 @@ STATE
   /usr/bin/lua linked to tam-moon for their shebangs. make check
   passes, at 50 Mbit/s ready in 22 s after 115 MB, with make 3.81
   too. The M1 did not answer then, so BD04 was untried there at the time.
+  BD06 is started at 0.5.4 but blocked (W34): make kernel is written
+  and its first build ran, but the pinned kernel does not compile with
+  clang 23; it needs clang 22 (Arch clang22/lld22/llvm22). Fred's
+  approval prompt for that install timed out unanswered; nothing was
+  installed. cmake, ninja and bc are installed (approved), and
+  setup.sh --check passes in full.
   BD05 is done (W33): the ready-made build was rehearsed from fresh
   clones on Linux and on the M1 — make pack and the no-Node make try
   (browser check passed on the fetched page on both; 21.8 s and 113 MB
@@ -45,11 +51,11 @@ STATE
 
 NEXT
 
-  BD06: compile the kernel too (0.5.4). Its need (BD05) is done.
-  Add make kernel (Linux only, never part of make), building
-  unkernel's WebAssembly files from the pinned release. By
-  unkernel's figures it takes 12 minutes and 5 GB, with Zig 0.16,
-  Node 24 and clang 21 — ask Fred before installing a package.
+  BD06: compile the kernel too (0.5.4). Started, blocked on clang 22
+  (see STATE and W34). Unblock: Fred approves installing
+  clang22/lld22/llvm22, then run make kernel (setup.sh resumes in
+  build/kernel-src) and make check, and record the measured time
+  and space in README.
 
   plans/P05-browser-demo.md, "Work slices", has the whole list, BD01 to
   BD08, with what each needs and how to check it. Take the first one that
@@ -61,6 +67,8 @@ NEXT
 
 WAITING FOR FRED
 
+  - BD06: approval to install clang22, lld22 and llvm22 (the pinned
+    kernel does not compile with clang 23; W34).
   - BD07: the Windows laptop, turned on, and how to reach it.
   - Whether to tell the unkernel project about the stall (W28).
   - BD08: in Tamlinux 0.10 he publishes the ready-made build on GitLab.

@@ -3,6 +3,7 @@
 #   make serve  show it at http://localhost:8097
 #   make try    download a ready-made demo and show it
 #   make check  test the demo in a private headless browser
+#   make kernel build the browser kernel from source (Linux only)
 #   make clean  remove build/, with all downloads
 LUA ?= lua
 TIMING ?= 1

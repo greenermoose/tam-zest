@@ -115,6 +115,28 @@ The repository names each file's SHA-256 checksum. make try refuses a file
 that does not match.
 
 
+BUILDING THE KERNEL TOO (LINUX ONLY)
+
+    make kernel
+
+By default, make downloads unkernel's kernel as its project released it.
+This command instead compiles that same release (the one pins.mk names,
+v0.3.0-261211-8c60aa6) from source and puts the built unkernel.wasm in
+its place, so make check then tests the built kernel. It is never part
+of make, and make clean restores the download.
+
+It needs Linux, Zig 0.16.0 (make downloads it into build/tools and checks
+its hash against pins.mk), Node 24.20 or later with JSPI, and clang 22
+with lld and the LLVM tools. Clang matters: unkernel's kernel at this
+release does not compile with clang 23, which rejects a
+static-after-extern declaration in its patched kernel header; 22 is the
+version upstream tests. On Arch Linux, the clang22, lld22 and llvm22
+packages provide it, and make kernel puts /usr/lib/llvm22/bin first in
+PATH for the kernel build. cmake, ninja and bc are needed too; unkernel's
+own setup.sh --check names anything missing. Upstream says the first
+build takes about 12 minutes and uses 5 GiB of disk.
+
+
 SOURCE FOR THE READY-MADE BUILD
 
 The build includes programs under the GPL, so their source must be offered

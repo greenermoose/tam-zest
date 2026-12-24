@@ -1,5 +1,15 @@
 # What the browser demo is built from, besides the sources in ../../pins.mk.
 unkernel = https://github.com/pithings/unkernel/releases/download/v0.3.0-261211-8c60aa6
+# make kernel builds that same release from source (Linux only; see web.mk).
+# The tag below is the end of the unkernel URL above; the commit is its head.
+unkernel_repo = https://github.com/pithings/unkernel
+unkernel_commit = 8c60aa603a3e57e385b2abc7217702faf9a6cf81
+# Zig builds the kernel, and unkernel needs 0.16.x exactly. make kernel
+# downloads these tarballs from ziglang.org and checks the hashes, which
+# are the ones in https://ziglang.org/download/index.json for 0.16.0.
+zig_version = 0.16.0
+zig_x86_64_sha256 = 70e49664a74374b48b51e6f3fdfbf437f6395d42509050588bd49abe52ba3d00
+zig_aarch64_sha256 = ea4b09bfb22ec6f6c6ceac57ab63efb6b46e17ab08d21f69f3a48b38e1534f17
 wland = https://registry.npmjs.org/wland/-/wland-0.1.0-261208-e72f4c9.tgz
 # wland's relay for the guest. Keep it at the same version as wland.
 wlandr = https://github.com/pithings/wland/releases/download/v0.1.0-261208-e72f4c9/wlandr-link-linux-arm64.tar.gz

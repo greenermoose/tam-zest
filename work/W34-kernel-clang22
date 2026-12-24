@@ -1,0 +1,70 @@
+W34 COMPILE THE KERNEL TOO (BD06, 0.5.4, BLOCKED)
+
+Date: 2026-12-24
+AI harness: Muse Code
+AI model: muse-ember-1.1
+Continues: W33
+
+GUIDANCE
+
+  Fred: "Do the next work slice of tam-zest", then "go" on the plan.
+  BD06 in plans/P05-browser-demo.md. One slice: add make kernel
+  (Linux only, never part of make) building unkernel's WebAssembly
+  files from the pinned release. Version 0.5.4.
+
+DONE SO FAR
+
+  - make kernel is written (src/web/web.mk, src/web/pins.mk):
+    Linux-only guard; clones the pinned release
+    (v0.3.0-261211-8c60aa6, commit 8c60aa603a3e...a6cf81, verified by
+    HEAD) into build/kernel-src/unkernel; downloads Zig 0.16.0 into
+    build/tools with its sha256 checked against pins.mk (the hashes
+    in ziglang.org's download index for 0.16.0: x86_64 70e49664...,
+    aarch64 ea4b09bf...); runs unkernel's setup.sh with Zig's caches
+    in build/; then copies the built bundle's .wasm files over the
+    unpacked release in build/web/node_modules/unkernel/dist and
+    refreshes the site copy, so make check tests the built kernel.
+    /usr/lib/llvm22/bin goes first in PATH for this build when
+    present (see BLOCKED). Plain make is untouched.
+  - Fred approved installing cmake, ninja and bc (BD06 says ask
+    before installing a package), done with pkexec pacman
+    (cmake 4.5.2, ninja 1.13.2, bc 1.08.2). The first attempt hit a
+    stale database (mirror 404); -Sy fixed it.
+  - setup.sh --check then passes in full: zig 0.16.0 (local tarball,
+    no system install), node v26.15.0 with JSPI, clang 23.1.7 with
+    wasm64, and every other tool. cargo absent is optional upstream.
+  - The first full build ran setup.sh directly (the same command
+    make kernel runs). Zig's cache had to move into build/ first:
+    the sandbox HOME cache is read-only.
+
+BLOCKED
+
+  The kernel compile fails with clang 23.1.7:
+
+      include/linux/irq-entry-common.h:145: error: static declaration
+      of 'kw_exit_to_user_schedule' follows non-static declaration
+
+  unkernel's arch header declares the function extern and renames the
+  generic hook to it with a macro; the generic header then declares it
+  static __always_inline. Clang 23 errors; no flag tested (-Wno-error,
+  -std=gnu89) downgrades it on a small repro. Upstream's setup.sh says
+  clang 22 is the tested version. The build had reached the kernel
+  objects (vendor/ at 4.9 GB) after about 20 minutes when it failed,
+  so no complete time or space figure exists yet.
+  Fix route: install Arch's clang22, lld22 and llvm22 (22.1.8) with
+  Fred's approval. The approval prompt timed out unanswered on
+  2026-12-24, so nothing was installed. Arch also carries clang20/21;
+  22 is the tested one.
+
+TO FINISH BD06
+
+  1. Fred approves and installs clang22/lld22/llvm22, or says how
+     clang 22 should be provided. make kernel already puts
+     /usr/lib/llvm22/bin first in PATH.
+  2. Run make kernel. setup.sh resumes in build/kernel-src/unkernel
+     (make clean would restart it from zero).
+  3. Run make check and look at its screenshot: the demo must pass
+     with the built kernel.
+  4. Put the measured time and space in README's "Building the
+     kernel too" section (replacing upstream's figures), mark BD06
+     done in P05, and update ROADMAP and WHATNOW.
