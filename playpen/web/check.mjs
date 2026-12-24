@@ -1,0 +1,164 @@
+// Drive the demo in a private headless Chromium and measure it.
+// node check.mjs WORK [QUERY]
+// It starts its own server. Pictures go to CHECK_SHOTS or WORK/shots. CHECK_CHROMIUM=1 opens
+// Chromium in the demo and checks its sandbox.
+import { spawn } from "node:child_process";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
+
+const work = path.resolve(process.argv[2]);
+const shots = path.resolve(process.env.CHECK_SHOTS ?? path.join(work, "shots"));
+// CHECK_MBIT=N serves at N megabits a second.
+// CHECK_SAVE=FILE keeps the compiled drawing code of this run for image-pack.sh.
+const port = 20000 + process.pid % 20000;
+const server = spawn(process.execPath, [path.join(import.meta.dirname, "serve.mjs"), work, String(port), process.env.CHECK_MBIT ?? "0"], { stdio: "ignore" });
+const query = process.argv[3] ?? "";
+mkdirSync(shots, { recursive: true });
+const profile = mkdtempSync(path.join(tmpdir(), "zest-check-"));
+const browser = spawn("/usr/bin/chromium", ["--headless=new", "--remote-debugging-port=0", `--user-data-dir=${profile}`,
+  "--no-first-run", "--window-size=1280,800", ...(process.env.CHECK_FLAGS ?? "").split(" ").filter(Boolean), "about:blank"], { stdio: ["ignore", "ignore", "pipe"] });
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+let status = 1;
+try {
+  const endpoint = await new Promise((resolve, reject) => {
+    let text = "";
+    browser.stderr.on("data", (b) => { text += b; const m = /ws:\/\/\S+/.exec(text); if (m) resolve(m[0]); });
+    browser.on("exit", () => reject(new Error(`Chromium ended: ${text}`)));
+    setTimeout(() => reject(new Error("Chromium did not start")), 15000);
+  });
+  const ws = new WebSocket(endpoint);
+  await new Promise((r, j) => { ws.onopen = r; ws.onerror = j; });
+  let id = 0;
+  const waiting = new Map();
+  ws.onmessage = ({ data }) => {
+    const m = JSON.parse(data);
+    if (m.method === "Runtime.exceptionThrown") console.log("page error:", m.params.exceptionDetails.exception?.description ?? m.params.exceptionDetails.text);
+    if (!m.id) return;
+    const w = waiting.get(m.id);
+    waiting.delete(m.id);
+    m.error ? w.reject(new Error(m.error.message)) : w.resolve(m.result);
+  };
+  let session;
+  const send = (method, params = {}) => new Promise((resolve, reject) => {
+    waiting.set(++id, { resolve, reject });
+    ws.send(JSON.stringify({ id, method, params, sessionId: session }));
+  });
+  const { targetInfos } = await send("Target.getTargets");
+  session = (await send("Target.attachToTarget", { targetId: targetInfos.find((t) => t.type === "page").targetId, flatten: true })).sessionId;
+  await send("Runtime.enable");
+  await send("Page.enable");
+  await send("Emulation.setFocusEmulationEnabled", { enabled: true });
+  const sent = async () => `${(Number(await (await fetch(`http://localhost:${port}/sent`)).text()) / 1e6).toFixed(1)} MB sent`;
+  const js = async (expression) => (await send("Runtime.evaluate", { expression, awaitPromise: true, returnByValue: true })).result.value;
+  const shot = async (name) => writeFileSync(path.join(shots, `${name}.png`), Buffer.from((await send("Page.captureScreenshot")).data, "base64"));
+  const click = async (x, y) => {
+    for (const type of ["mouseMoved", "mousePressed", "mouseReleased"]) await send("Input.dispatchMouseEvent", { type, x, y, button: "left", clickCount: 1 });
+  };
+  const keys = { "\n": ["Enter", "Enter", 13], " ": ["Space", " ", 32], "/": ["Slash", "/", 191], "-": ["Minus", "-", 189] };
+  const type = async (text) => {
+    for (const ch of text) {
+      const [code, key, vk] = keys[ch] ?? (/\d/.test(ch) ? [`Digit${ch}`, ch, ch.charCodeAt(0)] : [`Key${ch.toUpperCase()}`, ch, ch.toUpperCase().charCodeAt(0)]);
+      await send("Input.dispatchKeyEvent", { type: "rawKeyDown", code, key, windowsVirtualKeyCode: vk });
+      await send("Input.dispatchKeyEvent", { type: "keyUp", code, key, windowsVirtualKeyCode: vk });
+      await sleep(15);
+    }
+  };
+  // Time from an input to the next frame, and to the last frame of the burst it causes.
+  const settle = async (act) => {
+    const from = await js("window.c0 = demo.commits, window.t0 = performance.now()");
+    void from;
+    await act();
+    return js(`new Promise((done) => { let n = c0, first = 0, last = 0; const t = setInterval(() => { const now = performance.now();
+      if (demo.commits !== n) { n = demo.commits; first ||= now; last = now; }
+      if ((first && now - last > 700) || now - t0 > (window.limit ?? 8000)) { clearInterval(t); done({ first: Math.round(first - t0), last: Math.round(last - t0), frames: n - c0 }); } }, 4); })`);
+  };
+  await send("Page.navigate", { url: `http://localhost:${port}/${query}` });
+  let shown = false;
+  for (let i = 0; i < (process.env.CHECK_MBIT ? 120 : 44) && !shown; i++) {
+    await sleep(500);
+    shown = await js("!!window.demo?.times.ready");
+    if (await js("!document.getElementById('restart')?.hidden")) break;
+  }
+  await sleep(300);
+  await shot("1-start");
+  console.log("message:", await js("document.getElementById('message').textContent"), "| cover hidden:", await js("document.getElementById('cover').hidden"));
+  console.log("times (ms):", JSON.stringify(await js("demo.times")), "|", await sent());
+  console.log("windows:", JSON.stringify(await js("demo.wl?.windows().map((w) => ({ title: w.title, maximized: w.maximized }))")));
+  console.log("cpus:", await js("demo.vm?.stats().cpus"), await js("String(demo.cpuBlocker ?? '')"), "| GL:", JSON.stringify(await js("demo.vm?.gl?.status")));
+  if (shown) {
+    console.log("one key:", JSON.stringify(await settle(() => type("l"))));
+    console.log("rest of 'ls /' and Enter:", JSON.stringify(await settle(() => type("s /\n"))));
+    await shot("2-typed");
+    for (const step of (process.env.CHECK_CLICKS ?? "").split(";").filter(Boolean)) {
+      const [name, x, y, text] = step.split(",");
+      console.log(`click ${name}:`, JSON.stringify(await settle(() => click(Number(x), Number(y)))));
+      if (text) console.log(`  type:`, JSON.stringify(await settle(() => type(`${text}\n`))));
+      await shot(`3-${name}`);
+    }
+    if (process.env.CHECK_CHROMIUM) {
+      const go = process.env.CHECK_CHROMIUM.split(",").map(Number);
+      await settle(() => click(32, 14));
+      const t0 = Date.now(), title = (t) => js(`(async () => {
+        const p = await demo.vm.spawn("sh", ["-c", 'export $(tr "\\\\0" "\\\\n" < /proc/$(pgrep -x tam-dock | head -n 1)/environ | grep -E "^(TAM_PANE_SOCKET|XDG_RUNTIME_DIR|WAYLAND_DISPLAY)="); /opt/tam-zest/tam-pane msg windows'], { pty: false });
+        return (await new Response(p.stdout).text()).includes("title=${t}");
+      })()`);
+      await click(go[0], go[1]);
+      for (const t of ["Welcome to Tamlinux", "Typed 5"]) {
+        while (!(await title(t)) && Date.now() - t0 < 30000) await sleep(100);
+        console.log(`chromium "${t}":`, (await title(t)) ? `${Date.now() - t0} ms` : "never", "|", await sent());
+        // tam-pane logs when the window's own picture is first shown.
+        while (!(await js("demo.log.some((l) => /content visible.*app=chromium/.test(l))")) && Date.now() - t0 < 30000) await sleep(50);
+        const seen = await js("demo.commits");
+        while (t !== "Typed 5" && (await js("demo.commits")) < seen + 2 && Date.now() - t0 < 30000) await sleep(50);
+        console.log(`  drawn: ${Date.now() - t0} ms`);
+        await sleep(300);
+        await shot(`5-${t.split(" ")[0].toLowerCase()}`);
+        if (t !== "Typed 5") { await click(go[2], go[3]); await type("hello"); }
+      }
+      console.log("chromium processes:\n" + await js(`(async () => {
+        const p = await demo.vm.spawn("sh", ["-c", 'for p in $(pgrep chromium); do echo "$(tr "\\\\0" " " < /proc/$p/cmdline | grep -oE -- "--type=[a-z-]*|no-sandbox" | tr "\\\\n" " ") $(grep -E "^(Seccomp|NoNewPrivs|NSpid|VmRSS):" /proc/$p/status | tr -s "[:space:]" " ")"; done; free -m; ls -l /usr/lib/chromium/chrome-sandbox'], { pty: false });
+        return new Response(p.stdout).text();
+      })()`));
+    }
+    if (process.env.CHECK_SAVE) {
+      const tar = await js(`(async () => {
+        const p = await demo.vm.spawn("sh", ["-c", "tar -C /opt/tam-zest/shaders -cf - . | base64 -w0"], { pty: false });
+        return new Response(p.stdout).text();
+      })()`);
+      writeFileSync(process.env.CHECK_SAVE, Buffer.from(tar, "base64"));
+      console.log("saved compiled drawing code:", tar.length * 3 / 4, "bytes");
+    }
+    await js("window.limit = 1500");
+    await settle(() => send("Input.dispatchMouseEvent", { type: "mouseMoved", x: 700, y: 400 }));
+    await shot("4-pointer");
+    // The pointer image the page shows: its size and how many of its pixels are visible.
+    for (const [name, x, y] of [["terminal", 400, 300], ["bar", 600, 14], ["Go", 32, 14]]) {
+      await settle(() => send("Input.dispatchMouseEvent", { type: "mouseMoved", x, y }));
+      console.log(`pointer over ${name}:`, await js(`(async () => {
+        const css = getComputedStyle(document.elementFromPoint(${x}, ${y})).cursor;
+        const url = /url\\("([^"]+)"/.exec(css)?.[1];
+        if (!url) return css;
+        const image = new Image(); image.src = url; await image.decode();
+        const canvas = new OffscreenCanvas(image.width, image.height), g = canvas.getContext("2d");
+        g.drawImage(image, 0, 0);
+        const d = g.getImageData(0, 0, image.width, image.height).data;
+        let seen = 0; for (let i = 3; i < d.length; i += 4) if (d[i] > 128) seen++;
+        return image.width + "x" + image.height + ", " + seen + " visible pixels";
+      })()`));
+    }
+    const f = await js("new Promise((r) => { const c = demo.commits, t = performance.now(); setTimeout(() => r((demo.commits - c) / (performance.now() - t) * 1000), 1500); })");
+    console.log("idle frames per second:", f.toFixed(1));
+    status = 0;
+  }
+  console.log("--- last log lines");
+  console.log((await js("demo.log.filter((l) => !/^c1→/.test(l)).slice(-30).join('\\n')"))?.slice(-3500));
+} catch (error) {
+  console.log("check failed:", error.message);
+} finally {
+  server.kill();
+  browser.kill();
+  await new Promise((r) => { browser.exitCode !== null ? r() : browser.on("exit", r); });
+  rmSync(profile, { recursive: true, force: true });
+}
+process.exit(status);

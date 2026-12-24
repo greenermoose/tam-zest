@@ -1,0 +1,53 @@
+# P05 — Tamlinux in a browser tab
+
+**Status** In progress. Version 0.4.0 done, 0.4.1 started.
+
+## Goal
+
+A visitor opens a web page and uses the real Tamlinux desktop, with
+nothing to install. [unkernel](https://github.com/pithings/unkernel) runs a
+Linux kernel compiled to WebAssembly in the page and runs ARM64 programs on
+it. [wland](https://github.com/pithings/wland) shows the desktop's window.
+
+## Versions
+
+| Version | Work | Done when |
+| --- | --- | --- |
+| 0.4.0 — Trial | Build the five pinned components for ARM64 in unkernel's Debian guest. Show the desktop and Chromium in a page served on this computer. | The dock, two terminals, clickable tags and typing work. Chromium opens with its page processes sandboxed. Fred tries it. |
+| 0.4.1 — Repeatable build | `make web` fetches pinned sources, builds them and writes a folder ready to serve. | A build from a clean clone passes the check. At 50 Mbit/s the desktop is ready within 60 seconds and needs less than 150 MB before Chromium. |
+| 0.4.2 — Other computers | Try Firefox, Safari on the M1, and Edge on the Windows laptop. | Each browser is recorded as working, or as unsupported with a plain message on the page. |
+| Not assigned — Publish | Put the page on a web host. | Fred decides. |
+
+## Measured at 0.4.0
+
+On an x86_64 desktop, in Chromium, with four guest processors:
+
+| | |
+| --- | --- |
+| Page open to usable desktop, served locally | 4 s |
+| The same at a simulated 50 Mbit/s | 21 s |
+| Data sent before the desktop is usable | 111 MB |
+| Go > Chromium to its first page | 11 to 14 s |
+| Data sent in total after opening Chromium | about 290 MB |
+| Frames drawn while idle | none |
+
+## Dependencies
+
+unkernel 0.3.0 and wland 0.1.0 at pinned builds, Node to run the guest
+build, and Debian 13 packages inside the demo image only. Debian does not
+become a rootstock.
+
+## Risks
+
+- unkernel is new. Pin its version and keep our page thin.
+- Browsers and desktops keep many Meta shortcuts, so everything needs a
+  control to click.
+- A kernel crash ends the session. The page says so and offers a restart.
+
+## Open points
+
+- A web demo needs a hosted disk image, and tam-zest is source only. Fred
+  has not decided whether to make an exception. Nothing before publishing
+  needs it.
+- The guest has no network. Browsing the web from the demo would need a
+  relay server that somebody runs.

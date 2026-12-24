@@ -1,0 +1,44 @@
+// Run a shell script in unkernel's ARM64 Debian guest, with a disk that keeps its work.
+// node guest-run.mjs WORK SCRIPT DISK [CPUS]   (see README.md)
+import { existsSync, mkdirSync, readFileSync } from "node:fs";
+import path from "node:path";
+import { pathToFileURL } from "node:url";
+
+const work = path.resolve(process.argv[2]);
+const U = await import(pathToFileURL(path.join(work, "npm/node_modules/unkernel/dist/node.mjs")));
+const kernel = path.join(work, "npm/node_modules/unkernel/dist/unkernel.wasm");
+const data = path.join(work, `${process.argv[4]}.img`);
+if (!existsSync(data)) {
+  const mod = await WebAssembly.compile(readFileSync(kernel));
+  await U.createImageFromKwsparse(data, U.bundledBoot(mod).datadisk);
+}
+mkdirSync(path.join(work, "out"), { recursive: true });
+
+const t0 = performance.now();
+const stamp = () => `[${((performance.now() - t0) / 1000).toFixed(1)}s]`;
+const vm = await U.createKernel({
+  worker: true,
+  cpus: Number(process.argv[5] ?? 4),
+  memoryMiB: 3072,
+  distro: path.join(work, "dl/debian.erofs"),
+  disks: [{ kind: "file", path: data }],
+  net: { kind: "net", backend: { kind: "direct" } },
+});
+console.log(stamp(), "kernel created, cpus", vm.stats().cpus);
+await vm.mount("/mnt/src", U.nodeFs(path.join(work, "src")), { readOnly: true });
+await vm.mount("/mnt/out", U.nodeFs(path.join(work, "out")));
+await vm.mount("/mnt/web", U.nodeFs(import.meta.dirname), { readOnly: true });
+const script = readFileSync(path.resolve(process.argv[3]), "utf8");
+const p = await vm.spawn("sh", ["-s"], { pty: false });
+const show = async (stream) => {
+  const dec = new TextDecoder();
+  for await (const b of stream) process.stdout.write(dec.decode(b, { stream: true }));
+};
+const done = Promise.all([show(p.stdout), show(p.stderr)]);
+await new Response(script).body.pipeTo(p.stdin);
+const end = await p.ended;
+await done;
+console.log(stamp(), "build ended", JSON.stringify(end));
+await vm.sync();
+vm.stop();
+process.exit(end.code === 0 ? 0 : 1);

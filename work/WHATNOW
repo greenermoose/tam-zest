@@ -1,10 +1,13 @@
 WHATNOW
 
-Updated: 2026-12-20, with W18
+Updated: 2026-12-23, with W19
 
 STATE
 
-  0.3.5 on dev. The Windows retest is complete. Meta+number failed
+  0.4.0 on dev. W19 runs the desktop and Chromium in a browser tab, as a
+  trial in playpen/web. P05 has the plan and measurements.
+
+  0.3.5: The Windows retest is complete. Meta+number failed
   under WSLg. Clickable tags worked on Windows. See P02.
   W9 passed the stock Mac window trial. W10 booted verified Arch Linux
   ARM and built all five demo pins on M1. The opt-in playpen software
@@ -43,6 +46,8 @@ STATE
 
 NEXT
 
+  0. 0.4.1: make web (P05). This is a side track. It does not hold up
+     Tamlinux 0.8.11.
   1. Review existing WSLg limitations at Bear Swamp acceptance.
   2. For Tamlinux 0.8.11: complete the carried Mac items (independent
      external newcomer trial, download-size review, 8 GB / Intel Mac

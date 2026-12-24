@@ -42,6 +42,8 @@ IN THIS REPOSITORY
   PH02 / P02-windows-app.md   Tamlinux inside WSL for Tamlinux 0.8.6
   PH03 / P03-mac-app.md       The Mac app, after Windows
 
+  PH04 / P05-browser-demo.md  Tamlinux in a browser tab
+
   P04-arm64.md         Full ARM64 support, independent of PH03
 
   Work slices are numbered once across the phase plans.

@@ -1,0 +1,38 @@
+W19 TAMLINUX IN A BROWSER TAB (0.4.0)
+
+Date: 2026-12-23
+AI harness: Claude Code 2.1.357
+AI model: claude-opus-5-6
+
+GUIDANCE
+
+  Fred: "Running a demo of Tamlinux in a web browser using a wasm Linux
+  kernel is way more convenient and interesting." Then: "Start the plan"
+  and, after trying it, "yes, commit it to dev and start make web"
+
+DONE
+
+  - The five pinned components build unchanged for ARM64 inside unkernel's
+    Debian guest. The build took 17 minutes.
+  - playpen/web shows the desktop in a page: dock, terminals, clickable
+    tags, typing and Chromium.
+  - Chromium's page processes run with seccomp and in their own process
+    namespace, without any switch that weakens the sandbox.
+  - The compiled drawing code from one run is packed into the image. The
+    desktop is ready in 4 seconds instead of 9 to 11.
+
+FAILED
+
+  - Fred lost the pointer in the first version. The image had no pointer
+    theme with the names tam-pane looks for. The Adwaita theme fixed it.
+  - The page's pointer images then crashed Fred's Chromium. tam-pane
+    refused images whose size does not divide by their scale. Fixed in
+    tam-pane 0.8.52 (its bug B55).
+  - The page sometimes never lifted its starting cover, because it waited
+    for a window title that does not always come. It now waits for the
+    window to open.
+  - Drawing with the graphics card (?gl=1). See playpen/web/README.md.
+
+HANDOFF
+
+  P05 has the versions and measurements. Next is 0.4.1, make web.

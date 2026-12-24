@@ -1,0 +1,10 @@
+{
+  "RestoreOnStartup": 4,
+  "RestoreOnStartupURLs": ["file:///opt/tam-zest/welcome.html"],
+  "NewTabPageLocation": "file:///opt/tam-zest/welcome.html",
+  "BrowserSignin": 0,
+  "MetricsReportingEnabled": false,
+  "BackgroundModeEnabled": false,
+  "ComponentUpdatesEnabled": false,
+  "DefaultBrowserSettingEnabled": false
+}

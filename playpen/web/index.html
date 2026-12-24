@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Tamlinux</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #14181c; color: #e6e9ec; font: 16px/1.5 system-ui, sans-serif; overflow: hidden; }
+  #desktop { position: fixed; inset: 0; }
+  #cover { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 12px; padding: 24px; text-align: center; background: #14181c; }
+  #cover[hidden] { display: none; }
+  h1 { font-size: 24px; font-weight: 600; margin: 0; }
+  p { margin: 0; max-width: 60ch; }
+  button { font: inherit; padding: 8px 16px; color: inherit; background: #2b333b; border: 1px solid #56626d; border-radius: 4px; }
+  button[hidden] { display: none; }
+</style>
+<div id="desktop"></div>
+<div id="cover" role="status">
+  <h1>Tamlinux</h1>
+  <p id="message">Starting</p>
+  <button id="restart" hidden>Restart the demo</button>
+</div>
+<script type="module" src="/demo.js"></script>
+</html>

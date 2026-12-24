@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Welcome to Tamlinux</title>
+<style>
+  body { font: 18px/1.5 "DejaVu Sans", sans-serif; background: #1d2430; color: #eef; margin: 0; }
+  main { max-width: 34em; margin: 0 auto; padding: 2em 1.5em; }
+  input { font: inherit; padding: .4em; width: 100%; box-sizing: border-box; }
+</style>
+<main>
+  <h1>Chromium on Tamlinux</h1>
+  <p>This is a real Chromium, running on Linux inside your browser tab.</p>
+  <p>The demo has no internet connection, so other pages will not open.</p>
+  <p><label>Type here to try the keyboard:<br><input id="text"></label></p>
+  <p>You typed <b id="count">0</b> characters.</p>
+</main>
+<script>
+  const text = document.getElementById("text");
+  text.oninput = () => { document.getElementById("count").textContent = text.value.length; document.title = `Typed ${text.value.length}`; };
+</script>
+</html>

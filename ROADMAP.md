@@ -3,7 +3,7 @@
 `tam-zest` is source code for trying Tamlinux inside WSL on Windows
 and in a native app on macOS: "Get a zest for Tamlinux".
 
-- **Current version:** `0.3.5` (branch `dev`)
+- **Current version:** `0.4.0` (branch `dev`)
 - **Progress:** Windows feasibility accepted on 2026-12-17. The first
   native Mac window passed all slice 7 checks on the M1. Fred accepted
   the manual ARM64 Tamlinux desktop in slice 8. The automatic Mac guest
@@ -12,6 +12,8 @@ and in a native app on macOS: "Get a zest for Tamlinux".
   the same day, and closed slice 11 (`0.3.4`) on 2026-12-19 for
   Tamlinux 0.8.7 with remaining items now carried to Tamlinux 0.8.11.
   Version 0.3.5 passed the existing WSLg retest with limitations.
+  Version 0.4.0 runs the desktop and Chromium in a browser tab, as a trial
+  in [playpen/web](playpen/web/README.md).
 - **Versioning:** Minor versions follow the phases. Patch versions mark
   milestones and fixes within a phase.
 
@@ -22,6 +24,7 @@ and in a native app on macOS: "Get a zest for Tamlinux".
 | **PH01** | 0.1.x | Tamlinux starts by itself in a small virtual machine | [P01-guest-image.md](plans/P01-guest-image.md) | Deferred |
 | **PH02** | 0.2.x | Try Tamlinux on Windows through WSL | [P02-windows-app.md](plans/P02-windows-app.md) | Feasibility accepted for Tamlinux 0.8.6; existing WSLg retest completed at 0.3.5 |
 | **PH03** | 0.3.x | A newcomer tries Tamlinux on a Mac | [P03-mac-app.md](plans/P03-mac-app.md) | Done for Tamlinux 0.8.7 (0.3.4; carries to 0.8.11) |
+| **PH04** | 0.4.x | Try Tamlinux in a browser tab, with nothing to install | [P05-browser-demo.md](plans/P05-browser-demo.md) | In progress |
 
 ## Decided
 
@@ -71,6 +74,14 @@ All by Fred on 2026-12-16:
 | **0.3.3** | Slice 10 — Fred verifies the Mac experience, resource use and removal | Done (2026-12-18, M1) |
 | **0.3.4** | Slice 11 — Mac walkthrough fixes and M1 acceptance; external newcomer trial and remaining misses carried to Tamlinux 0.8.9 | Done (2026-12-19, M1; with carries) |
 | **0.3.5** | Windows build timer, prerequisite diagnostics and safe removal fixes | Linux regression passed. Existing WSLg trial completed with limits (P02). |
+
+### Phase PH04: Browser demo (0.4.x) — [P05-browser-demo.md](plans/P05-browser-demo.md)
+
+| Version | Milestone | Status |
+| --- | --- | --- |
+| **0.4.0** | Trial: the desktop and Chromium in a page served on this computer | Done (2026-12-23) |
+| **0.4.1** | `make web` builds the page and its disk image from pinned sources | Started |
+| **0.4.2** | Firefox, Safari on the M1 and Edge on the Windows laptop | Planned |
 
 ### Supporting plan — [P04, full ARM64 support](plans/P04-arm64.md)
 

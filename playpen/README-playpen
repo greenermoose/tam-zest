@@ -27,3 +27,5 @@ IN THIS REPOSITORY
   headless trial. For an interactive session run make install and use
   the printed launcher from a Wayland desktop or WSLg. Close the outer
   window to quit. See README for the tour and removal.
+
+  web/ runs the desktop in a browser tab. See web/README.md.
