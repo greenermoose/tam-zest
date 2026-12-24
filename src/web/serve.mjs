@@ -1,4 +1,5 @@
-// Serve the demo on this computer only: node serve.mjs WORK [PORT] [MBIT]
+// Serve the demo on this computer only: node serve.mjs SITE [PORT] [MBIT]
+// PLAIN=1 leaves out the isolation headers, as many web hosts do.
 // MBIT limits the speed, shared by all requests, with a 20 ms wait before each answer.
 // The page needs the isolation headers for shared memory, and the disk image
 // is read in pieces with Range requests.
@@ -6,31 +7,15 @@ import { createReadStream, statSync } from "node:fs";
 import { createServer } from "node:http";
 import path from "node:path";
 import { Readable } from "node:stream";
-import { fileURLToPath } from "node:url";
 
-const here = path.dirname(fileURLToPath(import.meta.url));
-const work = path.resolve(process.argv[2]);
+const site = path.resolve(process.argv[2]);
 const port = Number(process.argv[3] ?? 8097);
-const roots = {
-  "/unkernel/": path.join(work, "npm/node_modules/unkernel/dist"),
-  "/wland/": path.join(work, "npm/node_modules/wland/dist"),
-};
-const files = {
-  "/": path.join(here, "index.html"),
-  "/demo.js": path.join(here, "demo.js"),
-  "/tamlinux.erofs": path.join(work, "out/tamlinux.erofs"),
-};
 const types = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".mjs": "text/javascript", ".wasm": "application/wasm" };
 
 function locate(url) {
   const name = decodeURIComponent(new URL(url, "http://localhost").pathname);
-  if (files[name]) return files[name];
-  for (const [prefix, root] of Object.entries(roots)) {
-    if (!name.startsWith(prefix)) continue;
-    const file = path.join(root, name.slice(prefix.length));
-    if (file.startsWith(root + path.sep)) return file;
-  }
-  return null;
+  const file = path.join(site, name === "/" ? "index.html" : name);
+  return file.startsWith(site + path.sep) ? file : null;
 }
 
 const rate = Number(process.argv[4] ?? 0) * 1e6 / 8; // bytes per second, 0 for no limit
@@ -45,10 +30,11 @@ async function* paced(chunks) {
   }
 }
 
-let sent = 0; // bytes of files served, for check.mjs
+let requests = 0, sent = 0; // bytes of files served, for check.mjs
 
 createServer((req, res) => {
-  if (req.url === "/sent") return res.end(String(sent));
+  if (req.url === "/sent") return res.end(`${sent} ${requests}`);
+  requests++;
   let file, stat;
   try {
     file = locate(req.url);
@@ -57,9 +43,11 @@ createServer((req, res) => {
   if (!stat?.isFile()) return res.writeHead(404).end("Not found\n");
   const etag = `"${stat.size.toString(16)}-${Math.floor(stat.mtimeMs).toString(16)}"`;
   const headers = {
-    "cross-origin-opener-policy": "same-origin",
-    "cross-origin-embedder-policy": "require-corp",
-    "cross-origin-resource-policy": "same-origin",
+    ...(process.env.PLAIN ? {} : {
+      "cross-origin-opener-policy": "same-origin",
+      "cross-origin-embedder-policy": "require-corp",
+      "cross-origin-resource-policy": "same-origin",
+    }),
     "content-type": types[path.extname(file)] ?? "application/octet-stream",
     "cache-control": "no-cache",
     "accept-ranges": "bytes",

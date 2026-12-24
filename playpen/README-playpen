@@ -28,4 +28,5 @@ IN THIS REPOSITORY
   the printed launcher from a Wayland desktop or WSLg. Close the outer
   window to quit. See README for the tour and removal.
 
-  web/ runs the desktop in a browser tab. See web/README.md.
+  Run make web and make web-serve for the desktop in a browser tab. See
+  src/web/README.md.

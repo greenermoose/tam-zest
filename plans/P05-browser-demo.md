@@ -1,6 +1,6 @@
 # P05 — Tamlinux in a browser tab
 
-**Status** In progress. Version 0.4.0 done, 0.4.1 started.
+**Status** In progress. Current version 0.4.1. Next is 0.4.2.
 
 ## Goal
 
@@ -18,17 +18,17 @@ it. [wland](https://github.com/pithings/wland) shows the desktop's window.
 | 0.4.2 — Other computers | Try Firefox, Safari on the M1, and Edge on the Windows laptop. | Each browser is recorded as working, or as unsupported with a plain message on the page. |
 | Not assigned — Publish | Put the page on a web host. | Fred decides. |
 
-## Measured at 0.4.0
+## Measured at 0.4.1
 
 On an x86_64 desktop, in Chromium, with four guest processors:
 
 | | |
 | --- | --- |
 | Page open to usable desktop, served locally | 4 s |
-| The same at a simulated 50 Mbit/s | 21 s |
-| Data sent before the desktop is usable | 111 MB |
-| Go > Chromium to its first page | 11 to 14 s |
-| Data sent in total after opening Chromium | about 290 MB |
+| The same at a simulated 50 Mbit/s | 20 s |
+| Data sent before the desktop is usable | 104 MB |
+| Go > Chromium to its first page | 11 s |
+| Data sent in total after opening Chromium | 261 MB |
 | Frames drawn while idle | none |
 
 ## Dependencies
@@ -40,14 +40,21 @@ become a rootstock.
 ## Risks
 
 - unkernel is new. Pin its version and keep our page thin.
+- unkernel cannot always unpack lz4 disk images. Use zstd. `make web-check`
+  reads every file in the image.
 - Browsers and desktops keep many Meta shortcuts, so everything needs a
   control to click.
 - A kernel crash ends the session. The page says so and offers a restart.
 
-## Open points
+## Decided
 
 - A web demo needs a hosted disk image, and tam-zest is source only. Fred
-  has not decided whether to make an exception. Nothing before publishing
-  needs it.
+  made an exception for the browser demo only, on 2026-12-23. Publish the
+  exact sources and build steps beside the image.
+
+## Open points
+
+- Where to host it. Fred is considering GitLab Pages.
+- Whether people should also run it from a clone, at http://localhost.
 - The guest has no network. Browsing the web from the demo would need a
   relay server that somebody runs.

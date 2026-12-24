@@ -3,7 +3,7 @@
 `tam-zest` is source code for trying Tamlinux inside WSL on Windows
 and in a native app on macOS: "Get a zest for Tamlinux".
 
-- **Current version:** `0.4.0` (branch `dev`)
+- **Current version:** `0.4.1` (branch `dev`)
 - **Progress:** Windows feasibility accepted on 2026-12-17. The first
   native Mac window passed all slice 7 checks on the M1. Fred accepted
   the manual ARM64 Tamlinux desktop in slice 8. The automatic Mac guest
@@ -12,8 +12,8 @@ and in a native app on macOS: "Get a zest for Tamlinux".
   the same day, and closed slice 11 (`0.3.4`) on 2026-12-19 for
   Tamlinux 0.8.7 with remaining items now carried to Tamlinux 0.8.11.
   Version 0.3.5 passed the existing WSLg retest with limitations.
-  Version 0.4.0 runs the desktop and Chromium in a browser tab, as a trial
-  in [playpen/web](playpen/web/README.md).
+  Version 0.4.1 builds the desktop and Chromium for a browser tab with
+  `make web` ([src/web](src/web/README.md)).
 - **Versioning:** Minor versions follow the phases. Patch versions mark
   milestones and fixes within a phase.
 
@@ -34,7 +34,8 @@ All by Fred on 2026-12-16:
   ([key criteria](arch/key-criteria.md)).
 - Windows users install WSL before cloning. macOS gets a native app. Tamlinux
   is a source-code-only-installs project: no binaries, no disk images, and
-  nothing in the Apple or Microsoft stores.
+  nothing in the Apple or Microsoft stores. On 2026-12-23 Fred made one
+  exception: a ready-made disk image for the browser demo.
 - Use a C build chain inside WSL or on macOS. After setup, clone the
   source and run `make` and `make install` in that environment
   ([building.md](arch/building.md)).
@@ -80,7 +81,7 @@ All by Fred on 2026-12-16:
 | Version | Milestone | Status |
 | --- | --- | --- |
 | **0.4.0** | Trial: the desktop and Chromium in a page served on this computer | Done (2026-12-23) |
-| **0.4.1** | `make web` builds the page and its disk image from pinned sources | Started |
+| **0.4.1** | `make web` builds the page and its disk image from pinned sources | Done (2026-12-23) |
 | **0.4.2** | Firefox, Safari on the M1 and Edge on the Windows laptop | Planned |
 
 ### Supporting plan — [P04, full ARM64 support](plans/P04-arm64.md)

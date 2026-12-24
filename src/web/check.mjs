@@ -1,18 +1,19 @@
 // Drive the demo in a private headless Chromium and measure it.
-// node check.mjs WORK [QUERY]
-// It starts its own server. Pictures go to CHECK_SHOTS or WORK/shots. CHECK_CHROMIUM=1 opens
-// Chromium in the demo and checks its sandbox.
+// node check.mjs SITE [QUERY]
+// It starts its own server. Pictures go to CHECK_SHOTS or shots beside SITE. CHECK_CHROMIUM=1 opens
+// Chromium in the demo and checks its sandbox. For another window size, give the places to
+// click: the Go menu's Chromium entry, then the welcome page's text box (x,y,x,y).
 import { spawn } from "node:child_process";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 
-const work = path.resolve(process.argv[2]);
-const shots = path.resolve(process.env.CHECK_SHOTS ?? path.join(work, "shots"));
+const site = path.resolve(process.argv[2]);
+const shots = path.resolve(process.env.CHECK_SHOTS ?? path.join(site, "../shots"));
 // CHECK_MBIT=N serves at N megabits a second.
 // CHECK_SAVE=FILE keeps the compiled drawing code of this run for image-pack.sh.
 const port = 20000 + process.pid % 20000;
-const server = spawn(process.execPath, [path.join(import.meta.dirname, "serve.mjs"), work, String(port), process.env.CHECK_MBIT ?? "0"], { stdio: "ignore" });
+const server = spawn(process.execPath, [path.join(import.meta.dirname, "serve.mjs"), site, String(port), process.env.CHECK_MBIT ?? "0"], { stdio: "ignore" });
 const query = process.argv[3] ?? "";
 mkdirSync(shots, { recursive: true });
 const profile = mkdtempSync(path.join(tmpdir(), "zest-check-"));
@@ -20,6 +21,8 @@ const browser = spawn("/usr/bin/chromium", ["--headless=new", "--remote-debuggin
   "--no-first-run", "--window-size=1280,800", ...(process.env.CHECK_FLAGS ?? "").split(" ").filter(Boolean), "about:blank"], { stdio: ["ignore", "ignore", "pipe"] });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let status = 1;
+const problems = [];
+const need = (ok, text) => { if (!ok) problems.push(text); };
 try {
   const endpoint = await new Promise((resolve, reject) => {
     let text = "";
@@ -49,7 +52,10 @@ try {
   await send("Runtime.enable");
   await send("Page.enable");
   await send("Emulation.setFocusEmulationEnabled", { enabled: true });
-  const sent = async () => `${(Number(await (await fetch(`http://localhost:${port}/sent`)).text()) / 1e6).toFixed(1)} MB sent`;
+  const sent = async () => {
+    const [bytes, requests] = (await (await fetch(`http://localhost:${port}/sent`)).text()).split(" ");
+    return `${(bytes / 1e6).toFixed(1)} MB sent in ${requests} requests`;
+  };
   const js = async (expression) => (await send("Runtime.evaluate", { expression, awaitPromise: true, returnByValue: true })).result.value;
   const shot = async (name) => writeFileSync(path.join(shots, `${name}.png`), Buffer.from((await send("Page.captureScreenshot")).data, "base64"));
   const click = async (x, y) => {
@@ -86,8 +92,15 @@ try {
   console.log("times (ms):", JSON.stringify(await js("demo.times")), "|", await sent());
   console.log("windows:", JSON.stringify(await js("demo.wl?.windows().map((w) => ({ title: w.title, maximized: w.maximized }))")));
   console.log("cpus:", await js("demo.vm?.stats().cpus"), await js("String(demo.cpuBlocker ?? '')"), "| GL:", JSON.stringify(await js("demo.vm?.gl?.status")));
+  need(shown, "the desktop did not appear");
+  if (process.env.CHECK_MBIT) {
+    need((await js("demo.times.ready")) < 60000, "the desktop took more than 60 seconds");
+    need(parseFloat(await sent()) < 150, "the desktop needed more than 150 MB");
+  }
   if (shown) {
-    console.log("one key:", JSON.stringify(await settle(() => type("l"))));
+    const key = await settle(() => type("l"));
+    console.log("one key:", JSON.stringify(key));
+    need(key.frames > 0, "a key drew nothing");
     console.log("rest of 'ls /' and Enter:", JSON.stringify(await settle(() => type("s /\n"))));
     await shot("2-typed");
     for (const step of (process.env.CHECK_CLICKS ?? "").split(";").filter(Boolean)) {
@@ -97,7 +110,8 @@ try {
       await shot(`3-${name}`);
     }
     if (process.env.CHECK_CHROMIUM) {
-      const go = process.env.CHECK_CHROMIUM.split(",").map(Number);
+      const places = process.env.CHECK_CHROMIUM;
+      const go = (places === "1" ? "209,140,300,460" : places).split(",").map(Number);
       await settle(() => click(32, 14));
       const t0 = Date.now(), title = (t) => js(`(async () => {
         const p = await demo.vm.spawn("sh", ["-c", 'export $(tr "\\\\0" "\\\\n" < /proc/$(pgrep -x tam-dock | head -n 1)/environ | grep -E "^(TAM_PANE_SOCKET|XDG_RUNTIME_DIR|WAYLAND_DISPLAY)="); /opt/tam-zest/tam-pane msg windows'], { pty: false });
@@ -106,6 +120,7 @@ try {
       await click(go[0], go[1]);
       for (const t of ["Welcome to Tamlinux", "Typed 5"]) {
         while (!(await title(t)) && Date.now() - t0 < 30000) await sleep(100);
+        need(await title(t), `Chromium never showed "${t}"`);
         console.log(`chromium "${t}":`, (await title(t)) ? `${Date.now() - t0} ms` : "never", "|", await sent());
         // tam-pane logs when the window's own picture is first shown.
         while (!(await js("demo.log.some((l) => /content visible.*app=chromium/.test(l))")) && Date.now() - t0 < 30000) await sleep(50);
@@ -116,10 +131,23 @@ try {
         await shot(`5-${t.split(" ")[0].toLowerCase()}`);
         if (t !== "Typed 5") { await click(go[2], go[3]); await type("hello"); }
       }
-      console.log("chromium processes:\n" + await js(`(async () => {
+      const processes = await js(`(async () => {
         const p = await demo.vm.spawn("sh", ["-c", 'for p in $(pgrep chromium); do echo "$(tr "\\\\0" " " < /proc/$p/cmdline | grep -oE -- "--type=[a-z-]*|no-sandbox" | tr "\\\\n" " ") $(grep -E "^(Seccomp|NoNewPrivs|NSpid|VmRSS):" /proc/$p/status | tr -s "[:space:]" " ")"; done; free -m; ls -l /usr/lib/chromium/chrome-sandbox'], { pty: false });
         return new Response(p.stdout).text();
-      })()`));
+      })()`);
+      console.log("chromium processes:\n" + processes);
+      const renderers = processes.split("\n").filter((l) => l.includes("--type=renderer"));
+      need(renderers.length > 0 && renderers.every((l) => /Seccomp: 2/.test(l) && /NSpid: \d+ \d+/.test(l)) && !processes.includes("no-sandbox"), "Chromium is not sandboxed");
+    }
+    if (process.env.CHECK_CHROMIUM && !process.env.CHECK_SAVE) {
+      // Read every file while memory is in use. A file that cannot be unpacked would crash its program.
+      const t = Date.now();
+      const read = await js(`(async () => {
+        const p = await demo.vm.spawn("sh", ["-c", 'cd /; find usr opt etc -xdev -type f -print0 | sudo xargs -0 -P4 -n 100 cat 2>&1 >/dev/null | head -n 3; dmesg | grep -iE "erofs.*(fail|error)" | head -n 3'], { pty: false });
+        return new Response(p.stdout).text();
+      })()`);
+      console.log(`read every file: ${Date.now() - t} ms`, read);
+      need(read.trim() === "", "some files in the image cannot be read");
     }
     if (process.env.CHECK_SAVE) {
       const tar = await js(`(async () => {
@@ -149,10 +177,11 @@ try {
     }
     const f = await js("new Promise((r) => { const c = demo.commits, t = performance.now(); setTimeout(() => r((demo.commits - c) / (performance.now() - t) * 1000), 1500); })");
     console.log("idle frames per second:", f.toFixed(1));
-    status = 0;
   }
   console.log("--- last log lines");
   console.log((await js("demo.log.filter((l) => !/^c1→/.test(l)).slice(-30).join('\\n')"))?.slice(-3500));
+  console.log(problems.length ? `FAILED: ${problems.join("; ")}` : "PASSED");
+  if (!problems.length) status = 0;
 } catch (error) {
   console.log("check failed:", error.message);
 } finally {

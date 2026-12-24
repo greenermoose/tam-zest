@@ -1,12 +1,12 @@
 // Run a shell script in unkernel's ARM64 Debian guest, with a disk that keeps its work.
-// node guest-run.mjs WORK SCRIPT DISK [CPUS]   (see README.md)
+// node guest-run.mjs WORK SCRIPT DISK CPUS [ARGUMENTS...]   (see web.mk)
 import { existsSync, mkdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 
 const work = path.resolve(process.argv[2]);
-const U = await import(pathToFileURL(path.join(work, "npm/node_modules/unkernel/dist/node.mjs")));
-const kernel = path.join(work, "npm/node_modules/unkernel/dist/unkernel.wasm");
+const U = await import(pathToFileURL(path.join(work, "node_modules/unkernel/dist/node.mjs")));
+const kernel = path.join(work, "node_modules/unkernel/dist/unkernel.wasm");
 const data = path.join(work, `${process.argv[4]}.img`);
 if (!existsSync(data)) {
   const mod = await WebAssembly.compile(readFileSync(kernel));
@@ -29,7 +29,7 @@ await vm.mount("/mnt/src", U.nodeFs(path.join(work, "src")), { readOnly: true })
 await vm.mount("/mnt/out", U.nodeFs(path.join(work, "out")));
 await vm.mount("/mnt/web", U.nodeFs(import.meta.dirname), { readOnly: true });
 const script = readFileSync(path.resolve(process.argv[3]), "utf8");
-const p = await vm.spawn("sh", ["-s"], { pty: false });
+const p = await vm.spawn("sh", ["-s", ...process.argv.slice(6)], { pty: false });
 const show = async (stream) => {
   const dec = new TextDecoder();
   for await (const b of stream) process.stdout.write(dec.decode(b, { stream: true }));

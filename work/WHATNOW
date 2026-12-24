@@ -1,11 +1,11 @@
 WHATNOW
 
-Updated: 2026-12-23, with W19
+Updated: 2026-12-23, with W20
 
 STATE
 
-  0.4.0 on dev. W19 runs the desktop and Chromium in a browser tab, as a
-  trial in playpen/web. P05 has the plan and measurements.
+  0.4.1 on dev. make web builds the desktop and Chromium for a browser tab
+  (W19, W20). See src/web/README.md. P05 has the plan and measurements.
 
   0.3.5: The Windows retest is complete. Meta+number failed
   under WSLg. Clickable tags worked on Windows. See P02.
@@ -46,8 +46,8 @@ STATE
 
 NEXT
 
-  0. 0.4.1: make web (P05). This is a side track. It does not hold up
-     Tamlinux 0.8.11.
+  0. 0.4.2: try Firefox, Safari on the M1 and Edge on the Windows laptop
+     (P05). This is a side track. It does not hold up Tamlinux 0.8.11.
   1. Review existing WSLg limitations at Bear Swamp acceptance.
   2. For Tamlinux 0.8.11: complete the carried Mac items (independent
      external newcomer trial, download-size review, 8 GB / Intel Mac
@@ -56,6 +56,7 @@ NEXT
 WAITING FOR FRED
 
   Review of existing Windows trial limits.
+  Where to host the browser demo. Fred is considering GitLab Pages.
   Carried Mac items wait for Tamlinux 0.8.11.
 
 REACHING THE M1
@@ -69,5 +70,5 @@ WATCH OUT
 
   Preserve the Windows install and Chromium sandbox. Use private test
   displays. Never restart the host desktop. Leave product pins and
-  stages alone. Publish no images or apps. The separate manual Mac trial
+  stages alone. Publish no images or apps without Fred's word. The separate manual Mac trial
   can be reopened for development; see playpen/mac-arm64/README.md.

@@ -8,6 +8,13 @@ installation. First-time setup by a newcomer remains unverified.
 Follows the tam-idol 1.8.1 standard.
 
 
+BROWSER DEMO
+
+To see the desktop in a browser tab on Linux, run make web and then
+make web-serve. The first build takes about 15 minutes. See
+src/web/README.md.
+
+
 WINDOWS SETUP
 
 In PowerShell, check installed distributions with

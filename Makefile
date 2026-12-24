@@ -99,6 +99,8 @@ install:
 _install: _all
 	@$(RUN_STAGE) "Install tam-zest" $(MAKE) --no-print-directory copy-demo
 
+-include src/web/web.mk
+
 copy-demo:
 	@test ! -L "$(demo)" && { test ! -e "$(demo)" || test -f "$(demo)/manifest"; } || { echo "Existing directory at $(demo)"; exit 1; }
 	@test "$$(readlink "$(link)")" = "$(demo)/tam-zest" || { test ! -e "$(link)" && test ! -L "$(link)"; }

@@ -1,7 +1,7 @@
 // The Tamlinux demo page: boots unkernel, starts the desktop in the guest and
 // shows its one Wayland window over the whole tab.
-import { checkSupport, createKernel, webCpuBlocker } from "/unkernel/web.mjs";
-import { createStreamLink, createWland } from "/wland/client.mjs";
+import { checkSupport, createKernel, webCpuBlocker } from "./unkernel/web.mjs";
+import { createStreamLink, createWland } from "./wland/client.mjs";
 
 const WAYLAND_PORT = 1023; // where the guest's relay (wlandr) connects
 const query = new URLSearchParams(location.search);
@@ -49,7 +49,19 @@ function buffers(vm) {
   };
 }
 
+// Where the web host does not send the isolation headers, let isolate.js add
+// them, and load the page again through it. Only once, so it cannot loop.
+async function isolate() {
+  if (crossOriginIsolated || !navigator.serviceWorker || sessionStorage.getItem("isolated")) return false;
+  sessionStorage.setItem("isolated", "1");
+  await navigator.serviceWorker.register(new URL("./isolate.js", import.meta.url));
+  await navigator.serviceWorker.ready;
+  location.reload();
+  return true;
+}
+
 async function start() {
+  if (await isolate()) return;
   const support = await checkSupport();
   if (!support.ok) return fail(`This browser cannot run the demo. ${support.problems.join(" ")}`);
   const blocked = webCpuBlocker({ worker: true });
@@ -60,7 +72,7 @@ async function start() {
     worker: true,
     cpus,
     memoryMiB: Number(query.get("mem") ?? 1024),
-    distro: new URL("/tamlinux.erofs", location.href).href,
+    distro: new URL("./tamlinux.erofs", import.meta.url).href,
     shm: true,
     gl: query.get("gl") === "1", // off: tam-pane needs dmabuf import, which guest GL lacks
     commands: {
@@ -76,7 +88,7 @@ async function start() {
 
   const wl = (demo.wl = await createWland({
     container: $("desktop"),
-    wasm: "/wland/wland.wasm",
+    wasm: new URL("./wland/wland.wasm", import.meta.url).href,
     link: createStreamLink(accepted(vm.vsock.listen(WAYLAND_PORT))),
     buffers: buffers(vm),
     scale: query.has("scale") ? Number(query.get("scale")) : undefined,
