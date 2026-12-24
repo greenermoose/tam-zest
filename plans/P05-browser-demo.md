@@ -1,6 +1,6 @@
 # P05 — Tamlinux in a browser tab
 
-**Status** In progress. Current version 0.5.3. Next: BD05, under Work slices.
+**Status** In progress. Current version 0.5.3. Next: BD06, under Work slices.
 
 ## Goal
 
@@ -115,7 +115,7 @@ for the demo are under Decided.
 
 ### BD05 — Rehearse the ready-made build (0.5.3)
 
-- **Status:** todo
+- **Status:** done 2026-12-24, 0.5.3 ([record](../work/W33-ready-made-rehearsal))
 - **Who:** agent
 - **Needs:** BD02, BD04
 - **Work:** From a fresh clone, run `make`, `make check` and `make pack`. In a
@@ -224,6 +224,17 @@ files, and each printed its version in the ARM64 guest.
   including tam-launch-or-focus opening a terminal in /tmp/s and
   tam-cmd-terminal-cwd reporting it; make 3.81 passes; the M1 did not
   answer, so BD04 is untried there (see W32).
+- **BD05 outcome (2026-12-24).** The ready-made file `tamlinux-web.tar` is
+  411,740,160 bytes (Linux pack at 594fb6f, SHA-256 4b7cacea...52e24; the M1
+  pack of the same site is 411,730,944 bytes under BSD tar). Fresh-clone
+  rehearsal on Linux (make 264 s, check passed) and on the M1 (make 3.81:
+  no-Node try fetch, browser check passed, pack passed; a full M1 rebuild
+  was not repeated — lld/lua/pkg-config absent, proven at W28/W30). At
+  50 Mbit/s on the try page: prompt 4.4 s, desktop 21.8 s after 113.0 MB.
+  Two fixes along the way: `SOURCES.txt` now names the Linux 7.3 and
+  BusyBox 1.37.0 sources and Alpine's distfiles archive (e1213d7), and pack
+  uses a sorted `find` list with `tar --no-recursion -T -` because BSD tar
+  has no `--sort=name` (594fb6f). See W33 for the GPL links assessment.
 - **Where to build.** Copy the checkout to `/tmp`. A build takes 3 to 4 minutes
   and 4 GB, and a second one much less. On bosgame, spare Alpine's servers
   first:
@@ -299,8 +310,13 @@ says so.
 
 The build includes programs under the GPL, so we must offer their source too.
 Put the sources of unkernel, Linux and BusyBox beside the file, and link the
-distribution's build recipes and source archive. Before publishing, check
-whether those links are enough.
+distribution's build recipes and source archive. BD05 (W33) checked every
+link and wrote the assessment down; README's "Source for the ready-made
+build" now names the exact items to publish in BD08: the unkernel source at
+v0.3.0-261211-8c60aa6 (with kernel/patches/linux), the Linux 7.3 tarball from
+kernel.org, the BusyBox 1.37.0 tarball from busybox.net, and Alpine's aports
+recipes and distfiles archive by link. Links are enough for Alpine; for the
+kernel they are not, because Linux needs unkernel's patches.
 
 ## Decided
 

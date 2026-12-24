@@ -49,6 +49,14 @@ only the web server, one small C file, so you need a C compiler, make, curl
 and tar, but not Node. None is published yet, so for now the command says so
 and stops. We plan to publish the first one in Tamlinux 0.10.
 
+Measured on 2026-12-24 (version 0.5.3, rehearsed from fresh clones on
+Linux and on the M1): the ready-made file is 411,740,160 bytes. Building
+from source took 264 seconds, and the check took 106 seconds. From the
+ready-made file at 50 Mbit/s, the console prompt came after 4.4 seconds
+and the usable desktop after 21.8 seconds, with 113 MB sent. The file's
+SHA-256 was 4b7cacea5f7db321175e5872c93bb322c27cc1ceb8951501773c9e68d2a53e24.
+make pack and make try work on macOS too, with Apple's make.
+
 If you have no C compiler:
 
     Debian, Ubuntu    sudo apt install build-essential
@@ -105,6 +113,34 @@ project on GitLab. It holds
 
 The repository names each file's SHA-256 checksum. make try refuses a file
 that does not match.
+
+
+SOURCE FOR THE READY-MADE BUILD
+
+The build includes programs under the GPL, so their source must be offered
+too. When the first ready-made file is published (planned for Tamlinux
+0.10), these go beside it:
+
+    the unkernel source at its release v0.3.0-261211-8c60aa6, from
+      https://github.com/pithings/unkernel
+      (it holds kernel/patches/linux, the patches on the kernel)
+    Linux 7.3, the kernel in unkernel.wasm:
+      https://cdn.kernel.org/pub/linux/kernel/v7.x/linux-7.3.tar.xz
+    BusyBox 1.37.0, in the kernel bundle:
+      https://busybox.net/downloads/busybox-1.37.0.tar.bz2
+    Alpine Linux 3.24, for the packages in the disk image
+      (packages.txt names each version): the build recipes at
+      https://gitlab.alpinelinux.org/alpine/aports/-/tree/3.24-stable
+      name each source, and the source tarballs are at
+      https://distfiles.alpinelinux.org/distfiles/v3.24/
+
+Every link was checked on 2026-12-24. Links are enough for Alpine: aports
+and the distfiles archive are Alpine's own permanent recipes and sources,
+the same places this build fetched from. Links alone are not enough for
+the kernel: Linux 7.3 is the corresponding source only with unkernel's
+patches, so the unkernel source travels with the file itself, as
+unkernel's THIRD-PARTY.md in the build sets out. The licenses, and
+SOURCES.txt, travel inside the file.
 
 
 USING THE DEMO

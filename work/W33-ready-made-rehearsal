@@ -1,0 +1,101 @@
+W33 REHEARSE THE READY-MADE BUILD (BD05, 0.5.3)
+
+Date: 2026-12-24
+AI harness: Muse Code
+AI model: muse-ember-1.1
+Continues: W32
+
+GUIDANCE
+
+  Fred: "Do the next work slice of tam-zest", then "go" on the plan.
+  BD05 in plans/P05-browser-demo.md. One slice: rehearse make pack
+  and make try from fresh clones, with everything in the image;
+  publish nothing. Version 0.5.3.
+
+DONE
+
+  - Bumped to 0.5.3 and pushed dev first (a89216d), because make pack
+    refuses a dirty tree and names the commit in SOURCES.txt.
+  - Clone A (fresh clone of dev, this host, bosgame-tamlinux):
+    make in 264 s, make check passed, then make pack. The disk
+    image is 392,507,392 bytes, as at BD04.
+  - Found and fixed two faults in the packed file's paperwork and
+    packing, each committed and pushed before the final pack:
+    SOURCES.txt did not name the Linux and BusyBox sources or the
+    Alpine source archive (e1213d7, src/web/try.mk), and make pack
+    failed on macOS because BSD tar has no --sort=name (594fb6f:
+    a sorted find list with tar --no-recursion -T -, which works
+    on GNU and BSD tar alike).
+  - The rehearsed file, packed at 594fb6f on Linux: tamlinux-web.tar,
+    411,740,160 bytes, SHA-256
+    4b7cacea5f7db321175e5872c93bb322c27cc1ceb8951501773c9e68d2a53e24,
+    52 entries. An earlier pack at e1213d7 (same size, SHA-256
+    6933f48e...bbfd141) was superseded by the tar fix and retired.
+  - Clone B (fresh clone, no build/, a failing node sentinel first
+    in PATH): make fetch with ready=file:// and ready_sha256=
+    command-line variables unpacked the file in 2 s and never ran
+    node; the C server answered / and /SOURCES.txt with 200. The
+    whole browser check passed on that page (106 s), and at
+    50 Mbit/s the prompt came at 4.4 s and the desktop at 21.8 s
+    after 113.0 MB sent, inside BD01's 60 s and 150 MB limits.
+  - On the M1 (it answered this time), with Apple's make 3.81:
+    the same tar (sha256sum on the Mac matched) fetched with no
+    Node in PATH, and the whole browser check passed on it (85 s,
+    Chrome, Node 24 for the check harness only, fetched to /tmp).
+    make pack also ran there: 52 entries, 411,730,944 bytes, its
+    own SHA-256 (680d60c1...f2e26) because BSD tar's format differs
+    from GNU tar's; the contents are the same site. The M1 scratch
+    folder was removed afterwards.
+  - README now has the measured size and times and a "Source for
+    the ready-made build" section naming exactly what to publish
+    beside the file in BD08. ready and ready_sha256 in
+    src/web/pins.mk stay empty; nothing was published.
+
+VERIFIED
+
+  - Linux clone A: make (264 s), make check PASSED, make pack.
+  - Linux clone B: no-Node fetch, serve smoke (200, 200), browser
+    check PASSED on the fetched page, 50 Mbit/s PASSED (prompt
+    4,353 ms; desktop ready 21,766 ms after 113.0 MB).
+  - M1: no-Node fetch under make 3.81, browser check PASSED on the
+    fetched page, make pack PASSED after the tar fix.
+  - Every source link in the publish list answered 200 on
+    2026-12-24: Linux 7.3 at cdn.kernel.org, BusyBox 1.37.0 at
+    busybox.net and at distfiles.alpinelinux.org, and Alpine's
+    aports busybox recipe (which names pkgver 1.37.0, GPL-2.0-only).
+
+FAILED ON THE WAY
+
+  - First clone B fetch passed ready= as an environment variable;
+    pins.mk's empty assignment overrode it and serve.c rightly
+    said nothing is published. The working form, as tests/try.sh
+    uses, is make command-line variables.
+  - make pack on the M1 failed outright on tar --sort=name (BSD tar
+    has no such option). Fixed in 594fb6f and re-verified on both
+    systems; this was BD05's real catch.
+  - The M1 was not rebuilt from source: lld, lua and pkg-config are
+    absent there (the W29 tool folder was removed), and a full Mac
+    build was already proven at 0.4.8 (W28) and 0.5.1 (W30). BD05's
+    new surface on the M1 — pack and try with the current image —
+    was rehearsed above.
+
+GPL LINKS: ARE THEY ENOUGH?
+
+  Our assessment, written down as BD05 asks (the publish decision
+  itself is Fred's at BD08): for Alpine, links are enough — aports
+  holds each recipe at 3.24-stable and distfiles.alpinelinux.org
+  holds the exact source tarballs the build fetched, which is the
+  distribution's own permanent archive, not a stranger's page. For
+  the kernel bundle, links alone are not enough: Linux 7.3 must
+  travel with unkernel's kernel/patches/linux to be the
+  corresponding source of unkernel.wasm, as unkernel's
+  THIRD-PARTY.md in the tar sets out. So BD08 puts the unkernel
+  source at its release, the Linux tarball and the BusyBox tarball
+  beside tamlinux-web.tar, and links Alpine as above. README's
+  "Source for the ready-made build" lists the exact items.
+
+NEXT
+
+  BD06 (0.5.4): make kernel compiles unkernel's WebAssembly files
+  too. It needs BD05 (done) and, per P05, Fred's word before any
+  package is installed for the Zig 0.16 / clang 21 build.

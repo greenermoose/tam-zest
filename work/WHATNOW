@@ -3,7 +3,7 @@ WHATNOW
 What tam-zest is doing now and what comes next. Read this first; revise it
 at the end of every session (work/README-work).
 
-Updated: 2026-12-24, with W32
+Updated: 2026-12-24, with W33
 
 STATE
 
@@ -31,16 +31,25 @@ STATE
   libtam is pinned at 0.35.1 and tam-stem at 0.3.17 in pins.mk, with
   /usr/bin/lua linked to tam-moon for their shebangs. make check
   passes, at 50 Mbit/s ready in 22 s after 115 MB, with make 3.81
-  too. The M1 did not answer, so BD04 is untried there.
+  too. The M1 did not answer then, so BD04 was untried there at the time.
+  BD05 is done (W33): the ready-made build was rehearsed from fresh
+  clones on Linux and on the M1 — make pack and the no-Node make try
+  (browser check passed on the fetched page on both; 21.8 s and 113 MB
+  at 50 Mbit/s). README has the measured size (411,740,160 bytes) and
+  times and names exactly what to publish beside the file (BD08).
+  make pack now packs with a sorted find list, because BSD tar has no
+  --sort=name (found on the M1). A full M1 rebuild was not repeated:
+  lld, lua and pkg-config are absent there (W29's tools were removed).
   The WSL and Mac app code is gone (W24). dc66f48 is the last commit that
   has it. P01, P02 and P03 are history.
 
 NEXT
 
-  BD05: rehearse the ready-made build (0.5.3). Its needs (BD02, BD04)
-  are done. From fresh clones run make pack and make try (no Node in
-  PATH for try), on the M1 too if it answers — BD04 still wants its
-  M1 try. Publish nothing.
+  BD06: compile the kernel too (0.5.4). Its need (BD05) is done.
+  Add make kernel (Linux only, never part of make), building
+  unkernel's WebAssembly files from the pinned release. By
+  unkernel's figures it takes 12 minutes and 5 GB, with Zig 0.16,
+  Node 24 and clang 21 — ask Fred before installing a package.
 
   plans/P05-browser-demo.md, "Work slices", has the whole list, BD01 to
   BD08, with what each needs and how to check it. Take the first one that
