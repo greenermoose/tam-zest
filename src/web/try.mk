@@ -18,6 +18,7 @@ fetch: $(server)
 	@$(server) fetch
 
 # For whoever publishes the demo. SOURCES.txt names the commit, so everything must be committed.
+# The tar file list is sorted by hand: BSD tar on macOS has no --sort=name.
 pack:
 	@test -z "$$(git status --porcelain)" || { echo 'Commit your changes first.' >&2; exit 1; }
 	@test -f $(site)/tamlinux.erofs || { echo 'Run make and make check first.' >&2; exit 1; }
@@ -37,5 +38,5 @@ pack:
 	echo 'Their build recipes, which name each source, are at'; \
 	echo 'https://gitlab.alpinelinux.org/alpine/aports/-/tree/3.24-stable, and their'; \
 	echo 'source archive is at https://distfiles.alpinelinux.org/distfiles/v3.24/'; } > $(site)/SOURCES.txt
-	tar --sort=name --owner=0 --group=0 --numeric-owner -cf $(web)/tamlinux-web.tar -C $(site) .
+	(cd $(site) && find . | LC_ALL=C sort) | tar --no-recursion --owner=0 --group=0 --numeric-owner -cf $(CURDIR)/$(web)/tamlinux-web.tar -C $(site) -T -
 	@cd $(web) && sha256sum tamlinux-web.tar && ls -l tamlinux-web.tar
