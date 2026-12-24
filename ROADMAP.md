@@ -4,7 +4,7 @@
 computer: "Get a zest for Tamlinux". Version 0.4.4 removed the earlier WSL
 and Mac app code.
 
-- **Current version:** `0.5.2` (branch `dev`)
+- **Current version:** `0.5.3` (branch `dev`)
 - **Progress:** The page starts with the kernel's text console, and the desktop
   and Chromium start from there, on Alpine Linux. It builds and runs
   on Linux and macOS, with Tamlinux's C

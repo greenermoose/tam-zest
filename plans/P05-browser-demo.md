@@ -1,6 +1,6 @@
 # P05 — Tamlinux in a browser tab
 
-**Status** In progress. Current version 0.5.2. Next: BD05, under Work slices.
+**Status** In progress. Current version 0.5.3. Next: BD05, under Work slices.
 
 ## Goal
 
