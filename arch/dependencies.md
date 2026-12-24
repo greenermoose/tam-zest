@@ -3,12 +3,13 @@
 ## On the visitor's computer
 
 - **Git and make**, to get the source and start the build.
-- **Node 24.20 or later**, for the build and the web server. unkernel needs it.
+- **Node 24.20 or later**, for `make` and `make check`. unkernel needs it.
 - **curl, tar and sha256sum**, to download and check.
 - **clang and lld**, only for `make`: they compile for ARM64 Linux on any
   computer. A system's usual linker writes programs only for its own kind.
-- **A C compiler, Lua 5.5, pkg-config, wayland-scanner and tic**, only for
-  `make`: the components' own builds run them.
+- **A C compiler**, for the web server.
+- **Lua 5.5, pkg-config, wayland-scanner and tic**, only for `make`: the
+  components' own builds run them.
 - **Chromium**, only for `make` and `make check`.
 - **A browser** with WebAssembly JSPI, to see the demo.
 

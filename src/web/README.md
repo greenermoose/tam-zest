@@ -33,11 +33,11 @@ memory.
 
     make try
 
-This downloads a ready-made demo of about 350 MB, checks it against the
+This downloads a ready-made demo of about 400 MB, checks it against the
 checksum in `src/web/pins.mk` and serves it at <http://localhost:8097/>. The
-next run skips the download. It needs only make, curl, tar, sha256sum and
-Node. No ready-made demo has been published yet, so for now the command says
-so and stops.
+next run skips the download. It needs only make, a C compiler, curl and tar.
+No ready-made demo has been published yet, so for now the command says so and
+stops.
 
 To make that file, commit everything, run `make`, `make check` and
 `make pack`, then publish `build/web/tamlinux-web.tar`. Put its address
@@ -56,8 +56,8 @@ uses the prompt again and starts the desktop a second time.
 
 At the same time it serves the page at 50 megabits a second. The prompt must
 come within 10 seconds, and the desktop within 60 seconds and 150 MB. It also
-tests `make try` with a small stand-in file. Pictures go to
-`build/web/shots`. More settings are at the top of `check.mjs`.
+tests the web server by itself, and `make try` with a small stand-in file.
+Pictures go to `build/web/shots`. More settings are at the top of `check.mjs`.
 
 ## How it is built
 
@@ -111,5 +111,5 @@ second archive to try.
 - Alpine starts with BusyBox init, as unkernel's image does, and not with the
   OpenRC of a Tamlinux installation.
 - A web host must answer Range requests. It should send the two isolation
-  headers in `serve.mjs`. If it cannot, `isolate.js` adds them in the browser.
+  headers in `serve.c`. If it cannot, `isolate.js` adds them in the browser.
   Without them the demo still runs, on one processor and more slowly.

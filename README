@@ -35,9 +35,21 @@ SAVE TIME WITH A READY-MADE BUILD
 
     make try
 
-This downloads a build that we made, checks it and serves it, so you
-compile nothing. None is published yet, so for now the command says so and
-stops. We plan to publish the first one in Tamlinux 0.10.
+This downloads a build that we made, checks it and serves it. It compiles
+only the web server, one small C file, so you need a C compiler, make, curl
+and tar, but not Node. None is published yet, so for now the command says so
+and stops. We plan to publish the first one in Tamlinux 0.10.
+
+If you have no C compiler:
+
+    Debian, Ubuntu    sudo apt install build-essential
+    Fedora            sudo dnf install gcc make
+    Arch              sudo pacman -S --needed base-devel
+    Alpine            doas apk add build-base
+    macOS             xcode-select --install
+
+Windows has curl and tar, but no make. The web server is written for Windows
+too, but we have not tried it there yet.
 
 
 HOW IT WORKS
@@ -108,8 +120,9 @@ To delete only the build and its downloads, run make clean.
 
 CHECKS
 
-make check opens the page in a private headless Chromium and tests the
-console, the desktop, typing, tags and Chromium's sandbox. src/web/README.md
+make check tests the web server with the compiler's memory checks on. It
+opens the page in a private headless Chromium and tests the console, the
+desktop, typing, tags and Chromium's sandbox. src/web/README.md
 has the details.
 
 

@@ -3,14 +3,15 @@ WHATNOW
 What tam-zest is doing now and what comes next. Read this first; revise it
 at the end of every session (work/README-work).
 
-Updated: 2026-12-24, with W26
+Updated: 2026-12-24, with W27
 
 STATE
 
-  0.4.6 on dev. tam-zest is the browser demo only. It starts with the
+  0.4.7 on dev. tam-zest is the browser demo only. It starts with the
   kernel's text console, and tam-desktop starts the desktop there (W26).
   make builds it, make serve shows it and make check tests it.
-  make try runs a ready-made build (W21), but none is published.
+  make try runs a ready-made build (W21), but none is published. The web
+  server is a C program (src/web/serve.c), so make try needs no Node (W27).
   The disk image is Alpine Linux 3.24 (W25), with the component versions
   that Tamlinux itself runs.
   The WSL and Mac app code is gone (W24). dc66f48 is the last commit that
@@ -20,8 +21,8 @@ NEXT
 
   P05 has the versions, and what each one must pass.
 
-  1. 0.4.7: a small C web server, so that make try needs no Node. Try it
-     on the M1 and on Windows, and Edge on the Windows laptop.
+  1. Try 0.4.7 on the M1, and the web server and Edge on the Windows
+     laptop. README then needs the Windows command for a C compiler.
   2. 0.5.0 and 0.5.1: the rest of Tamlinux. The Lua commands need
      tam-moon's ffi module on ARM64.
 

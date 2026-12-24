@@ -10,7 +10,11 @@ cp -R src/web "$d/tree/src/"
 echo demo > "$d/site/index.html"
 tar -cf "$d/demo.tar" -C "$d/site" .
 sum=$(sha256sum "$d/demo.tar" | cut -d' ' -f1)
-try() { TIMING=0 make --no-print-directory -C "$d/tree" ready-site "$@" > "$d/log" 2>&1; }
+# Nobody who runs make try should need Node, so notice if anything calls it.
+mkdir "$d/bin"
+printf '#!/bin/sh\ntouch "%s/node-ran"\nexit 1\n' "$d" > "$d/bin/node"
+chmod +x "$d/bin/node"
+try() { TIMING=0 PATH="$d/bin:$PATH" make --no-print-directory -C "$d/tree" fetch "$@" > "$d/log" 2>&1; }
 fail() { echo "try: $1" >&2; cat "$d/log" >&2; exit 1; }
 page=$d/tree/build/web/ready/$sum/index.html
 
@@ -27,4 +31,5 @@ if try 'ready=file:///no/such/file' "ready_sha256=$sum"; then fail 'a missing fi
 grep -q 'The download failed' "$d/log" || fail 'no message about the download'
 if try ready_sha256=; then fail 'it ran without a checksum'; fi
 grep -q 'run: make' "$d/log" || fail 'no advice when nothing is published'
+test ! -e "$d/node-ran" || fail 'it ran Node'
 echo 'try passed'

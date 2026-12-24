@@ -1,27 +1,21 @@
-# Try the browser demo without building it: make try downloads a build
-# that make pack bundled. src/web/pins.mk names the file.
+# The web server, and the ready-made demo that it can download. make pack
+# bundles that demo, and src/web/pins.mk names the file.
 PORT ?= 8097
-ready_site := $(web)/ready/$(ready_sha256)
-.PHONY: try ready-site pack
+server := build/serve
+.PHONY: serve try fetch pack
 
-try: ready-site
-	@echo 'Press Ctrl+C here to stop.'
-	@node src/web/serve.mjs $(ready_site) $(PORT)
+$(server): src/web/serve.c
+	@mkdir -p $(@D)
+	$(CC) -std=c17 -O2 -Wall -Wextra -o $@ $<
 
-ready-site:
-	@for t in curl tar sha256sum node; do command -v "$$t" >/dev/null || { echo "Missing $$t (see src/web/README.md)." >&2; exit 1; }; done
-	@test -n '$(ready_sha256)' || { echo 'No ready-made demo has been published yet. To build it, run: make' >&2; exit 1; }
-	@$(MAKE) -s --no-print-directory $(ready_site)/index.html
+serve: $(server)
+	@$(server) $(site) $(PORT)
 
-# The folder is named after the checksum, so a new one is never mixed with an old one.
-$(ready_site)/index.html:
-	@set -e; rm -rf $(web)/ready; mkdir -p $(web)/ready/new; \
-	echo 'Downloading the ready-made demo (about 350 MB).'; \
-	file=$(web)/ready/download.tar; \
-	curl -fL --retry 2 -o "$$file" '$(ready)' || { echo 'The download failed. Check the connection and run make try again.' >&2; exit 1; }; \
-	echo '$(ready_sha256)  '"$$file" | sha256sum --check --status - || { rm -f "$$file"; echo 'The download does not match its checksum, so it was deleted. Run make try again.' >&2; exit 1; }; \
-	tar -xf "$$file" -C $(web)/ready/new; rm -f "$$file"; \
-	touch $(web)/ready/new/index.html; mv $(web)/ready/new $(ready_site)
+try: $(server)
+	@$(server) try $(PORT)
+
+fetch: $(server)
+	@$(server) fetch
 
 # For whoever publishes the demo. SOURCES.txt names the commit, so everything must be committed.
 pack:

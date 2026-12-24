@@ -6,7 +6,8 @@ JOBS ?= $(shell getconf _NPROCESSORS_ONLN)
 site := $(web)/site
 guest := node src/web/guest-run.mjs $(web)
 web_page := $(addprefix $(site)/,index.html demo.js isolate.js unkernel wland xterm addon-fit)
-.PHONY: _build need lock serve check _check check-desktop check-speed check-try
+include src/web/try.mk
+.PHONY: _build need lock check _check check-desktop check-speed check-serve check-try
 
 _build: need
 	@$(RUN_STAGE) "Fetch pinned sources" $(MAKE) --no-print-directory _sources
@@ -95,7 +96,7 @@ $(web)/base.stamp: $(addprefix src/web/,guest-base.sh guest-packages.sh pins.mk 
 	touch $@
 
 # Mesa compiles its drawing code as the demo runs. Run it once and keep the result.
-$(web)/out/shaders.tar: $(web)/demo.stamp $(web)/base.stamp $(web)/out/mkfs.erofs | $(web_page)
+$(web)/out/shaders.tar: $(web)/demo.stamp $(web)/base.stamp $(web)/out/mkfs.erofs | $(web_page) $(server)
 	rm -f $@
 	$(guest) src/web/guest-pack.sh image 8 draft
 	mv $(web)/out/tamlinux.erofs $(site)/tamlinux.erofs
@@ -110,15 +111,14 @@ $(site)/tamlinux.erofs: $(web)/out/shaders.tar $(addprefix src/web/,guest-pack.s
 check:
 	+@$(RUN_SESSION) "tam-zest: check" $(MAKE) --no-print-directory -j2 _check
 
-_check: check-desktop check-speed check-try
+_check: check-desktop check-speed check-serve check-try
+check-serve:
+	@mkdir -p build
+	$(CC) -std=c17 -g -O1 -Wall -Wextra -Wpedantic -Wshadow -fsanitize=address,undefined -o build/serve-test src/web/serve.c
+	$(LUA) tests/serve.lua $(CURDIR)/build/serve-test
 check-try:
 	sh tests/try.sh
-check-desktop:
+check-desktop: $(server)
 	CHECK_CHROMIUM=1 node src/web/check.mjs $(site)
-check-speed:
+check-speed: $(server)
 	CHECK_MBIT=50 CHECK_SHOTS=$(web)/shots-50 node src/web/check.mjs $(site)
-
-serve:
-	@node src/web/serve.mjs $(site) $(PORT)
-
-include src/web/try.mk

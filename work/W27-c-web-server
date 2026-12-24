@@ -1,0 +1,43 @@
+W27 C WEB SERVER (0.4.7)
+
+Date: 2026-12-24
+AI harness: Claude Code 2.1.358
+AI model: claude-opus-5-6
+Continues: W26
+
+GUIDANCE
+
+  Fred: "Plan to include a small C program of our own as the web server
+  to avoid the need to run node. Our target audience for Tamlinux are
+  developers who will have a C compiler on their machines. We can explain
+  how to install a C compiler in the rare case that someone doesn't
+  already have one installed."
+
+DONE
+
+  - src/web/serve.c replaces serve.mjs. It is one C17 file for Linux,
+    macOS and Windows, with no libraries beyond the system's.
+  - make try and make serve compile it and need no Node.
+  - serve try downloads the ready-made build with the system's curl and
+    tar, and checks its SHA-256 itself. serve fetch only downloads.
+  - It listens on 127.0.0.1 and refuses requests for other host names.
+  - tests/serve.lua sends it bad ranges, .. paths, wrong hosts, oversized
+    and half-finished requests, and many connections at once, with the
+    compiler's memory checks on. make check runs it.
+  - tests/try.sh fails if make try runs Node.
+
+VERIFIED
+
+  - make check passed on Linux: the server's own test with address and
+    undefined-behaviour checks, make try without Node from a small
+    stand-in file, and the whole browser check on the new server at full
+    speed and at 50 Mbit/s. Times are the same as with the Node server.
+
+NOT TRIED
+
+  - macOS and Windows. The M1 did not answer on the network.
+
+HANDOFF
+
+  Try make try and make serve on the M1, and serve.c on the Windows
+  laptop, in Edge. README then needs the Windows command for a compiler.

@@ -28,9 +28,10 @@ There is no `make install`, because the demo installs nothing.
 
 - Programs for the guest are C17, following the shared
   [C coding standard](https://github.com/greenermoose/tam-idol/blob/dev/arch/c-coding-standard.md).
-- The page, its server and the build driver are JavaScript, because the
-  browser and unkernel need it. Node is the only extra runtime on the
-  visitor's computer.
+- The web server is C17 without compiler extensions, so that it also compiles
+  on macOS and Windows. Visitors who run `make try` need no Node.
+- The page and the build driver are JavaScript, because the browser and
+  unkernel need it. `make` and `make check` need Node.
 - Compile with clang and lld, not inside the guest. The same work took about
   ten minutes in the guest, which translates every instruction, and takes
   about 20 seconds outside it.

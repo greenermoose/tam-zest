@@ -6,9 +6,12 @@ decisions and measurements.
 
 ## Parts
 
-- **Web server** (`src/web/serve.mjs`): a small Node program. It answers only
-  this computer, sends the isolation headers that shared memory needs, and
-  serves parts of files.
+- **Web server** (`src/web/serve.c`): one C file for Linux, macOS and Windows,
+  with no libraries beyond the system's. It listens on 127.0.0.1 only and
+  refuses requests for other host names, so that a page elsewhere cannot read
+  it by pointing a name here. It sends the isolation headers that shared
+  memory needs, and serves parts of files. `serve try` also downloads the
+  ready-made build with the system's curl and tar, and checks its SHA-256.
 - **Page** (`src/web/index.html`, `demo.js`): starts the kernel, shows its
   console and then the desktop, and reports problems in plain words.
 - **Console** (xterm.js): draws the kernel's console, `hvc0`. BusyBox logs the

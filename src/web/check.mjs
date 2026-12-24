@@ -13,7 +13,7 @@ const shots = path.resolve(process.env.CHECK_SHOTS ?? path.join(site, "../shots"
 // CHECK_MBIT=N serves at N megabits a second.
 // CHECK_SAVE=FILE keeps the compiled drawing code of this run for image-pack.sh.
 const port = 20000 + process.pid % 20000;
-const server = spawn(process.execPath, [path.join(import.meta.dirname, "serve.mjs"), site, String(port), process.env.CHECK_MBIT ?? "0"], { stdio: "ignore" });
+const server = spawn(path.join(import.meta.dirname, "../../build/serve"), [site, String(port), process.env.CHECK_MBIT ?? "0"], { stdio: "ignore" });
 const query = process.argv[3] ?? "";
 mkdirSync(shots, { recursive: true });
 const profile = mkdtempSync(path.join(tmpdir(), "zest-check-"));
