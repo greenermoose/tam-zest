@@ -1,0 +1,52 @@
+W30 THE TAM COMMAND AND ITS HELP PAGES (0.5.1)
+
+Date: 2026-12-24
+AI harness: Muse Code 1.5.5
+AI model: muse-ember-1.1
+Continues: W29
+
+GUIDANCE
+
+  Fred: "Do the next work slice of tam-zest", then "go" on the plan.
+
+DONE
+
+  - BD02. tam-bud and tam-alot are pinned from tamlinux's
+    components.lock (e7c50b8 and 962ec07), not the newer sibling
+    checkouts. src/demo.mk builds tam, assembles the corpus with
+    tam-alot (2,313 pages, 26 MB staged under
+    /usr/share/doc/tamlinux/knowledge), installs the layout, then
+    removes tam-upgrade and lib/tamlinux/grow from the staged folder.
+  - README lists tam and its helpers, and says the installer is out.
+  - make check prints tam's version, checks the four helpers exist,
+    asserts the installer files are absent, and shows tam --help,
+    tam show and tam search at the console prompt. I looked at the
+    tam-show and tam-search pictures; both pages read correctly.
+
+VERIFIED
+
+  - Linux (bosgame): make and make check pass. At 50 Mbit/s the
+    desktop was ready in 22 s after 116 MB sent, inside BD01's
+    limits (60 s, 150 MB). The erofs image is 392,347,648 bytes.
+  - make 3.81 built on Linux (P05 recipe): make and make check pass
+    with it first in PATH, demo.stamp removed so demo.mk re-ran.
+
+FAILED ON THE WAY
+
+  - The first make died in "Save compiled drawing code": Chromium
+    cannot bind sockets in the agent sandbox. Re-running outside
+    the sandbox passed. make check needs the same treatment.
+  - tam --version prints "tam command 0.98.5", not "tam 0.98.5";
+    the check's pattern now allows both.
+  - The pinned corpus has no tam-clam page, so tam show tam-clam
+    finds nothing (also on the host corpus). The check shows
+    tam-edit instead; P05's BD02 entry says so.
+  - tam-bud's command and install-full targets run sub-makes that
+    re-read its Makefile, which make 3.81 rejects at "private".
+    demo.mk calls the build/tam file target and _install-layout
+    through the stdin sed instead, and assembles the corpus itself.
+
+HANDOFF
+
+  - BD03 next: tam-stem's Lua commands on ARM64. It changes tam-stem
+    and is recorded in both repos.

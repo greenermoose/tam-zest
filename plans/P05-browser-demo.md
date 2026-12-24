@@ -1,6 +1,6 @@
 # P05 — Tamlinux in a browser tab
 
-**Status** In progress. Current version 0.5.0. Next: BD02, under Work slices.
+**Status** In progress. Current version 0.5.1. Next: BD03, under Work slices.
 
 ## Goal
 
@@ -60,15 +60,16 @@ for the demo are under Decided.
 
 ### BD02 — The tam command and its help pages (0.5.1)
 
-- **Status:** todo
+- **Status:** done 2026-12-24, 0.5.1 ([record](../work/W30-tam-command))
 - **Who:** agent
 - **Needs:** BD01
 - **Work:** Add tam-bud and tam-alot. tam-bud's install puts tam-alot's help
   pages together when `TAM_ALOT_SRC` names that checkout. Leave out what
   installs or updates Tamlinux: `tam-upgrade` and `lib/tamlinux/grow`.
-- **Checks:** At the console prompt, `tam`, `tam show tam-clam` and one search
-  show pages. `make check` tests one of them. `make` passes with make 3.81;
-  tam-bud's Makefile also uses `private`.
+- **Checks:** At the console prompt, `tam`, `tam show tam-edit` and one search
+  show pages. `make check` tests them. `make` passes with make 3.81;
+  tam-bud's Makefile also uses `private`. (The pinned corpus has no
+  `tam-clam` page, so the check shows `tam-edit` instead.)
 - **Done when:** Someone at the prompt can read the help without a network, and
   the limits in BD01 still hold. Record how much the image grew.
 

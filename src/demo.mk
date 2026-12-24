@@ -45,3 +45,12 @@ all:
 	install -m644 build/src/tam-last/build/terminfo/*/tam-last* "$(DEST)/terminfo/t"
 	rm -rf "$(extra)"
 	+set -e; for p in $(programs); do $(call part,$$p) PREFIX=/usr DESTDIR="$(extra)" install; done
+# tam (BD02): build the command, assemble tam-alot's pages, install
+# the layout. The file targets avoid tam-bud's own sub-makes, which re-read
+# its Makefile and would fail on "private" under make 3.81. Leave out what
+# installs or updates Tamlinux: tam-upgrade and lib/tamlinux/grow.
+	+$(old_make) build/src/tam-bud/Makefile | $(call part,tam-bud) -f - LUA=lua build/tam
+	+lua build/src/tam-bud/tools/assemble-corpus.lua --alot build/src/tam-alot --output build/src/tam-bud/build/install-guide
+	+$(old_make) build/src/tam-bud/Makefile | $(call part,tam-bud) -f - PREFIX=/usr DESTDIR="$(extra)" _install-layout
+	rm -f "$(extra)/usr/bin/tam-upgrade"
+	rm -rf "$(extra)/usr/lib/tamlinux/grow"

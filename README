@@ -135,6 +135,9 @@ the console prompt or in a terminal on the desktop.
     tam-clif      mail reader
     tam-ring      access tokens and passwords for mail programs
     tam-moon      runs Lua 5.5 scripts, with the ffi and bit modules
+    tam           the Tamlinux command and its offline help pages:
+                  tam show, tam search, tam man, tam info and tam tldr
+                  read the guide in the image, with no network
 
 Two open windows, so start them in a terminal on the desktop:
 
@@ -152,6 +155,9 @@ What does not work here:
     tam-keys      It lists the shortcuts without the written reasons for
                   them. We have not tried its text macros.
     tam-moon      On ARM64 it has no compiler and runs as plain Lua does.
+    tam-upgrade   Not in the demo. It installs or updates Tamlinux, so
+                  it and the grow installer (lib/tamlinux/grow) are left
+                  out of the image.
 
 tam-hide, which locks the screen, is left out. It asks for your password
 through PAM, and the demo has no login.
