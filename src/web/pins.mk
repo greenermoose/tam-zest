@@ -3,6 +3,9 @@ unkernel = https://github.com/pithings/unkernel/releases/download/v0.3.0-261211-
 wland = https://registry.npmjs.org/wland/-/wland-0.1.0-261208-e72f4c9.tgz
 # wland's relay for the guest. Keep it at the same version as wland.
 wlandr = https://github.com/pithings/wland/releases/download/v0.1.0-261208-e72f4c9/wlandr-link-linux-arm64.tar.gz
+# The page's text console.
+xterm = https://registry.npmjs.org/@xterm/xterm/-/xterm-6.0.0.tgz
+addon_fit = https://registry.npmjs.org/@xterm/addon-fit/-/addon-fit-0.11.0.tgz
 # mkfs.erofs, which writes the disk image in the guest.
 erofs_utils = https://git.kernel.org/pub/scm/linux/kernel/git/xiang/erofs-utils.git/snapshot/erofs-utils-1.9.tar.gz
 

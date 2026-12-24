@@ -74,6 +74,16 @@ try {
       await sleep(15);
     }
   };
+  // The console's text, and typing into it. The terminal needs the characters too.
+  const screen = () => js(`(() => { const b = demo.term.buffer.active; let s = ""; for (let i = 0; i < b.length; i++) { const l = b.getLine(i); s += (l.isWrapped ? "" : "\\n") + l.translateToString(true); } return s; })()`);
+  const typeConsole = async (text) => {
+    for (const ch of text) {
+      const [code, key, vk] = keys[ch] ?? (/[a-z]/i.test(ch) ? [`Key${ch.toUpperCase()}`, ch, ch.toUpperCase().charCodeAt(0)] : ["", ch, 0]);
+      await send("Input.dispatchKeyEvent", { type: "keyDown", code, key, windowsVirtualKeyCode: vk, text: ch === "\n" ? "\r" : ch });
+      await send("Input.dispatchKeyEvent", { type: "keyUp", code, key, windowsVirtualKeyCode: vk });
+    }
+  };
+  const until = async (test, ms) => { for (const t = Date.now(); Date.now() - t < ms; await sleep(50)) if (await test()) return true; return false; };
   // Time from an input to the next frame, and to the last frame of the burst it causes.
   const settle = async (act) => {
     const from = await js("window.c0 = demo.commits, window.t0 = performance.now()");
@@ -88,8 +98,24 @@ try {
   // Ask the demo's compositor: tam-pane msg WHAT, with the desktop's own environment.
   const msg = (what) => run(`export $(tr "\\0" "\\n" < /proc/$(pgrep -x tam-dock | head -n 1)/environ | grep -E "^(TAM_PANE_SOCKET|XDG_RUNTIME_DIR|WAYLAND_DISPLAY)="); /opt/tam-zest/tam-pane msg ${what}`);
   await send("Page.navigate", { url: `http://localhost:${port}/${query}` });
+  const slow = !!process.env.CHECK_MBIT;
+  // Type before the prompt is there. Nothing may be lost.
+  need(await until(() => js("!!window.demo?.term"), 30000), "the console did not open");
+  await js("demo.term.focus()");
+  await typeConsole("echo early-$SHELL\n");
+  const prompt = await until(async () => (await js("!!window.demo?.times.prompt")) || !(await js("document.getElementById('restart')?.hidden ?? true")), slow ? 30000 : 15000)
+    && await until(async () => /close the tab\.\s+\S/.test(await screen()), 5000);
+  await shot("0-console");
+  need(prompt, "the console prompt did not appear");
+  need(/Linux version|Booting Linux/.test(await screen()), "the console does not show the kernel's messages");
+  if (slow) need((await js("demo.times.prompt")) < 10000, "the prompt took more than 10 seconds");
+  console.log("prompt:", JSON.stringify(await js("demo.times")), "|", await sent());
+  need(await until(async () => (await screen()).includes("\nearly-/usr/local/bin/tam-clam"), 5000), "typing before the prompt was lost");
+  await typeConsole("echo console-$SHELL\n");
+  need(await until(async () => (await screen()).includes("\nconsole-/usr/local/bin/tam-clam"), 5000), "a typed command did not run in tam-clam");
+  await typeConsole("tam-desktop\n");
   let shown = false;
-  for (let i = 0; i < (process.env.CHECK_MBIT ? 120 : 44) && !shown; i++) {
+  for (let i = 0; i < (slow ? 120 : 44) && !shown; i++) {
     await sleep(500);
     shown = await js("!!window.demo?.times.ready");
     if (await js("!document.getElementById('restart')?.hidden")) break;
@@ -135,9 +161,9 @@ try {
         need(await title(t), `Chromium never showed "${t}"`);
         console.log(`chromium "${t}":`, (await title(t)) ? `${Date.now() - t0} ms` : "never", "|", await sent());
         // tam-pane logs when the window's own picture is first shown.
-        while (!(await js("demo.log.some((l) => /content visible.*app=chromium/.test(l))")) && Date.now() - t0 < 30000) await sleep(50);
-        const seen = await js("demo.commits");
-        while (t !== "Typed 5" && (await js("demo.commits")) < seen + 2 && Date.now() - t0 < 30000) await sleep(50);
+        need(await until(async () => Number(await run("grep -c 'content visible.*app=chromium' /tmp/tam-desktop.log")) > 0, 30000), "Chromium's window was never drawn");
+        // Go on when the picture has not changed for half a second.
+        await until(async () => { const seen = await js("demo.commits"); await sleep(500); return seen === await js("demo.commits"); }, 10000);
         console.log(`  drawn: ${Date.now() - t0} ms`);
         await sleep(300);
         await shot(`5-${t.split(" ")[0].toLowerCase()}`);
@@ -179,10 +205,19 @@ try {
         return image.width + "x" + image.height + ", " + seen + " visible pixels";
       })()`));
     }
+    // Leave the desktop, use the prompt again, and start the desktop a second time.
+    await msg("dispatch quit");
+    need(await until(() => js("demo.desktop === 'off' && document.getElementById('cover').hidden"), 15000), "leaving the desktop did not return to the console");
+    await typeConsole("echo back-$?\n");
+    need(await until(async () => (await screen()).includes("\nback-0"), 5000), "the prompt did not come back after the desktop");
+    await shot("6-back");
+    await typeConsole("tam-desktop\n");
+    need(await until(() => js("demo.desktop === 'on'"), 20000), "the desktop did not start a second time");
     const f = await js("new Promise((r) => { const c = demo.commits, t = performance.now(); setTimeout(() => r((demo.commits - c) / (performance.now() - t) * 1000), 1500); })");
     console.log("idle frames per second:", f.toFixed(1));
   }
   console.log("--- last log lines");
+  console.log((await run("tail -n 15 /tmp/tam-desktop.log"))?.slice(-1500));
   console.log((await js("demo.log.filter((l) => !/^c1→/.test(l)).slice(-30).join('\\n')"))?.slice(-3500));
   console.log(problems.length ? `FAILED: ${problems.join("; ")}` : "PASSED");
   if (!problems.length) status = 0;

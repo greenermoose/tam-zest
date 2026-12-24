@@ -1,0 +1,59 @@
+W26 TEXT CONSOLE (0.4.6)
+
+Date: 2026-12-24
+AI harness: Claude Code 2.1.358
+AI model: claude-opus-5-6
+Continues: W25
+
+GUIDANCE
+
+  Fred asked for "a full Tamlinux system running in their browser,
+  starting with a text-only kernel console that allows them to launch
+  the graphical desktop".
+
+DONE
+
+  - The page starts with the kernel's console, drawn by xterm.js 6.0.0.
+    The start-up messages show, then a tam-clam prompt.
+  - tam-desktop at the prompt starts the desktop. Leave Tamlinux returns
+    to the prompt, and tam-desktop can start it again.
+  - The page loads wland only when the desktop starts.
+  - The demo's tam-desktop is a script of its own (src/web/tam-desktop).
+    The installed one needs a virtual terminal and a login manager, and
+    this kernel and image have neither.
+  - make check covers all of this, at full speed and at 50 megabits a
+    second.
+
+FAILED
+
+  - The page heard nothing when the prompt came. The login script called
+    demo-page, which unkernel sets up a tenth of a second later. The
+    script now sends the page a mark through the console itself.
+  - tam-desktop failed once for the same reason: the check typed it at
+    once. The page now holds what is typed until unkernel says that the
+    guest has demo-page. The check types before the prompt to prove it.
+  - The check waited 30 seconds for Chromium's window, because it read the
+    desktop's log in the old place, and then waited for frames that had
+    already come. It now reads the right log and waits until the
+    picture stops changing.
+  - The console began in the middle of the start-up messages, because
+    the page listened only once the kernel ran. It now listens from the
+    first byte.
+  - tam-clam showed Alpine's prompt settings as raw text. The login
+    script clears them.
+  - The Node web server sent no type for style sheets, so the browser
+    ignored xterm.js's.
+
+VERIFIED
+
+  - make check passed on Linux. From this computer the prompt came in 0.8
+    seconds and the desktop three seconds after tam-desktop. At 50
+    Mbit/s they came after 4.4 and 22 seconds, with 116 MB sent.
+  - The check typed a command, started the desktop, used tags and
+    Chromium, left, typed again and started the desktop a second time.
+  - Pictures of the console before and after the desktop look right.
+  - Not run on a Mac or on Windows.
+
+HANDOFF
+
+  Next is 0.4.7, the C web server, which is written.

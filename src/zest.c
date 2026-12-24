@@ -78,7 +78,8 @@ int main(int argc, char **argv) {
            "Choose Go > Leave Tamlinux to exit.\n\n"
            "This is a real Linux shell. Files are gone when the tab closes.\n");
       fflush(stdout);
-      execl("/bin/bash", "bash", "--norc", (char *)NULL);
+      execlp("tam-clam", "tam-clam", (char *)NULL);
+      perror("tam-clam");
       return 1;
     }
   }
@@ -105,6 +106,7 @@ int main(int argc, char **argv) {
   *strrchr(root, '/') = 0;
   env("ZEST_ROOT", root);
   env("PATH", join(root, ":/usr/bin:/bin"));
+  env("SHELL", join(root, "tam-clam"));
   env("TERMINFO", join(root, "terminfo"));
   env("TAMLINUX_BAR_LAYOUT", join(root, "layout.json"));
   env("TAMLINUX_MENU_DEFAULT", join(root, "menu.jsonc"));

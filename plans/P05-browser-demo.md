@@ -1,6 +1,6 @@
 # P05 — Tamlinux in a browser tab
 
-**Status** In progress. Current version 0.4.5. Next is 0.4.6, the console.
+**Status** In progress. Current version 0.4.6. Next is 0.4.7, Mac and Windows.
 
 ## Goal
 

@@ -19,6 +19,7 @@
 - **wland**: the page's Wayland compositor (the same files).
 - **libtam, tam-atom, tam-pane, tam-last and tam-twig**: Tamlinux sources
   (`pins.mk`).
+- **xterm.js 6.0.0** and its fit add-on: draw the console. MIT license.
 - **Alpine 3.24 packages** (`image.lock`, `build.lock`): Chromium, Mesa and
   the libraries that the Tamlinux programs use, and the headers to compile
   them with. `site/packages.txt` lists what a build holds.

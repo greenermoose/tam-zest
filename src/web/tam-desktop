@@ -1,0 +1,22 @@
+#!/bin/sh
+# Start the Tamlinux desktop from the demo's console. The installed
+# tam-desktop needs a virtual terminal and a login manager, which this kernel
+# and image do not have. The page answers demo-page and shows the desktop.
+if [ $# -gt 0 ]; then
+  echo 'Usage: tam-desktop (starts the desktop; choose Go > Leave Tamlinux to return)'
+  [ "$1" = --help ]; exit
+fi
+[ -t 0 ] || { echo 'tam-desktop: run this at the console prompt.' >&2; exit 1; }
+settings=$(demo-page start) || exit 1
+eval "$settings"
+export TZ GALLIUM_DRIVER
+# Drawing code that Mesa compiled in an earlier run (see README.md).
+export MESA_SHADER_CACHE_DIR=/opt/tam-zest/shaders
+wland /opt/tam-zest/tam-zest > /tmp/tam-desktop.log 2>&1 < /dev/null
+status=$?
+demo-page stop
+if [ $status -ne 0 ]; then
+  tail -n 5 /tmp/tam-desktop.log >&2
+  echo 'The desktop stopped unexpectedly. The full log is /tmp/tam-desktop.log.' >&2
+fi
+exit $status

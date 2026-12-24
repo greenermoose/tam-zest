@@ -32,9 +32,10 @@ pack:
 	echo '$(shell git describe --always --abbrev=40 --exclude='*' 2>/dev/null)'; \
 	echo; echo 'Components, each from https://github.com/greenermoose/NAME:'; \
 	sed 's/^/  /' pins.mk; \
-	echo; echo 'Other parts:'; grep -E '^(unkernel|wland|wlandr) = ' src/web/pins.mk | sed 's/^/  /'; \
+	echo; echo 'Other parts:'; grep -E '^(unkernel|wland|wlandr|xterm|addon_fit) = ' src/web/pins.mk | sed 's/^/  /'; \
 	echo '  unkernel source: https://github.com/pithings/unkernel'; \
 	echo '  wland source: https://github.com/pithings/wland'; \
+	echo '  xterm.js source: https://github.com/xtermjs/xterm.js'; \
 	echo; echo 'Alpine 3.24 packages are listed in packages.txt. Their build recipes, which'; \
 	echo 'name the sources, are at'; \
 	echo 'https://gitlab.alpinelinux.org/alpine/aports/-/tree/3.24-stable'; } > $(site)/SOURCES.txt

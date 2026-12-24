@@ -9,8 +9,14 @@ decisions and measurements.
 - **Web server** (`src/web/serve.mjs`): a small Node program. It answers only
   this computer, sends the isolation headers that shared memory needs, and
   serves parts of files.
-- **Page** (`src/web/index.html`, `demo.js`): starts the kernel, shows the
-  desktop and reports problems in plain words.
+- **Page** (`src/web/index.html`, `demo.js`): starts the kernel, shows its
+  console and then the desktop, and reports problems in plain words.
+- **Console** (xterm.js): draws the kernel's console, `hvc0`. BusyBox logs the
+  user in there, and `/etc/profile.d/zz-tamlinux.sh` (`src/web/console.sh`)
+  starts tam-clam. Pinned release, not our code.
+- **`tam-desktop`** (`src/web/tam-desktop`): asks the page to make room, runs
+  the launcher until the visitor leaves, and gives the console back. The page
+  answers through a host command, `demo-page`.
 - **Kernel** (unkernel): Linux compiled to WebAssembly. It runs ARM64 programs
   by translating them to WebAssembly. Pinned release, not our code.
 - **Window code** (wland): a Wayland compositor in the page. A small relay in

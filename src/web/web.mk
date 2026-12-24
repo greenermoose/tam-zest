@@ -5,7 +5,7 @@ web := build/web
 JOBS ?= $(shell getconf _NPROCESSORS_ONLN)
 site := $(web)/site
 guest := node src/web/guest-run.mjs $(web)
-web_page := $(addprefix $(site)/,index.html demo.js isolate.js unkernel wland)
+web_page := $(addprefix $(site)/,index.html demo.js isolate.js unkernel wland xterm addon-fit)
 .PHONY: _build need lock serve check _check check-desktop check-speed check-try
 
 _build: need
@@ -26,6 +26,8 @@ $(web)/dl/alpine.erofs: url = $(unkernel)/alpine.erofs
 $(web)/dl/wlandr.tar.gz: url = $(wlandr)
 $(web)/dl/wland.tgz: url = $(wland)
 $(web)/dl/erofs-utils.tar.gz: url = $(erofs_utils)
+$(web)/dl/xterm.tgz: url = $(xterm)
+$(web)/dl/addon-fit.tgz: url = $(addon_fit)
 .PRECIOUS: $(web)/dl/%
 $(web)/dl/%: src/web/SHA256SUMS
 	@mkdir -p $(@D)
@@ -57,6 +59,12 @@ $(site)/unkernel $(site)/wland: $(site)/%: $(web)/node_modules/%
 	cp $</LICENSE* $@
 	if test -f $</THIRD-PARTY.md; then cp $</THIRD-PARTY.md $@; fi
 	rm -f $@/cli.mjs $@/node.mjs
+	touch $@
+
+$(site)/xterm $(site)/addon-fit: $(site)/%: $(web)/node_modules/%
+	rm -rf $@
+	mkdir -p $@
+	cp $</lib/*.mjs $(wildcard $</css/*.css) $</LICENSE $@
 	touch $@
 
 $(site)/index.html $(site)/demo.js $(site)/isolate.js: $(site)/%: src/web/%
@@ -94,7 +102,7 @@ $(web)/out/shaders.tar: $(web)/demo.stamp $(web)/base.stamp $(web)/out/mkfs.erof
 	CHECK_CHROMIUM=1 CHECK_SAVE=$@.new node src/web/check.mjs $(site)
 	mv $@.new $@
 
-$(site)/tamlinux.erofs: $(web)/out/shaders.tar $(addprefix src/web/,guest-pack.sh ready.lua welcome.html chromium-policy.json)
+$(site)/tamlinux.erofs: $(web)/out/shaders.tar $(addprefix src/web/,guest-pack.sh console.sh tam-desktop ready.lua welcome.html chromium-policy.json)
 	$(guest) src/web/guest-pack.sh image 8
 	mv $(web)/out/packages.txt $(site)/packages.txt
 	mv $(web)/out/tamlinux.erofs $@

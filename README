@@ -51,6 +51,13 @@ The programs in the image, Tamlinux included, are ordinary Linux programs
 for ARM64 processors. They are not WASM. unkernel translates them as they
 run, on any kind of computer.
 
+The page first shows the kernel's own text console, with its start-up
+messages, and then a prompt in tam-clam, the Tamlinux shell. The console
+is drawn by xterm.js (https://xtermjs.org). Type tam-desktop there to start
+the desktop. The kernel in the page has no virtual terminals and the image
+has no login manager, so this tam-desktop is a short script of our own and
+not the one that Tamlinux installs.
+
 The desktop is the real one: the tam-pane compositor, the tam-dock bar and
 menu, the tam-last terminal and Chromium. The wland project
 (https://github.com/pithings/wland) draws it in the page.
@@ -81,13 +88,16 @@ that does not match.
 
 USING THE DEMO
 
+Wait for the prompt, type tam-desktop and press Enter. You can also stay in
+the console and use Linux there.
+
 Click Go to open Chromium or another terminal. The numbers at the top right
 are tags (workspaces). Click 2 for an empty one, then 1 to return. Meta+1
 and Meta+2 do the same if your browser passes them on. Meta is the Windows
 key on most PC keyboards and Command on a Mac.
 
-Choose Go > Leave Tamlinux to stop. The demo has no network, and everything
-in it is gone when you close the tab.
+Choose Go > Leave Tamlinux to return to the console. The demo has no
+network, and everything in it is gone when you close the tab.
 
 
 REMOVAL
@@ -99,8 +109,8 @@ To delete only the build and its downloads, run make clean.
 CHECKS
 
 make check opens the page in a private headless Chromium and tests the
-desktop, typing, tags and Chromium's sandbox. src/web/README.md has the
-details.
+console, the desktop, typing, tags and Chromium's sandbox. src/web/README.md
+has the details.
 
 
 OLDER VERSIONS

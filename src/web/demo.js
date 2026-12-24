@@ -1,29 +1,30 @@
-// The Tamlinux demo page: boots unkernel, starts the desktop in the guest and
-// shows its one Wayland window over the whole tab.
+// The Tamlinux demo page: boots unkernel and shows the kernel's console. When
+// somebody types tam-desktop there, it shows the desktop's one Wayland window
+// over the whole tab, until they leave the desktop.
 import { checkSupport, createKernel, webCpuBlocker } from "./unkernel/web.mjs";
-import { createStreamLink, createWland } from "./wland/client.mjs";
+import { FitAddon } from "./addon-fit/addon-fit.mjs";
+import { Terminal } from "./xterm/xterm.mjs";
 
 const WAYLAND_PORT = 1023; // where the guest's relay (wlandr) connects
 const query = new URLSearchParams(location.search);
 const $ = (id) => document.getElementById(id);
 const times = {}; // milliseconds since the page started, for measurements
 const mark = (name) => { times[name] ??= Math.round(performance.now()); };
-const say = (text) => { $("message").textContent = text; };
+const say = (text) => { $("message").textContent = text; $("cover").hidden = false; };
 const log = [];
-const demo = (window.demo = { times, log, commits: 0 });
+const demo = (window.demo = { times, log, commits: 0, desktop: "off" }); // off, starting or on
 let over = false;
-let framesSinceTerminal = 0;
+let framesSinceWindow = -1; // counted once the desktop's first window opens
 
 function fail(text) {
   if (over) return;
   over = true;
   say(text);
-  $("cover").hidden = false;
   $("restart").hidden = false;
 }
 $("restart").onclick = () => location.reload();
 // If the last starting frame never comes, a click shows the desktop anyway.
-$("cover").addEventListener("pointerdown", () => { if (times.terminal && !over) $("cover").hidden = true; });
+$("cover").addEventListener("pointerdown", () => { if (framesSinceWindow >= 0) desktopReady(); });
 
 // The compositor reads the guest's window buffers in place where it can.
 function buffers(vm) {
@@ -60,6 +61,88 @@ async function isolate() {
   return true;
 }
 
+// The kernel's console, from the first boot message on.
+function openConsole() {
+  const term = (demo.term = new Terminal({
+    cursorBlink: false, // a blinking cursor would keep the computer busy
+    fontFamily: '"DejaVu Sans Mono", Menlo, Consolas, monospace',
+    fontSize: 15,
+    scrollback: 5000,
+    theme: { background: "#14181c", foreground: "#e6e9ec" },
+  }));
+  const fit = new FitAddon();
+  term.loadAddon(fit);
+  term.open($("console"));
+  term.parser.registerOscHandler(5379, (what) => { if (what === "prompt") mark("prompt"); return true; }); // from console.sh
+  fit.fit();
+  new ResizeObserver(() => { if (demo.desktop !== "on") fit.fit(); }).observe($("console"));
+  return term;
+}
+
+function desktopReady() {
+  if (over || demo.desktop !== "starting") return;
+  demo.desktop = "on";
+  mark("ready");
+  $("cover").hidden = true;
+}
+
+// The answer is shell settings, which tam-desktop reads.
+async function startDesktop(vm) {
+  if (demo.desktop !== "off") throw new Error("The desktop is already running.");
+  demo.desktop = "starting";
+  framesSinceWindow = -1;
+  mark("asked");
+  say("Starting the desktop");
+  $("desktop").hidden = false;
+  demo.term.blur();
+  try {
+    demo.wl ??= await openWland(vm);
+  } catch (error) {
+    stopDesktop();
+    throw error;
+  }
+  // The visitor's clock as a fixed offset: the image has no time zone data.
+  const offset = new Date().getTimezoneOffset();
+  const hours = String(Math.floor(Math.abs(offset) / 60)), minutes = String(Math.abs(offset) % 60).padStart(2, "0");
+  const driver = query.get("driver") ?? (query.get("gl") === "1" ? "virpipe" : "");
+  if (!/^\w*$/.test(driver)) throw new Error("?driver= is not a driver's name.");
+  return `TZ='<local>${offset < 0 ? "-" : ""}${hours}:${minutes}'${driver && ` GALLIUM_DRIVER=${driver}`}\n`;
+}
+
+function stopDesktop() {
+  demo.desktop = "off";
+  $("desktop").hidden = true;
+  if (!over) $("cover").hidden = true;
+  demo.term.focus();
+}
+
+// wland is loaded only here, so the console does not wait for it.
+async function openWland(vm) {
+  const { createStreamLink, createWland } = await import("./wland/client.mjs");
+  const wl = await createWland({
+    container: $("desktop"),
+    wasm: new URL("./wland/wland.wasm", import.meta.url).href,
+    link: createStreamLink(accepted(vm.vsock.listen(WAYLAND_PORT))),
+    buffers: buffers(vm),
+    scale: query.has("scale") ? Number(query.get("scale")) : undefined,
+    shortcuts: false,
+    onWindowsChange() {
+      for (const w of demo.wl?.windows() ?? []) if (!w.maximized) w.setMaximized(true);
+    },
+    onEvent(event) {
+      if (event.type === "commit") {
+        demo.commits++;
+        // The first frame after the terminal opens has only its outline. The second shows the whole desktop.
+        if (framesSinceWindow >= 0 && ++framesSinceWindow === 2) desktopReady();
+      } else if (event.type === "log" || event.type === "error") {
+        log.push(event.line ?? event.detail);
+        if (log.length > 2000) log.splice(0, 1000);
+      }
+    },
+  });
+  return wl;
+}
+
 async function start() {
   if (await isolate()) return;
   const support = await checkSupport();
@@ -73,66 +156,39 @@ async function start() {
   const cpus = blocked ? 1 : Number(query.get("cpus") ?? Math.min(4, Math.max(1, navigator.hardwareConcurrency >> 1)));
   demo.cpuBlocker = blocked;
   say("Downloading and starting Linux");
+  const term = openConsole();
+  // Keep what is typed until the guest has demo-page, which tam-desktop runs.
+  const typed = [];
+  let type = (data) => { typed.push(data); };
+  term.onData((text) => type(text));
+  term.onBinary((text) => type(Uint8Array.from(text, (c) => c.charCodeAt(0))));
   const vm = (demo.vm = await createKernel({
     worker: true,
     cpus,
+    consoleSize: { cols: term.cols, rows: term.rows },
     memoryMiB: Number(query.get("mem") ?? 1024),
     distro: new URL("./tamlinux.erofs", import.meta.url).href,
     shm: true,
     gl: query.get("gl") === "1", // off: tam-pane needs dmabuf import, which guest GL lacks
-    commands: {
-      "demo-window": (call) => {
-        log.push(`window at ${Math.round(performance.now())} ms: ${call.args.join(" | ")}`);
-        if (call.args[0] === "window.open") mark("terminal");
-      },
+    onOutput(bytes) { // from the kernel's first message
+      if (!times.console) { mark("console"); $("cover").hidden = true; term.focus(); }
+      term.write(bytes);
     },
     log: (line) => { log.push(line); },
   }));
   mark("kernel");
-  vm.exited.then((end) => fail(`Linux stopped (${end.reason ?? end.kind}). Your work in the demo is gone.`));
-
-  const wl = (demo.wl = await createWland({
-    container: $("desktop"),
-    wasm: new URL("./wland/wland.wasm", import.meta.url).href,
-    link: createStreamLink(accepted(vm.vsock.listen(WAYLAND_PORT))),
-    buffers: buffers(vm),
-    scale: query.has("scale") ? Number(query.get("scale")) : undefined,
-    shortcuts: false,
-    onWindowsChange() {
-      for (const w of wl?.windows() ?? []) if (!w.maximized) w.setMaximized(true);
-    },
-    onEvent(event) {
-      if (event.type === "commit") {
-        demo.commits++;
-        mark("firstFrame");
-        // The first frame after the terminal opens has only its outline. The second shows the whole desktop.
-        if (times.terminal && !times.ready && !over && ++framesSinceTerminal === 2) {
-          mark("ready");
-          $("cover").hidden = true;
-        }
-      } else if (event.type === "log" || event.type === "error") {
-        log.push(event.line ?? event.detail);
-        if (log.length > 2000) log.splice(0, 1000);
-      }
-    },
-  }));
-
-  say("Starting the desktop");
-  // The visitor's clock as a fixed offset: the image has no time zone data.
-  const offset = new Date().getTimezoneOffset();
-  const hours = String(Math.floor(Math.abs(offset) / 60)), minutes = String(Math.abs(offset) % 60).padStart(2, "0");
-  const env = {
-    TZ: `<local>${offset < 0 ? "-" : ""}${hours}:${minutes}`,
-    // Drawing code that Mesa compiled in an earlier run (see README.md).
-    MESA_SHADER_CACHE_DIR: "/opt/tam-zest/shaders",
-  };
-  if (query.get("gl") === "1") env.GALLIUM_DRIVER = "virpipe";
-  if (query.has("driver")) env.GALLIUM_DRIVER = query.get("driver");
-  const desktop = await vm.spawn("wland", ["/opt/tam-zest/tam-zest"], { env, pty: false });
-  mark("spawned");
-  for (const stream of [desktop.stdout, desktop.stderr]) void collect(stream);
-  const end = await desktop.ended;
-  fail(end.code === 0 ? "You left Tamlinux. Thank you for trying it." : "The desktop stopped unexpectedly.");
+  term.onResize(({ cols, rows }) => vm.resize(cols, rows));
+  await vm.addCommand("demo-page", (call) => {
+    const [what, ...rest] = call.args;
+    if (what === "start") return startDesktop(vm);
+    if (what === "stop") return stopDesktop();
+    log.push(`${what} at ${Math.round(performance.now())} ms: ${rest.join(" | ")}`);
+    if (what === "window.open" && framesSinceWindow < 0) framesSinceWindow = 0;
+  });
+  type = (data) => vm.write(data);
+  typed.splice(0).forEach(type);
+  const end = await vm.exited;
+  fail(end.code === 0 ? "Linux has shut down. Thank you for trying Tamlinux." : `Linux stopped (${end.reason ?? end.kind}). Your work in the demo is gone.`);
 }
 
 async function* accepted(listener) {
@@ -141,11 +197,6 @@ async function* accepted(listener) {
     if (!connection) return;
     yield connection;
   }
-}
-
-async function collect(stream) {
-  const decoder = new TextDecoder();
-  for await (const bytes of stream) log.push(decoder.decode(bytes, { stream: true }));
 }
 
 start().catch((error) => {

@@ -10,6 +10,12 @@ chown -R 0:0 "$D"
 cat /mnt/web/ready.lua >> "$D/init.lua"
 cp /mnt/web/welcome.html "$D/welcome.html"
 install -Dm644 /mnt/web/chromium-policy.json "$S/etc/chromium/policies/managed/tamlinux.json"
+# The console: a tam-clam prompt that says how to start the desktop.
+install -Dm755 /mnt/web/tam-desktop "$S/usr/local/bin/tam-desktop"
+ln -sfn /opt/tam-zest/tam-clam "$S/usr/local/bin/tam-clam"
+install -m644 /mnt/web/console.sh "$S/etc/profile.d/zz-tamlinux.sh"
+sed -i '\|/usr/lib/kw/welcome|d' "$S/etc/inittab"
+echo tamlinux > "$S/etc/hostname"
 # The demo's user must be able to write the drawing code.
 mkdir "$D/shaders"
 [ "$1" = draft ] || tar -C "$D/shaders" -xf /mnt/out/shaders.tar

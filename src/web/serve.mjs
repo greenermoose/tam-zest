@@ -10,7 +10,7 @@ import { Readable } from "node:stream";
 
 const site = path.resolve(process.argv[2]);
 const port = Number(process.argv[3] ?? 8097);
-const types = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".mjs": "text/javascript", ".wasm": "application/wasm" };
+const types = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".mjs": "text/javascript", ".wasm": "application/wasm" };
 
 function locate(url) {
   const name = decodeURIComponent(new URL(url, "http://localhost").pathname);

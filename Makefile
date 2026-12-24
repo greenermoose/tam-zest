@@ -13,7 +13,7 @@ RUN_SESSION  = $(if $(MAKE_TIMER),$(MAKE_TIMER) session,sh -c 'shift; exec "$$@"
 RUN_STAGE    = $(if $(MAKE_TIMER),$(MAKE_TIMER) run,sh -c 'label=$$1; shift; echo "==> [start] $$label"; "$$@"; status=$$?; if test $$status -eq 0; then echo "==> [done] $$label"; else echo "==> [failed ($$status)] $$label"; fi; exit $$status' _)
 
 SOURCE ?= https://github.com/greenermoose
-repos := libtam tam-atom tam-pane tam-last tam-twig
+repos := libtam tam-atom tam-pane tam-last tam-twig tam-clam
 
 .PHONY: all clean _clean _sources $(addprefix build/src/,$(repos))
 all:

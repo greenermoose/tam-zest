@@ -1,9 +1,10 @@
 # Tamlinux in a browser tab
 
-`make` builds a web page that runs the Tamlinux desktop. The page starts
-a real Linux kernel compiled to WebAssembly by
-[unkernel](https://github.com/pithings/unkernel), and shows the desktop's
-window with [wland](https://github.com/pithings/wland). Nothing is
+`make` builds a web page that runs Tamlinux. The page starts a real Linux
+kernel compiled to WebAssembly by
+[unkernel](https://github.com/pithings/unkernel) and shows its console with
+[xterm.js](https://xtermjs.org). `tam-desktop` starts the desktop there, and
+[wland](https://github.com/pithings/wland) shows its window. Nothing is
 installed.
 
 ## What you need
@@ -48,19 +49,22 @@ sources.
 
     make check
 
-This opens the page in a private headless Chromium and fails unless the
-desktop appears, typing and the tag buttons work, and Chromium opens in the
-demo with its page processes sandboxed. It also serves the page at 50 megabits
-a second and fails if the desktop takes over 60 seconds or 150 MB. It tests
-`make try` with a small stand-in file. Pictures go to `build/web/shots`. More
-settings are at the top of `check.mjs`.
+This opens the page in a private headless Chromium. It types at the console
+prompt, starts the desktop, types and clicks the tag buttons there, and opens
+Chromium, whose page processes must be sandboxed. Then it leaves the desktop,
+uses the prompt again and starts the desktop a second time.
+
+At the same time it serves the page at 50 megabits a second. The prompt must
+come within 10 seconds, and the desktop within 60 seconds and 150 MB. It also
+tests `make try` with a small stand-in file. Pictures go to
+`build/web/shots`. More settings are at the top of `check.mjs`.
 
 ## How it is built
 
 `web.mk` has the steps, and make repeats only those whose inputs changed.
 
-1. Fetch the five components at the commits in `pins.mk`, and unkernel,
-   its Alpine image and wland at the versions in `src/web/pins.mk`.
+1. Fetch the six components at the commits in `pins.mk`, and unkernel,
+   its Alpine image, wland and xterm.js at the versions in `src/web/pins.mk`.
    `SHA256SUMS` has their checksums. Fetch the Alpine packages that
    `image.lock` and `build.lock` name, with a checksum for each, and the
    source of mkfs.erofs, because Alpine's own cannot write zstd images.
@@ -101,6 +105,9 @@ second archive to try.
   driver does not have.
 - Chromium is Alpine's package. The Tamlinux programs are built from the
   pinned sources.
+- The kernel has no virtual terminals (`/dev/tty1`), and the image has no
+  login manager. The installed `tam-desktop` needs both, so the demo has its
+  own.
 - Alpine starts with BusyBox init, as unkernel's image does, and not with the
   OpenRC of a Tamlinux installation.
 - A web host must answer Range requests. It should send the two isolation

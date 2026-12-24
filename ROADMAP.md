@@ -4,9 +4,10 @@
 computer: "Get a zest for Tamlinux". Version 0.4.4 removed the earlier WSL
 and Mac app code.
 
-- **Current version:** `0.4.5` (branch `dev`)
-- **Progress:** The desktop and Chromium run in a browser tab, built with
-  `make`, on Alpine Linux. Next, the page starts with a text console.
+- **Current version:** `0.4.6` (branch `dev`)
+- **Progress:** The page starts with the kernel's text console, and the desktop
+  and Chromium start from there, on Alpine Linux. Next, `make try` on macOS
+  and Windows.
 - **Versioning:** Minor versions follow the phases. Patch versions mark
   milestones and fixes within a phase.
 
@@ -89,7 +90,7 @@ By Fred on 2026-12-16:
 | **0.4.3** | Firefox, and Safari and Chrome on the M1 | Done (2026-12-23) |
 | **0.4.4** | Remove the WSL and Mac app code | Done (2026-12-24) |
 | **0.4.5** | Build the disk image on Alpine instead of Debian | Done (2026-12-24) |
-| **0.4.6** | Start with a text console, and the desktop from there | Not started |
+| **0.4.6** | Start with a text console, and the desktop from there | Done (2026-12-24) |
 | **0.4.7** | A C web server, so `make try` needs no Node. Try it on macOS and Windows | Not started |
 
 ### Phase PH05: All of Tamlinux (0.5.x) — [P05-browser-demo.md](plans/P05-browser-demo.md)
