@@ -1,0 +1,45 @@
+W24 BROWSER ONLY (0.4.4)
+
+Date: 2026-12-24
+AI harness: Claude Code 2.1.358
+AI model: claude-opus-5-6
+Continues: W23
+
+GUIDANCE
+
+  Fred: "Remove the WSL and MacOS virtual machine code from tam-zest.
+  Explain in detail how the unkernel version of tam-zest will work." And:
+  "It should be possible for people to get a full Tamlinux system running
+  in their browser, starting with a text-only kernel console that allows
+  them to launch the graphical desktop."
+  Fred: "yes, we should use the alpine ready-made image that unkernal
+  already provides and not Debian."
+  Fred (excerpt): "hold demo's GitLab work until 0.10", "Step 5 includes
+  the ARM64 ffi port in tam-moon". Then: "Start the plan".
+
+DONE
+
+  - Removed the WSL and Mac app code, their tests, the native install
+    targets and the window code that only WSLg needed.
+  - make now builds the browser demo. The other commands are make serve,
+    make try, make check, make pack and make clean.
+  - README explains the demo and what the ready-made build holds.
+  - make check also clicks the tag buttons, which the removed tests did.
+  - P05 has the versions up to 0.5.1 and Fred's decisions.
+
+FAILED
+
+  - The first tag-button test never reached check.mjs, because the edit
+    that added it had a quoting mistake. make check passed without it. A
+    missing picture showed the gap. It was added and the check run again.
+
+VERIFIED
+
+  - make and make check passed on Linux: the desktop at full speed and at
+    50 Mbit/s, tags 2 and 1 by click, Chromium with its page processes
+    sandboxed, and make try with a stand-in file.
+  - Not run on a Mac or on Windows.
+
+HANDOFF
+
+  Next is 0.4.5, the Alpine image. See work/WHATNOW and P05.

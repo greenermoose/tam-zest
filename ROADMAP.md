@@ -1,20 +1,13 @@
 # tam-zest roadmap
 
-`tam-zest` is source code for trying Tamlinux in a web browser, served from
-your own computer: "Get a zest for Tamlinux". The WSL trial and the Mac app
-are earlier work.
+`tam-zest` lets people try Tamlinux in a web browser, served from their own
+computer: "Get a zest for Tamlinux". Version 0.4.4 removed the earlier WSL
+and Mac app code.
 
-- **Current version:** `0.4.3` (branch `dev`)
-- **Progress:** Windows feasibility accepted on 2026-12-17. The first
-  native Mac window passed all slice 7 checks on the M1. Fred accepted
-  the manual ARM64 Tamlinux desktop in slice 8. The automatic Mac guest
-  recipe passed slice 9 on 2026-12-18. Fred completed the Mac experience
-  review in [P03 slice 10](plans/P03-mac-app.md) and walkthrough fixes
-  the same day, and closed slice 11 (`0.3.4`) on 2026-12-19 for
-  Tamlinux 0.8.7 with remaining items now carried to Tamlinux 0.8.11.
-  Version 0.3.5 passed the existing WSLg retest with limitations.
-  Version 0.4.1 builds the desktop and Chromium for a browser tab with
-  `make web` ([src/web](src/web/README.md)).
+- **Current version:** `0.4.4` (branch `dev`)
+- **Progress:** The desktop and Chromium run in a browser tab, built with
+  `make`. Next, the disk image moves from Debian to Alpine, and the page
+  starts with a text console.
 - **Versioning:** Minor versions follow the phases. Patch versions mark
   milestones and fixes within a phase.
 
@@ -22,41 +15,41 @@ are earlier work.
 
 | Phase | Versions | Goal | Plan | Status |
 | --- | --- | --- | --- | --- |
-| **PH01** | 0.1.x | Tamlinux starts by itself in a small virtual machine | [P01-guest-image.md](plans/P01-guest-image.md) | Deferred |
+| **PH01** | 0.1.x | Tamlinux starts by itself in a small virtual machine | [P01-guest-image.md](plans/P01-guest-image.md) | Ended 2026-12-23 |
 | **PH02** | 0.2.x | Try Tamlinux on Windows through WSL | [P02-windows-app.md](plans/P02-windows-app.md) | Feasibility accepted for Tamlinux 0.8.6; retested at 0.3.5. Ended 2026-12-23 |
 | **PH03** | 0.3.x | A newcomer tries Tamlinux on a Mac | [P03-mac-app.md](plans/P03-mac-app.md) | Done for Tamlinux 0.8.7 (0.3.4). Ended 2026-12-23 |
-| **PH04** | 0.4.x | Try Tamlinux in a browser tab, with nothing to install | [P05-browser-demo.md](plans/P05-browser-demo.md) | In progress |
+| **PH04** | 0.4.x | Try Tamlinux in a browser tab, starting from a text console | [P05-browser-demo.md](plans/P05-browser-demo.md) | In progress |
+| **PH05** | 0.5.x | All of Tamlinux in the browser demo | [P05-browser-demo.md](plans/P05-browser-demo.md) | Not started |
 
 ## Decided
 
-By Fred on 2026-12-23. This replaces the WSL and Mac app decisions below:
+By Fred on 2026-12-24:
+
+- Build the demo's disk image on unkernel's ready-made Alpine image, not
+  Debian.
+- The page starts with the kernel's text console. From there people start the
+  desktop.
+- The ready-made build holds WebAssembly files as well as the disk image. It
+  goes in GitLab's Generic Package Registry, in Tamlinux 0.10.
+- Bring all of Tamlinux to the demo, including the ARM64 work this needs in
+  tam-moon.
+
+By Fred on 2026-12-23:
 
 - We will not use WSL or a virtual machine on macOS. People `git clone`
-  tam-zest and run a local web server
-  ([browser demo](plans/P05-browser-demo.md)).
+  tam-zest and run a local web server.
 - "We do not want to make it too easy for people to try Tamlinux." Someone
   who codes on a Windows or Mac computer should be able to get Tamlinux
   running in a browser with `git clone` and `make`.
+- Tamlinux is installed from source only. The ready-made build of this demo is
+  the one exception.
 - The demo's GitLab work waits for Tamlinux 0.10.
 
 By Fred on 2026-12-16:
 
-- Ease of trying Tamlinux comes first
-  ([key criteria](arch/key-criteria.md)).
-- Windows users install WSL before cloning. macOS gets a native app. Tamlinux
-  is a source-code-only-installs project: no binaries, no disk images, and
-  nothing in the Apple or Microsoft stores. On 2026-12-23 Fred made one
-  exception: a ready-made disk image for the browser demo.
-- Use a C build chain inside WSL or on macOS. After setup, clone the
-  source and run `make` and `make install` in that environment
-  ([building.md](arch/building.md)).
-- The source must compile and run on a wide variety of computers and
-  rootstocks ([portable source](arch/building.md#portable-source)). GitLab
-  will distribute it; until the planned move in Tamlinux 0.10 it is on GitHub.
-- Windows comes first. Tamlinux 0.8.6 does not wait for the Mac app.
 - The repository is `tam-zest` and the phrase is "Get a zest for Tamlinux".
-- Size and speed numbers stay open until we see what is possible. Shrink the
-  image by examining dependencies closely and dropping bloated ones.
+- Shrink the image by examining dependencies closely and dropping bloated
+  ones. Keep Chromium.
 
 ## Phases and milestones
 
@@ -94,15 +87,26 @@ By Fred on 2026-12-16:
 | **0.4.0** | Trial: the desktop and Chromium in a page served on this computer | Done (2026-12-23) |
 | **0.4.1** | `make web` builds the page and its disk image from pinned sources | Done (2026-12-23) |
 | **0.4.2** | `make web-try` runs a ready-made build without compiling | Done (2026-12-23), nothing published |
-| **0.4.3** | Firefox, Safari on the M1 and Edge on the Windows laptop | Started: Firefox works, and Safari and Chrome work on the M1. Edge is left |
-| Not assigned | `git clone` and `make` work on Windows without WSL, and on macOS | Not started |
+| **0.4.3** | Firefox, and Safari and Chrome on the M1 | Done (2026-12-23) |
+| **0.4.4** | Remove the WSL and Mac app code | Done (2026-12-24) |
+| **0.4.5** | Build the disk image on Alpine instead of Debian | Not started |
+| **0.4.6** | Start with a text console, and the desktop from there | Not started |
+| **0.4.7** | A C web server, so `make try` needs no Node. Try it on macOS and Windows | Not started |
+
+### Phase PH05: All of Tamlinux (0.5.x) — [P05-browser-demo.md](plans/P05-browser-demo.md)
+
+| Version | Milestone | Status |
+| --- | --- | --- |
+| **0.5.0** | The programs written in C | Not started |
+| **0.5.1** | The Lua commands, after tam-moon's `ffi` module runs on ARM64 | Not started |
+| Tamlinux 0.10 | Publish the ready-made build on GitLab | Waits for 0.10 |
 
 ### Supporting plan — [P04, full ARM64 support](plans/P04-arm64.md)
 
 Planned separately on 2026-12-17. Audit every locked component (A1),
 build and test them (A2), verify Grow and rootstock selection (A3),
 then verify a complete source installation (A4). No version assigned.
-The Mac demo can proceed independently.
+Phase PH05 does the part that the browser demo needs.
 
 ## How a milestone is done
 

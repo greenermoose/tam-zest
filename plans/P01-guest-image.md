@@ -1,6 +1,7 @@
 # P01 — Guest image
 
 - **Phase:** PH01
+- **Ended:** 2026-12-23. Fred chose the [browser demo](P05-browser-demo.md) instead.
 - **Status:** Deferred after 0.1.1. Fred moved the WSL trial ahead of slice 3 on 2026-12-16.
 - **Versions:** 0.1.0 and 0.1.1, ARM64 recipe scheduled in PH03 0.3.2
 
@@ -139,7 +140,7 @@ Used tty1 and a temporary serial console, without SSH. Grow checked 21
 repositories and 42 declared packages, built as the guest user and installed
 3,964 cultivar and 64 integration files from stage
 `e3a22c6b920bc0f01f85e64610b8817181597620808df3b883f7bd943dc11662`.
-The [package audit](../arch/dependencies.md) accounts for 354 packages.
+The [package audit](https://github.com/greenermoose/tam-zest/blob/dc66f48/arch/dependencies.md) accounts for 354 packages.
 
 | Guest checkpoint | Root used (bytes) | Saved since previous |
 | --- | ---: | ---: |

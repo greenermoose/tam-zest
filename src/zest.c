@@ -59,15 +59,9 @@ static int browser(void) {
   if (asprintf(&profile, "--user-data-dir=%s/chromium",
                getenv("XDG_RUNTIME_DIR")) < 0)
     return 1;
-  char *url = NULL;
-  if (getenv("ZEST_TEST_FORM") &&
-      asprintf(&url, "file://%s/form.html", getenv("ZEST_ROOT")) < 0)
-    return 1;
-  const char *name =
-      access("/usr/bin/chromium", X_OK) == 0 ? "chromium" : "chromium-browser";
-  execlp(name, name, "--ozone-platform=wayland", "--no-first-run", profile, url,
-         (char *)NULL);
-  perror("Install Chromium in Linux");
+  execlp("chromium", "chromium", "--ozone-platform=wayland", "--no-first-run",
+         profile, (char *)NULL);
+  perror("Cannot start Chromium");
   return 1;
 }
 int main(int argc, char **argv) {
@@ -80,10 +74,9 @@ int main(int argc, char **argv) {
            "Click a window to use it.\n\n"
            "Tags are workspaces. Click 2 on the top bar for an empty\n"
            "workspace, then 1 to return. Meta+2 and Meta+1 do the same\n"
-           "when your host passes the keys through.\n\n"
-           "Drag the blank top bar to move, edges to resize.\n"
+           "when your browser passes the keys through.\n\n"
            "Choose Go > Leave Tamlinux to exit.\n\n"
-           "This is a real Linux shell. Demo home is temporary.\n");
+           "This is a real Linux shell. Files are gone when the tab closes.\n");
       fflush(stdout);
       execl("/bin/bash", "bash", "--norc", (char *)NULL);
       return 1;
@@ -92,19 +85,18 @@ int main(int argc, char **argv) {
   const char *d = getenv("WAYLAND_DISPLAY"), *base = getenv("XDG_RUNTIME_DIR");
   struct stat st;
   if (geteuid() == 0) {
-    fprintf(stderr,
-            "Use a normal Linux account for the desktop and Chromium.\n");
+    fprintf(stderr, "Start the desktop as an ordinary user, not root.\n");
     return 1;
   }
+  // The private session below changes XDG_RUNTIME_DIR, so keep the full path.
   const char *display = NULL;
-  if (d && *d)
-    display = *d == '/' ? d : join(base && *base ? base : "/mnt/wslg/runtime-dir", d);
+  if (d && *d == '/')
+    display = d;
+  else if (d && *d && base && *base)
+    display = join(base, d);
   if (!display || stat(display, &st) || !S_ISSOCK(st.st_mode)) {
-    if (d && *d && strcmp(d, "wayland-0"))
-      goto missing;
-    display = "/mnt/wslg/runtime-dir/wayland-0";
-    if (stat(display, &st) || !S_ISSOCK(st.st_mode))
-      goto missing;
+    fprintf(stderr, "No Wayland display. Start the desktop with wland.\n");
+    return 1;
   }
   env("WAYLAND_DISPLAY", display);
   char *root = realpath("/proc/self/exe", NULL);
@@ -112,7 +104,7 @@ int main(int argc, char **argv) {
     return 1;
   *strrchr(root, '/') = 0;
   env("ZEST_ROOT", root);
-  env("PATH", join(root, ":/usr/bin:/bin:/snap/bin"));
+  env("PATH", join(root, ":/usr/bin:/bin"));
   env("TERMINFO", join(root, "terminfo"));
   env("TAMLINUX_BAR_LAYOUT", join(root, "layout.json"));
   env("TAMLINUX_MENU_DEFAULT", join(root, "menu.jsonc"));
@@ -175,10 +167,6 @@ int main(int argc, char **argv) {
   if (nftw(dir, discard, 32, FTW_DEPTH | FTW_PHYS | FTW_MOUNT))
     fprintf(stderr, "Left demo files in %s\n", dir);
   if (status && !stopping)
-    fprintf(stderr, "Desktop failed. Check WSLg and Mesa, then retry.\n");
+    fprintf(stderr, "The desktop failed.\n");
   return status;
-missing:
-  fprintf(stderr,
-          "No Wayland display. Open a WSL 2 shell with WSLg enabled.\n");
-  return 1;
 }

@@ -76,7 +76,7 @@ Mac window, local signing and stock ARM64 guest trial. Start slice 8.
 - Evaluate Arch Linux ARM first. Check boot, graphics, input, toolchain
   and sandboxed Chromium availability. Record the base, verification
   method, package versions, sizes and any blockers in the
-  [dependency audit](../arch/dependencies.md). Justify any alternative.
+  [dependency audit](https://github.com/greenermoose/tam-zest/blob/dc66f48/arch/dependencies.md). Justify any alternative.
 - Start from [the five demo pins](../pins.mk). Build libtam and tam-atom,
   then tam-pane, tam-last and tam-twig's tam-dock. Record failures by
   component. Include the fonts, terminfo and session services they need.
@@ -93,7 +93,7 @@ on the Mac before considering accelerated graphics.
 
 ### Implementation progress, 2026-12-17
 
-The [dependency audit](../arch/dependencies.md#arch-linux-arm-trial-2026-12-17)
+The [dependency audit](https://github.com/greenermoose/tam-zest/blob/dc66f48/arch/dependencies.md#arch-linux-arm-trial-2026-12-17)
 records the verified generic Arch Linux ARM base and initial package
 resolution. A separate manual development runner under
 `playpen/mac-arm64/` uses the existing AppKit window with a direct
@@ -195,7 +195,7 @@ one-second CPU samples on each boot were 99–100% idle. The largest observed
 VM-service RSS sample during final provisioning was 3,430,464 KiB;
 the second build's partial two-second sampling window reached 2,490,976
 KiB. Neither establishes a full-system peak or an 8 GiB Mac pass.
-See the [dependency audit](../arch/dependencies.md#automatic-arm64-guest-2026-12-18)
+See the [dependency audit](https://github.com/greenermoose/tam-zest/blob/dc66f48/arch/dependencies.md#automatic-arm64-guest-2026-12-18)
 for disk and download measurements. The download remains above the
 working target.
 

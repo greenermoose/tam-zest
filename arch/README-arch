@@ -29,7 +29,7 @@ KEEPING IT TRUE
 
 IN THIS REPOSITORY
 
-  key-criteria.md   what makes the apps easy to try, and how each point
+  key-criteria.md   what makes the demo worth trying, and how each point
                     is measured. Read it before any other file.
-  overview.md       the parts, and why a virtual machine
-  building.md       make and make install on Windows and macOS
+  overview.md       the parts, and how they connect
+  building.md       the make commands and the rules for building

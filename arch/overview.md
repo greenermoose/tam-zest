@@ -1,46 +1,35 @@
 # Overview
 
-We distribute source only. The two trials share Tamlinux sources and
-[acceptance criteria](key-criteria.md). Their display and startup paths
-differ.
+tam-zest shows the Tamlinux desktop in a web page served from the visitor's
+own computer. [The browser demo plan](../plans/P05-browser-demo.md) holds the
+decisions and measurements.
 
-## Windows
+## Parts
 
-Install Windows Subsystem for Linux before cloning. Build and run the
-desktop inside the Linux distribution. First try a nested `tam-pane`
-window on WSLg, with the dock and applications connected to that
-compositor. [P02](../plans/P02-windows-app.md) tests input, focus and
-shutdown on Windows. The desktop opened on Arch under WSLg 1.0.79.
-Fred moved and resized the window. See P02 for outstanding checks.
+- **Web server** (`src/web/serve.mjs`): a small Node program. It answers only
+  this computer, sends the isolation headers that shared memory needs, and
+  serves parts of files.
+- **Page** (`src/web/index.html`, `demo.js`): starts the kernel, shows the
+  desktop and reports problems in plain words.
+- **Kernel** (unkernel): Linux compiled to WebAssembly. It runs ARM64 programs
+  by translating them to WebAssembly. Pinned release, not our code.
+- **Window code** (wland): a Wayland compositor in the page. A small relay in
+  the guest connects tam-pane to it. Pinned release, not our code.
+- **Disk image** (`tamlinux.erofs`): a Linux distribution, Chromium and the
+  Tamlinux programs. The page fetches only the parts the guest reads.
+- **Launcher** (`src/zest.c`): runs in the guest. It gives the desktop a
+  private temporary home and cleans up after it.
 
-## Guest image
+## Building
 
-[P01](../plans/P01-guest-image.md) uses an Arch Linux virtual machine
-to check the desktop and identify its dependencies. The Mac app will
-boot a guest image built locally from pinned sources. The Windows
-trial reuses the dependency work and runs directly inside WSL.
-
-## macOS
-
-Try Apple's
-[Virtualization framework](https://developer.apple.com/documentation/virtualization)
-before QEMU. It is part of macOS and runs Linux on Intel and Apple silicon.
-Apple publishes a
-[sample that shows a Linux desktop](https://developer.apple.com/documentation/virtualization/running-gui-linux-in-a-virtual-machine-on-a-mac)
-from macOS 13. Unproved: how fast `tam-pane` feels there without 3D
-acceleration.
-
-Plan one source tree for both CPUs. Intel Mac trials can start from the
-x86_64 work in P01. Intel remains untested. Apple silicon needs an
-ARM64 image. Tamlinux supports only x86_64 today, and Arch Linux has no
-official ARM64 release; Arch Linux ARM is a separate project.
-[P03](../plans/P03-mac-app.md) starts with the five demo components.
-[P04](../plans/P04-arm64.md) tracks the complete port independently.
+`make` runs a second copy of unkernel under Node, with no browser. The
+Tamlinux programs are compiled inside that guest, so the visitor's computer
+needs no compiler. [building.md](building.md) has the rules.
 
 ## Graphics
 
-Start with software drawing, which Tamlinux already uses on one 2008 Mac. Add
-acceleration only if the desktop misses the key criteria without it.
+Mesa draws in software. The guest's graphics driver lacks a feature that
+tam-pane needs for the graphics card.
 
 ## Limits
 

@@ -1,82 +1,34 @@
-# Building on Windows and macOS
+# Building
 
-Linux prototype and initial Mac build path (awaiting hardware trial). We publish no binaries or disk images.
-
-## Before cloning
-
-On Windows, follow [Microsoft’s WSL setup](https://learn.microsoft.com/en-us/windows/wsl/install)
-first. Run `wsl.exe --install` if needed, then finish setup. Use the
-Linux shell for Git, Make, compilation, launch and removal. On macOS
-use the Mac toolchain. See [P02](../plans/P02-windows-app.md) for the
-Windows trial and [P03](../plans/P03-mac-app.md) for the Mac trial.
-
-## What each command does
+## Commands
 
 | Command | Result |
 | --- | --- |
-| `make` | Checks tools and builds the desktop inside WSL or the app and guest image on macOS. Writes only inside the checkout. |
-| `make install` | Installs for the current user and prints how to launch the demo. |
-| `make test` | Runs the automated tests that this system can run. |
-| `make uninstall` | Removes everything that `make install` added, and says what remains. |
-| `make clean` | Removes `build/`. |
+| `make` | Builds the demo from pinned sources into `build/web/site`. |
+| `make serve` | Serves it at <http://localhost:8097/>, to this computer only. |
+| `make try` | Downloads a ready-made build, checks it and serves it. |
+| `make check` | Tests the demo in a private headless Chromium. |
+| `make pack` | Makes the file that `make try` downloads. |
+| `make clean` | Removes `build/`, with all downloads. |
+
+There is no `make install`, because the demo installs nothing.
 
 ## Rules
 
-- Detect the system and processor. Check the display at launch.
-- Install under the Linux user's home directory in WSL or
-  `~/Applications` on macOS. Respect `PREFIX`. Require no administrator
-  rights for `make install`.
-- Keep a list of installed files. Leave WSL, its distribution and the
-  user's other files untouched on removal.
-- Say before a large download how big it is. Resume it if interrupted.
-- Need no developer account or signing certificate. An app built on the
-  computer that runs it should avoid the warnings shown for downloaded ones;
-  confirm that in the trials.
+- Write only inside the checkout. Need no administrator rights.
+- Pin everything that is downloaded, by commit or by checksum.
+- Name a missing tool before starting. Keep finished work, so that a second
+  `make` after a failure carries on.
+- The repository holds source only. The one exception is the ready-made
+  build for `make try`: Fred allowed a hosted disk image on 2026-12-23, and on
+  2026-12-24 said that this covers the WebAssembly files too. Publish the exact
+  sources and build steps beside it.
 
-## Building the guest image for macOS
+## Source code
 
-The 0.3.2 recipe starts a VM with the verified Arch Linux ARM base on
-Apple silicon. Use the official Arch image for x86_64 trials. The recipe fetches
-pinned public Tamlinux sources and distro packages inside the VM,
-builds the desktop, removes what the demo does not need, and
-saves a compact image. Nothing in it comes from us ready-made.
-
-The optional slice 7 path accepts an ARM64 live ISO via
-`make IMAGE=<file> IMAGE_SHA256=<verified digest>`; subsequent development
-installations use `make ISO=1 install` (and `make ISO=1 test`). The app uses
-Apple frameworks and is signed ad hoc.
-
-The first two [Mac milestones](../plans/P03-mac-app.md) allow a stock
-or manually prepared guest while the automatic build is pending.
-
-## Build tools
-
-After WSL setup on Windows, both platforms need Git, Make and a C compiler.
-Everything that runs on their computer is therefore written in C,
-with Objective-C allowed for Apple's frameworks, and uses only what comes with
-the build chain and the system. Build helpers are C programs too: do not
-assume Lua, Python or a Unix shell beyond what Make itself needs.
-
-- **macOS:** Apple's Xcode command line tools supply Git, Make and the
-  compiler in one install. The Virtualization framework is part of macOS.
-  Check that an app signed locally, without an account, may use it.
-- **WSL:** the prototype targets Arch Linux. Fred approved a one-time
-  package setup on 2026-12-16. See [the package list](packages).
-  Keep simplifying setup toward the minimal toolchain goal.
-
-## Portable source
-
-Fred, 2026-12-16: "We will use GitLab to distribute our source code, which should be well
-written so it can be compiled and run on a wide variety of hardware hosts and
-software rootstocks."
-
-- Write standard C17, following the shared
+- Programs for the guest are C17, following the shared
   [C coding standard](https://github.com/greenermoose/tam-idol/blob/dev/arch/c-coding-standard.md).
-  Build without warnings on both GCC and Clang.
-- Keep code for one system, such as WSL or macOS, behind a small interface
-  in its own files. Everything else is shared.
-- Assume nothing about the processor: support x86_64 and ARM64, and take sizes
-  and byte order from the language, not from one machine.
-- Keep what is specific to Arch in one part of the image recipe, so another
-  rootstock can replace it. Arch comes first.
-- Claim support only for systems where the demo has been built and run.
+- The page, its server and the build driver are JavaScript, because the
+  browser and unkernel need it. Node is the only extra runtime on the
+  visitor's computer.
+- Claim support only for systems where the demo has been built or run.

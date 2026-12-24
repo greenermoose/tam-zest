@@ -23,10 +23,5 @@ WHAT GOES HERE
 
 IN THIS REPOSITORY
 
-  Run make test BROWSER_TEST=1 from the project root for a private
-  headless trial. For an interactive session run make install and use
-  the printed launcher from a Wayland desktop or WSLg. Close the outer
-  window to quit. See README for the tour and removal.
-
-  Run make web and make web-serve for the desktop in a browser tab. See
-  src/web/README.md.
+  Run make and make serve, then open http://localhost:8097/ and play with
+  the desktop. README has a short tour.

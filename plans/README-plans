@@ -38,13 +38,13 @@ KEEPING PLANS CURRENT
 
 IN THIS REPOSITORY
 
-  PH01 / P01-guest-image.md   Tamlinux in a small virtual machine
-  PH02 / P02-windows-app.md   Tamlinux inside WSL for Tamlinux 0.8.6
-  PH03 / P03-mac-app.md       The Mac app, after Windows
+  PH01 / P01-guest-image.md   Tamlinux in a small virtual machine (ended)
+  PH02 / P02-windows-app.md   Tamlinux inside WSL (ended)
+  PH03 / P03-mac-app.md       The Mac app (ended)
+  PH04, PH05 / P05-browser-demo.md
+                              Tamlinux in a browser tab
 
-  PH04 / P05-browser-demo.md  Tamlinux in a browser tab
-
-  P04-arm64.md         Full ARM64 support, independent of PH03
+  P04-arm64.md         Full ARM64 support
 
   Work slices are numbered once across the phase plans.
   P04 uses A1 through A4 for its separate milestones.

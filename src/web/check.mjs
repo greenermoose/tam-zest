@@ -79,6 +79,11 @@ try {
       if (demo.commits !== n) { n = demo.commits; first ||= now; last = now; }
       if ((first && now - last > 700) || now - t0 > (window.limit ?? 8000)) { clearInterval(t); done({ first: Math.round(first - t0), last: Math.round(last - t0), frames: n - c0 }); } }, 4); })`);
   };
+  // Ask the demo's compositor: tam-pane msg WHAT, with the desktop's own environment.
+  const msg = (what) => js(`(async () => {
+    const p = await demo.vm.spawn("sh", ["-c", 'export $(tr "\\\\0" "\\\\n" < /proc/$(pgrep -x tam-dock | head -n 1)/environ | grep -E "^(TAM_PANE_SOCKET|XDG_RUNTIME_DIR|WAYLAND_DISPLAY)="); /opt/tam-zest/tam-pane msg ${what}'], { pty: false });
+    return new Response(p.stdout).text();
+  })()`);
   await send("Page.navigate", { url: `http://localhost:${port}/${query}` });
   let shown = false;
   for (let i = 0; i < (process.env.CHECK_MBIT ? 120 : 44) && !shown; i++) {
@@ -103,6 +108,13 @@ try {
     need(key.frames > 0, "a key drew nothing");
     console.log("rest of 'ls /' and Enter:", JSON.stringify(await settle(() => type("s /\n"))));
     await shot("2-typed");
+    // The tag buttons in the top bar, at the usual window size.
+    for (const [tag, x] of [[2, 1030], [1, 998]]) {
+      await settle(() => click(x, 14));
+      if (tag === 2) await shot("3-tag2");
+      const tags = await msg("tags");
+      need(new RegExp(`\\bview=${tag}\\b`).test(tags), `tag ${tag} was not selected: ${tags.trim()}`);
+    }
     for (const step of (process.env.CHECK_CLICKS ?? "").split(";").filter(Boolean)) {
       const [name, x, y, text] = step.split(",");
       console.log(`click ${name}:`, JSON.stringify(await settle(() => click(Number(x), Number(y)))));
@@ -113,10 +125,7 @@ try {
       const places = process.env.CHECK_CHROMIUM;
       const go = (places === "1" ? "209,140,300,460" : places).split(",").map(Number);
       await settle(() => click(32, 14));
-      const t0 = Date.now(), title = (t) => js(`(async () => {
-        const p = await demo.vm.spawn("sh", ["-c", 'export $(tr "\\\\0" "\\\\n" < /proc/$(pgrep -x tam-dock | head -n 1)/environ | grep -E "^(TAM_PANE_SOCKET|XDG_RUNTIME_DIR|WAYLAND_DISPLAY)="); /opt/tam-zest/tam-pane msg windows'], { pty: false });
-        return (await new Response(p.stdout).text()).includes("title=${t}");
-      })()`);
+      const t0 = Date.now(), title = async (t) => (await msg("windows")).includes(`title=${t}`);
       await click(go[0], go[1]);
       for (const t of ["Welcome to Tamlinux", "Typed 5"]) {
         while (!(await title(t)) && Date.now() - t0 < 30000) await sleep(100);

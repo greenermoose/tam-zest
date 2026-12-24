@@ -1,228 +1,105 @@
 TAM-ZEST - GET A ZEST FOR TAMLINUX
 
-Try the Bear Swamp desktop in a window. This prototype builds the actual
-Tamlinux compositor, dock and terminal from source. The desktop ran on
-Arch Linux under WSL 2 with WSLg. Testing covered an existing WSL
-installation. First-time setup by a newcomer remains unverified.
+Try the Tamlinux desktop in a web browser, from a web server on your own
+computer. You need no virtual machine and no Windows Subsystem for Linux,
+and nothing is installed on your computer.
 
 Follows the tam-idol 1.8.1 standard.
 
 
-BROWSER DEMO
+START
 
-To see the desktop in a browser tab on Linux, run make web and then
-make web-serve. The first build takes about 15 minutes. See
-src/web/README.md.
-
-This is the way forward. The WSL and Mac app sections below describe
-earlier trials that we no longer develop.
-
-
-WINDOWS SETUP
-
-In PowerShell, check installed distributions with
-
-    wsl.exe --list --verbose
-
-Reuse Arch Linux if it shows version 2. For a new installation only,
-read https://learn.microsoft.com/windows/wsl/install first. Enabling WSL
-requires administrator approval and may require a restart. The plain
-install command normally selects Ubuntu. To select Arch instead, use
-
-    wsl.exe --install archlinux
-
-If Windows asks for a restart, restart and reopen PowerShell. Check
-the distribution list again. If Arch is listed, reopen it with
-
-    wsl.exe -d archlinux
-
-Use the actual distribution name shown by the list in place of
-archlinux in these commands. Complete any first-run account prompts.
-If Arch opens a root shell without asking for an account, follow the
-account setup below. In Arch, use whoami and echo "$HOME" to check the
-current account and its home. Never run the desktop as root.
-
-
-ARCH LINUX SETUP
-
-If Arch opened as root and you have no ordinary account yet, create
-one. This example uses zest. If you already have an ordinary account,
-use its name and skip useradd. If Git is missing, install it as root.
-Review each pacman transaction before accepting it. On an existing
-distribution, pacman -Syu updates the system as well as installing
-packages. Review the proposed changes before proceeding.
-
-    useradd -m zest
-    pacman -Syu --needed git
-    su - zest
-
-As your ordinary user, clone into your Linux home, outside /mnt/c.
-Use a path without spaces. If you already have Git and an ordinary
-account, start here.
-
-    cd ~
     git clone -b dev https://github.com/greenermoose/tam-zest.git
-
-Alternatively, unpack the source archive into ~/tam-zest. Then run
-
-    cd ~/tam-zest
-    cat arch/packages
-
-For the one-time package setup, note the absolute checkout path from
-pwd. Return to the root shell with exit if you used su above. Otherwise
-open a separate root shell from PowerShell with
-
-    wsl.exe -d archlinux -u root
-
-Review the list and download size. This updates Arch and installs
-the compiler, libraries, fonts and Chromium. Replace the example path
-below with the actual checkout path you noted.
-
-    pacman -Syu --needed - < /home/zest/tam-zest/arch/packages
-
-Close the separate root shell with exit, or use su - zest to return to
-your ordinary account. Verify whoami and echo "$HOME" before building.
-
-
-BUILD AND START
-
-As your ordinary user, inside the source directory, run
-
-    cd ~/tam-zest
-    make -j4
-    make install
-    ~/.local/bin/tam-zest
-
-Git downloads five exact source revisions over HTTPS. Retry make after
-an interruption. For damaged sources use make clean and rebuild.
-The build checks the compiler (gcc), Git (git), Make (make), cmp and diff
-(diffutils), pkg-config (pkgconf), tic (ncurses), wayland-scanner (wayland),
-graphics libraries
-(mesa, libglvnd, libinput), D-Bus (dbus), GIO (glib2), image support
-(gdk-pixbuf2), fonts (ttf-dejavu) and Chromium (chromium) before fetching
-sources. If a prerequisite is missing, follow the printed pacman command
-in the Arch root shell, then return to your ordinary account and retry.
-If the display is missing, check WSL version 2, WSLg and WAYLAND_DISPLAY
-in a fresh Arch shell. Do not run a separate display server.
-
-The launcher tries /mnt/wslg/runtime-dir/wayland-0 if the default
-display is missing after switching users. Drag an empty part of the
-top bar between Go and the clock to move. Drag the outer six pixels
-of an edge or corner to resize. The host decides whether to honor
-these requests. Both gestures worked on Arch under WSLg 1.0.79.
-On a quick relaunch, WSLg can take a few seconds to respond. The demo
-retries a slow connection failure once before opening a window.
-
-Click Go to open Chromium or another terminal. Click either window
-to use it. Chromium opens a new tab. Visit a page with a text field,
-such as your preferred search engine, type a few words in the field,
-then click the terminal and type there. Return to Chromium and continue
-typing to check focus.
-
-The numbers at the top right are tags (workspaces). Click 2 for a
-second workspace. Open a terminal there, then click 1 to return to
-your first workspace. The brackets mark the current tag.
-
-Meta is the Windows key on most PC keyboards. Meta+1 through Meta+9
-select tags, Meta+Enter opens a terminal and Meta+B opens Chromium.
-Meta+J cycles through windows. Windows may keep some shortcuts for
-itself. You can use the numbered buttons and Go menu with the mouse.
-Try the tag buttons and Meta shortcuts separately; note which work on
-your Windows setup. Close the outer window and reopen the demo immediately
-to check whether it starts again.
-
-Choose Go > Leave Tamlinux, close the outer window or press
-Meta+Shift+E to exit. The demo uses a temporary home and browser
-profile. Both are deleted on exit. This is a real shell with your account's
-access to files. Save work you want to keep outside the demo home.
-
-
-REMOVAL AND CHECKS
-
-Close the demo before removal. In the same checkout run
-
-    make uninstall
-    make clean
-
-The first command checks the installed manifest and removes the private
-programs and launcher. The second removes build/ in this checkout.
-Use the same absolute PREFIX for install and uninstall if overriding
-~/.local. If uninstall reports a missing or damaged manifest or changed
-installed file, it preserves the installation and launcher. Restore the
-original files and manifest from a backup of that installation and retry.
-Unrelated files in the private directory are reported and kept. WSL,
-Arch, distro packages, the pacman package cache and the source checkout
-remain. Check that the launcher and private program directory are gone
-after successful removal.
-
-make test uses a private headless Wayland display. Add BROWSER_TEST=1
-to exercise Chromium with its sandbox enabled. With grim installed,
-screenshots go in build/. See plans/P02-windows-app.md for the laptop
-trial and work/WHATNOW for the handoff.
-
-
-MACOS DEVELOPMENT TRIAL
-
-The Mac trial targets Apple silicon. Current Command Line Tools are
-required (xcode-select --install).
-Check xcrun --show-sdk-version; the SDK must be at least 13.
-Local app signing and launch passed without a developer signing account.
-
-From the source checkout, run:
-
+    cd tam-zest
     make
-    make install
+    make serve
 
-The build downloads the verified Arch Linux ARM base (829 MB), installs
-signed distro packages and compiles the pinned desktop sources in a 4 GiB
-virtual machine. The initial package transaction exceeds 775 MiB; allow
-space and time for both downloads. Interrupted downloads resume on retry.
-Completed guest build steps are kept in build/.
+Then open http://localhost:8097/ in Chrome or Edge 137, Firefox 153,
+Safari 27, or a later version. The server answers only your own computer.
 
-Open Tam Zest.app in ~/Applications (or your absolute PREFIX directory).
-The window opens immediately with a startup indicator while the guest
-boots (about 10–15 seconds). The guest image is stored alongside the app
-in a hidden .tam-zest-guest directory so macOS launches the app without
-re-hashing the disk image, and make uninstall removes both.
-The guest signs in automatically and opens the desktop and tour. It uses
-software rendering, four virtual CPUs, 4 GiB RAM and NAT networking. Each
-start uses a disposable writable copy of the guest. Save nothing you
-need to keep inside the trial.
-
-Choose Go > Leave Tamlinux, close the window or use Command+Q, then
-reopen it to repeat the trial.
-Run make test for installation, guest boot, browser typing, workspace
-switching, sandbox verification and removal checks. Quit the app before
-running make uninstall or make clean.
-
-Tested on: Apple Silicon MacBook Pro (MacBookPro17,1, Apple M1, 8-core,
-16 GB RAM, macOS 27.2.1 build 26B131, Command Line Tools SDK 27.3, Apple
-clang 21.0.0). Fred accepted the M1 trial for Tamlinux 0.8.7 (0.3.4).
-Carried to Tamlinux 0.8.11: an independent external newcomer trial,
-download size (1.70 GB measured vs. 1.5 GB target), 8 GB Apple Silicon
-and Intel Macs (untested), and a 50 Mbit/s bandwidth check. The base
-digest comes from the signed August 2026 generic ARM64 archive; if
-upstream replaces that archive, a newly verified pin is required.
+The first build takes about 15 minutes and needs about 4 GB of disk space.
+It has been run only on Linux so far. src/web/README.md lists what it
+needs.
 
 
-STOCK MAC ISO DEVELOPMENT TRIAL (OPTIONAL)
+SAVE TIME WITH A READY-MADE BUILD
 
-To repeat slice 7, obtain the official Fedora Workstation aarch64 live ISO
-from https://fedoraproject.org/workstation/download/ and verify its
-signed checksum using Fedora's instructions. The ISO is about 2.8 GiB.
-Use the verified SHA-256 digest and absolute ISO path:
+    make try
 
-    make IMAGE="/absolute/path/to/live.iso" IMAGE_SHA256="<verified digest>"
-    make ISO=1 install
+This downloads a build that we made, checks it and serves it, so you
+compile nothing. None is published yet, so for now the command says so and
+stops. We plan to publish the first one in Tamlinux 0.10.
 
-The app and its private copy of the live image are built in build/.
-Rebuilding with ISO=1 reuses that copy. Open Tam Zest.app in
-~/Applications (or your absolute PREFIX directory). Choose the live
-desktop inside the guest. This trial uses 4 GiB of RAM, four CPUs and
-a read-only virtual ISO. Guest changes disappear when it closes.
-No host directories or network devices are attached.
 
-Close the window or use Command+Q, then reopen it to repeat the trial.
-Run make ISO=1 test to check signing and temporary-prefix installation and
-removal. Quit the app before running make uninstall or make clean.
-The original ISO and other applications are preserved.
+HOW IT WORKS
+
+The page starts a real Linux kernel. The unkernel project
+(https://github.com/pithings/unkernel) compiles Linux to WebAssembly (WASM),
+the kind of program that browsers can run. The kernel reads a disk image
+from the web server, fetching only the parts it needs.
+
+The programs in the image, Tamlinux included, are ordinary Linux programs
+for ARM64 processors. They are not WASM. unkernel translates them as they
+run, on any kind of computer.
+
+The desktop is the real one: the tam-pane compositor, the tam-dock bar and
+menu, the tam-last terminal and Chromium. The wland project
+(https://github.com/pithings/wland) draws it in the page.
+
+
+SOURCE AND BINARIES
+
+This repository holds source code only. There are two ways to a working
+demo:
+
+    make        compiles the Tamlinux programs from the sources that
+                pins.mk names, inside a Linux guest that unkernel runs. It
+                downloads the kernel and wland as their projects released
+                them, and the other programs as distribution packages.
+    make try    downloads everything already built, as one file.
+
+The ready-made file will be in the Generic Package Registry of this
+project on GitLab. It holds
+
+    the Linux kernel and the window code, as WASM
+    the disk image, with the Tamlinux programs for ARM64
+    the web page
+    the licenses, and SOURCES.txt, which names every source
+
+The repository names each file's SHA-256 checksum. make try refuses a file
+that does not match.
+
+
+USING THE DEMO
+
+Click Go to open Chromium or another terminal. The numbers at the top right
+are tags (workspaces). Click 2 for an empty one, then 1 to return. Meta+1
+and Meta+2 do the same if your browser passes them on. Meta is the Windows
+key on most PC keyboards and Command on a Mac.
+
+Choose Go > Leave Tamlinux to stop. The demo has no network, and everything
+in it is gone when you close the tab.
+
+
+REMOVAL
+
+Close the tab, press Ctrl+C where the server runs, and delete this folder.
+To delete only the build and its downloads, run make clean.
+
+
+CHECKS
+
+make check opens the page in a private headless Chromium and tests the
+desktop, typing, tags and Chromium's sandbox. src/web/README.md has the
+details.
+
+
+OLDER VERSIONS
+
+Versions before 0.4.4 also ran inside WSL on Windows and in a virtual
+machine on macOS. We no longer develop those. Commit dc66f48 is the last
+one with their code. If you installed one, remove it with
+
+    git checkout dc66f48
+    make uninstall
+    git checkout dev

@@ -1,6 +1,6 @@
 # Tamlinux in a browser tab
 
-`make web` builds a web page that runs the Tamlinux desktop. The page starts
+`make` builds a web page that runs the Tamlinux desktop. The page starts
 a real Linux kernel compiled to WebAssembly by
 [unkernel](https://github.com/pithings/unkernel), and shows the desktop's
 window with [wland](https://github.com/pithings/wland). Nothing is
@@ -17,21 +17,21 @@ build runs inside unkernel's own ARM64 Debian guest.
 
 From the top of the repository:
 
-    make web
-    make web-serve
+    make
+    make serve
 
 Then open <http://localhost:8097/>. The server answers only this computer.
-`make web` leaves everything the page needs in `build/web/site`. `make
-clean` removes it, with all downloads.
+`make` leaves everything the page needs in `build/web/site`. `make clean`
+removes it, with all downloads.
 
-If port 8097 is in use, add another: `make web-serve PORT=8098`.
+If port 8097 is in use, add another: `make serve PORT=8098`.
 
 Add `?cpus=1` to the address to use one processor, or `?mem=1536` for more
 memory.
 
 ## Try it without building
 
-    make web-try
+    make try
 
 This downloads a ready-made demo of about 350 MB, checks it against the
 checksum in `src/web/pins.mk` and serves it at <http://localhost:8097/>. The
@@ -39,21 +39,21 @@ next run skips the download. It needs only make, curl, tar, sha256sum and
 Node. No ready-made demo has been published yet, so for now the command says
 so and stops.
 
-To make that file, commit everything, run `make web`, `make web-check` and
-`make web-pack`, then publish `build/web/tamlinux-web.tar`. Put its address
+To make that file, commit everything, run `make`, `make check` and
+`make pack`, then publish `build/web/tamlinux-web.tar`. Put its address
 and checksum in `src/web/pins.mk`. Give each new file a new address, because
 older clones expect the old checksum. `SOURCES.txt` in the file names the
 sources.
 
 ## Check
 
-    make web-check
+    make check
 
 This opens the page in a private headless Chromium and fails unless the
-desktop appears, typing works, and Chromium opens in the demo with its page
+desktop appears, typing and the tag buttons work, and Chromium opens in the demo with its page
 processes sandboxed. It also serves the page at 50 megabits a second and
-fails if the desktop takes over 60 seconds or 150 MB. It tests `make web-try`
-with a small stand-in file. Pictures go to `build/web/shots`. More settings are at the top of `check.mjs`.
+fails if the desktop takes over 60 seconds or 150 MB. It tests `make try` with
+a small stand-in file. Pictures go to `build/web/shots`. More settings are at the top of `check.mjs`.
 
 ## How it is built
 

@@ -1,65 +1,38 @@
 WHATNOW
 
-Updated: 2026-12-23, with W23
+What tam-zest is doing now and what comes next. Read this first; revise it
+at the end of every session (work/README-work).
+
+Updated: 2026-12-24, with W24
 
 STATE
 
-  On 2026-12-23 Fred ended the WSL and Mac app routes. People git clone
-  tam-zest and run the browser demo from a local web server (P05). The
-  notes on P02 and P03 below are history. Their code is still here.
-
-  0.4.3 on dev. make web builds the desktop and Chromium for a browser tab
-  (W19, W20). make web-try runs a ready-made build (W21). None is published. See src/web/README.md. P05 has the plan and measurements.
-
-  0.3.5: The Windows retest is complete. Meta+number failed
-  under WSLg. Clickable tags worked on Windows. See P02.
-  W9 passed the stock Mac window trial. W10 booted verified Arch Linux
-  ARM and built all five demo pins on M1. The opt-in playpen software
-  EGL patch enabled native KMS. Fred verified the desktop, Chromium,
-  clickable tags and Meta+1/2. The manual trial remains available to retry.
-  W11 automated the guest build and passed three independent M1 builds.
-  Two launches of each trimmed image passed the installed-app browser,
-  tag and sandbox checks. The final test took 7m 20s. The guest uses
-  3.56 GB on its filesystem after trimming. Downloads were 1.70 GB,
-  above the working target. See P03 and the dependency audit.
-  W12 completed Fred's fresh-clone interactive trial. The guest shutdown
-  fix passed both automated and interactive tests. Fred confirmed all
-  interactions and no prompts. Uninstall and cleanup passed. First
-  launch was slow with a bouncing icon. See P03 for measurements and
-  all twelve criteria, including the size and untested hardware misses.
-  P04 tracks full ARM64 support independently of the demo.
-  W13 brought tam-zest up to the tam-idol 1.8.1 standard (README
-  declaration, playpen/README-playpen, tools/make-timer.lua, and
-  Makefile TIMING wiring).
-  W14 recorded exact tested Mac specs (MacBookPro17,1, Apple M1 16 GB,
-  macOS 27.2.1, SDK 27.3) and fixed three walkthrough friction issues:
-  ANSI escape stripping on guest serial stdout (src/mac/ansi.h +
-  tests/ansi.c), out-of-bundle .tam-zest-guest layout (shrinking
-  Tam Zest.app to 92 KB) plus immediate startup window in main.m, and
-  masking serial-getty@hvc0.service during unattended make runs. Fred
-  confirmed make, make install, and opening Tam Zest.app run much
-  faster.
-  W15 closed P03 slice 11 at 0.3.4 on 2026-12-19 for Tamlinux 0.8.7
-  based on Fred's M1 trials (W12 + W14), carrying four items to
-  Tamlinux 0.8.11: independent external newcomer trial, download size
-  (1.70 GB vs 1.5 GB target), 8 GB / Intel Mac breadth, and 50 Mbit/s
-  bandwidth check.
-  W16 makes build timing optional, identifies missing tools and packages
-  before source downloads, validates removal before unlinking the
-  launcher, and clarifies Windows setup, trial and removal instructions.
+  0.4.4 on dev. tam-zest is the browser demo only. make builds the desktop
+  and Chromium for a browser tab, make serve shows it and make check tests
+  it. make try runs a ready-made build (W21), but none is published.
+  The WSL and Mac app code is gone (W24). dc66f48 is the last commit that
+  has it. P01, P02 and P03 are history.
 
 NEXT
 
-  0. 0.4.3: try Edge on the Windows laptop (P05). Safari, Chrome and
-     Firefox work (W22, W23). This is a side track. It does not hold up
-     Tamlinux 0.8.11.
-  1. Make git clone and make work on macOS, and on Windows without WSL
-     (P05 open points).
-  2. In Tamlinux 0.10: set up GitLab and publish the make web-try file.
+  P05 has the versions, and what each one must pass.
+
+  1. 0.4.5: build the disk image on unkernel's Alpine image instead of
+     Debian. Fred decided this. If the desktop or Chromium's sandbox fails
+     on Alpine, stop and ask him.
+  2. 0.4.6: start with the kernel's text console. tam-desktop starts the
+     desktop from there.
+  3. 0.4.7: a small C web server, so that make try needs no Node. Try it
+     on the M1 and on Windows, and Edge on the Windows laptop.
+  4. 0.5.0 and 0.5.1: the rest of Tamlinux. The Lua commands need
+     tam-moon's ffi module on ARM64.
+
+  This is a side track. It does not hold up Tamlinux 0.8.11.
 
 WAITING FOR FRED
 
-  Whether to remove the WSL and Mac app code and their README sections.
+  Nothing now. In Tamlinux 0.10 he publishes the ready-made build on
+  GitLab.
 
 REACHING THE M1
 
@@ -70,7 +43,8 @@ REACHING THE M1
 
 WATCH OUT
 
-  Preserve the Windows install and Chromium sandbox. Use private test
-  displays. Never restart the host desktop. Leave product pins and
-  stages alone. Publish no images or apps without Fred's word. The separate manual Mac trial
-  can be reopened for development; see playpen/mac-arm64/README.md.
+  - Keep Chromium's page processes sandboxed. make check fails otherwise.
+  - Publish no files without Fred's word.
+  - The Windows laptop and the M1 may still have the old trials installed.
+    README says how to remove them. Leave that to Fred.
+  - Never restart the host desktop. Tests use a private headless browser.
