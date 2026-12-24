@@ -16,6 +16,8 @@ GUIDANCE
   already provides and not Debian."
   Fred (excerpt): "hold demo's GitLab work until 0.10", "Step 5 includes
   the ARM64 ffi port in tam-moon". Then: "Start the plan".
+  Fred (excerpt): "Plan to include a small C program of our own as the web
+  server to avoid the need to run node."
 
 DONE
 
