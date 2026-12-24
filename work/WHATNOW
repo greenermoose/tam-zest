@@ -3,15 +3,17 @@ WHATNOW
 What tam-zest is doing now and what comes next. Read this first; revise it
 at the end of every session (work/README-work).
 
-Updated: 2026-12-24, with W27
+Updated: 2026-12-24, with W28
 
 STATE
 
-  0.4.7 on dev. tam-zest is the browser demo only. It starts with the
+  0.4.8 on dev. tam-zest is the browser demo only. It starts with the
   kernel's text console, and tam-desktop starts the desktop there (W26).
   make builds it, make serve shows it and make check tests it.
   make try runs a ready-made build (W21), but none is published. The web
   server is a C program (src/web/serve.c), so make try needs no Node (W27).
+  make, make check and make try pass on Linux and on the M1 with Apple's
+  own make 3.81 (W28). Windows is not tried.
   The disk image is Alpine Linux 3.24 (W25), with the component versions
   that Tamlinux itself runs.
   The WSL and Mac app code is gone (W24). dc66f48 is the last commit that
@@ -21,8 +23,8 @@ NEXT
 
   P05 has the versions, and what each one must pass.
 
-  1. Try 0.4.7 on the M1, and the web server and Edge on the Windows
-     laptop. README then needs the Windows command for a C compiler.
+  1. Try the web server and Edge on the Windows laptop. README then needs
+     the Windows command for a C compiler.
   2. 0.5.0 and 0.5.1: the rest of Tamlinux. The Lua commands need
      tam-moon's ffi module on ARM64.
 
@@ -42,6 +44,10 @@ REACHING THE M1
 
 WATCH OUT
 
+  - Use only what make 3.81 knows in our make files. Later features fail
+    on macOS. tam-bud's Makefile also has "private" (0.5.0).
+  - Read large output from the guest in pieces under 64 kB (W28).
+  - The M1 sleeps when idle. Run long commands there under caffeinate -i.
   - Keep Chromium's page processes sandboxed. make check fails otherwise.
   - Publish no files without Fred's word.
   - The Windows laptop and the M1 may still have the old trials installed.

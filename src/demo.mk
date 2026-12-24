@@ -5,17 +5,22 @@ export ZEST := $(CURDIR)
 export SYSROOT
 export LIBTAM_PREFIX := $(CURDIR)/build/stage
 export ATOM_PREFIX := $(LIBTAM_PREFIX)
-export PKG_CONFIG := $(CURDIR)/src/cross/pkg-config
+export ZEST_PKG_CONFIG := $(shell command -v pkg-config 2>/dev/null)
+export PKG_CONFIG := $(CURDIR)/src/cross/bin/pkg-config
+export PATH := $(CURDIR)/src/cross/bin:$(PATH)
 cross := $(CURDIR)/src/cross/cc
 # -w: the components have their own checks for warnings.
 part = $(MAKE) -s -C build/src/$(1) CC="$(cross) -w" MAKE_TIMER="$(CURDIR)/src/cross/timer"
+# macOS has make 3.81, which does not know "private". tam-pane uses it to keep
+# a setting from other files, and the files built here do not need that.
+old_make := sed 's/: private /: /'
 flags := -O2 -g -I$(CURDIR)/src/compat
 
 .PHONY: all
 all:
 	+$(call part,libtam) PREFIX=$(LIBTAM_PREFIX) install-core install-dbus install-wire install-keymap install-kms install-tam-session
 	+$(call part,tam-atom) PREFIX=$(ATOM_PREFIX) install
-	+$(call part,tam-pane) CFLAGS="$(flags)" build/tam-pane
+	+$(old_make) build/src/tam-pane/Makefile | $(call part,tam-pane) -f - CFLAGS="$(flags)" build/tam-pane
 	+$(call part,tam-last) all
 	+$(call part,tam-clam) build/tam-clam
 	rm -f build/src/tam-twig/build/tam-dock # its Makefile does not know menu.c
@@ -25,4 +30,5 @@ all:
 	mkdir -p "$(DEST)/terminfo/t"
 	install -m755 build/tam-zest build/src/tam-pane/build/tam-pane build/src/tam-twig/build/tam-dock build/src/tam-last/build/tam-last build/src/tam-clam/build/tam-clam "$(DEST)"
 	install -m644 src/init.lua src/layout.json src/menu.jsonc "$(DEST)"
-	install -m644 build/src/tam-last/build/terminfo/t/tam-last* "$(DEST)/terminfo/t"
+# tic names this folder t on Linux and 74 on macOS.
+	install -m644 build/src/tam-last/build/terminfo/*/tam-last* "$(DEST)/terminfo/t"

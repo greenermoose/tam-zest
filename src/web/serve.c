@@ -18,6 +18,7 @@
 #include <direct.h>
 #else
 #define _POSIX_C_SOURCE 200809L
+#define _DARWIN_C_SOURCE /* macOS hides INADDR_LOOPBACK without it */
 #define _FILE_OFFSET_BITS 64
 #include <arpa/inet.h>
 #include <errno.h>

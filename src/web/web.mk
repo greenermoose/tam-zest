@@ -18,15 +18,24 @@ _build: need
 	@$(RUN_STAGE) "Write the disk image" $(MAKE) --no-print-directory $(site)/tamlinux.erofs
 	@echo "Ready in $(site). Try it with: make serve"
 
+# Apple's ar cannot index Linux object files. Homebrew's lld brings llvm-ar,
+# in a folder outside PATH.
+ifeq ($(shell uname -s),Darwin)
+export AR := $(shell PATH="$$PATH:/opt/homebrew/opt/llvm/bin:/usr/local/opt/llvm/bin"; command -v llvm-ar 2>/dev/null)
+endif
+
 need:
-	@for t in git curl tar sha256sum clang ld.lld $(LUA) pkg-config wayland-scanner tic node chromium; do command -v "$$t" >/dev/null || { echo "Missing $$t (see README)." >&2; exit 1; }; done
+	@test -n "$(AR)" || { echo 'Missing llvm-ar (see README).' >&2; exit 1; }
+	@for t in git curl tar sha256sum clang ld.lld $(LUA) pkg-config tic node; do command -v "$$t" >/dev/null || { echo "Missing $$t (see README)." >&2; exit 1; }; done
 	@node -e 'process.exit(parseInt(process.versions.node) < 24 ? 1 : 0)' || { echo 'Node 24.20 or later is required.' >&2; exit 1; }
+	@node src/web/browser.mjs >/dev/null
 
 $(web)/dl/unkernel.tgz: url = $(unkernel)/unkernel.tgz
 $(web)/dl/alpine.erofs: url = $(unkernel)/alpine.erofs
 $(web)/dl/wlandr.tar.gz: url = $(wlandr)
 $(web)/dl/wland.tgz: url = $(wland)
 $(web)/dl/erofs-utils.tar.gz: url = $(erofs_utils)
+$(web)/dl/wayland.tar.xz: url = $(wayland)
 $(web)/dl/xterm.tgz: url = $(xterm)
 $(web)/dl/addon-fit.tgz: url = $(addon_fit)
 .PRECIOUS: $(web)/dl/%
@@ -81,7 +90,19 @@ $(web)/sysroot.stamp: src/web/build.lock $(web)/apk.stamp
 	@test -e $(web)/sysroot/usr/lib/libc.so && test -z "$$(find $(web)/sysroot/usr/lib -maxdepth 1 -name '*.so' -type l ! -exec test -e {} \; -print | tee /dev/stderr)" || { echo 'Libraries are missing. Run make lock.'; exit 1; }
 	touch $@
 
-$(web)/demo.stamp: pins.mk src/demo.mk $(wildcard src/*.c src/*.lua src/*.json* src/cross/* src/compat/*/*) $(web)/sysroot.stamp
+# Homebrew has no wayland-scanner for macOS. Compile it where there is none.
+ifeq ($(shell command -v wayland-scanner 2>/dev/null),)
+export WAYLAND_SCANNER := $(CURDIR)/$(web)/tools/wayland-scanner
+$(web)/demo.stamp: | $(WAYLAND_SCANNER)
+endif
+$(CURDIR)/$(web)/tools/wayland-scanner: $(web)/dl/wayland.tar.xz
+	rm -rf $(web)/wayland
+	mkdir -p $(web)/wayland $(@D)
+	tar -xJf $< -C $(web)/wayland --strip-components=1
+	cd $(web)/wayland && : > config.h && sed 's/@WAYLAND_VERSION[A-Z_]*@/0/' src/wayland-version.h.in > src/wayland-version.h && \
+	  cc -O2 -w -I. -Isrc -o $@ src/scanner.c src/wayland-util.c -lexpat
+
+$(web)/demo.stamp: pins.mk src/demo.mk $(wildcard src/*.c src/*.lua src/*.json* src/cross/* src/cross/bin/* src/compat/*/*) $(web)/sysroot.stamp
 	$(MAKE) -f src/demo.mk SYSROOT=$(CURDIR)/$(web)/sysroot DEST=$(CURDIR)/$(web)/out/tam-zest
 	touch $@
 

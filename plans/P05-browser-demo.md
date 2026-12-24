@@ -1,6 +1,6 @@
 # P05 — Tamlinux in a browser tab
 
-**Status** In progress. Current version 0.4.7, not yet tried on Mac or Windows.
+**Status** In progress. Current version 0.4.8, not yet tried on Windows.
 
 ## Goal
 
@@ -21,6 +21,7 @@ it. [wland](https://github.com/pithings/wland) shows the desktop's window.
 | 0.4.5 — Alpine | Build the disk image on unkernel's Alpine image, with wland's relay added. Lock each package by version and checksum, and keep copies. | `make check` passes, with Chromium's page processes sandboxed. Nothing from Debian is left. If the desktop or the sandbox fails, stop and ask Fred. |
 | 0.4.6 — Console | Show the kernel's console with a tam-clam prompt. `tam-desktop` starts the desktop, and leaving it returns to the prompt. | The check goes from boot to prompt to desktop and back. At 50 Mbit/s the prompt appears within 10 seconds, and the desktop within the 0.4.1 limits. |
 | 0.4.7 — Mac and Windows | A small C web server replaces the Node one, and also downloads and checks the ready-made build. Try the M1, and Edge on the Windows laptop. | `make try` works on both without Node, from a local copy of the file. `make` works on the M1. |
+| 0.4.8 — Apple's make | Build on macOS with make 3.81, the one Apple ships. | `make` and `make check` pass on the M1 with `/usr/bin/make`, and on Linux. |
 | 0.5.0 — C programs | Build every Tamlinux component written in C. | Each one starts in the demo, or the README says why it cannot. |
 | 0.5.1 — Lua commands | Port tam-moon's `ffi` module to ARM64, in tam-moon. Add the `tam-*` commands. | tam-moon's tests pass on ARM64 and x86-64. The commands that make sense in the demo work. |
 | Tamlinux 0.10 — Publish | Put the ready-made build in GitLab's Generic Package Registry. | Fred uploads it. `make try` works from a fresh clone. |
@@ -100,9 +101,11 @@ whether those links are enough.
 
 ## Open points
 
-- What `git clone` and `make` need on Windows and macOS (0.4.7). Neither
-  system comes with Node, and Windows has no make. macOS lacks sha256sum, and
-  its make is an old version. `make` has run only on Linux.
+- What `git clone` and `make` need on Windows. It comes with neither Node nor
+  make.
+- unkernel 0.3.0 sometimes stalls when a guest program writes more than its
+  buffers hold. On an M1 it was 1 time in 12, on the Linux computer never. The
+  build reads such output in small pieces. Nobody has told the project yet.
 - GitLab.com allows 5 GB a file. Downloading from a public project without an
   account worked, including part of a file (2026-12-23). No published limit on
   traffic was found.

@@ -9,8 +9,14 @@
   computer. A system's usual linker writes programs only for its own kind.
 - **A C compiler**, for the web server.
 - **Lua 5.5, pkg-config, wayland-scanner and tic**, only for `make`: the
-  components' own builds run them.
-- **Chromium**, only for `make` and `make check`.
+  components' own builds run them. Homebrew has no wayland-scanner for
+  macOS, so make compiles it from Wayland's source where there is none.
+- **llvm-ar**, only on macOS: Apple's `ar` cannot index Linux object files.
+  Homebrew's lld brings it.
+- **Chromium or Chrome**, only for `make` and `make check`.
+- **make 3.81 or later**. macOS still has 3.81. It does not know the word
+  `private`, which tam-pane's Makefile uses, so src/demo.mk removes the word
+  as it hands that file to make.
 - **A browser** with WebAssembly JSPI, to see the demo.
 
 ## Downloaded, at pinned versions

@@ -9,6 +9,9 @@ addon_fit = https://registry.npmjs.org/@xterm/addon-fit/-/addon-fit-0.11.0.tgz
 # mkfs.erofs, which writes the disk image in the guest.
 erofs_utils = https://git.kernel.org/pub/scm/linux/kernel/git/xiang/erofs-utils.git/snapshot/erofs-utils-1.9.tar.gz
 
+# wayland-scanner, compiled only on computers that have none.
+wayland = https://gitlab.freedesktop.org/wayland/wayland/-/releases/1.26.0/downloads/wayland-1.26.0.tar.xz
+
 # Alpine packages. Alpine deletes a package when a newer version replaces it.
 # image.lock and build.lock name the exact files, and make lock renews them.
 # apks_kept is a second place to look, for files that Alpine has deleted.

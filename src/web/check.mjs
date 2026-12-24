@@ -7,6 +7,7 @@ import { spawn } from "node:child_process";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
+import { browser as program } from "./browser.mjs";
 
 const site = path.resolve(process.argv[2]);
 const shots = path.resolve(process.env.CHECK_SHOTS ?? path.join(site, "../shots"));
@@ -17,7 +18,7 @@ const server = spawn(path.join(import.meta.dirname, "../../build/serve"), [site,
 const query = process.argv[3] ?? "";
 mkdirSync(shots, { recursive: true });
 const profile = mkdtempSync(path.join(tmpdir(), "zest-check-"));
-const browser = spawn("/usr/bin/chromium", ["--headless=new", "--remote-debugging-port=0", `--user-data-dir=${profile}`,
+const browser = spawn(program, ["--headless=new", "--remote-debugging-port=0", `--user-data-dir=${profile}`,
   "--no-first-run", "--window-size=1280,800", ...(process.env.CHECK_FLAGS ?? "").split(" ").filter(Boolean), "about:blank"], { stdio: ["ignore", "ignore", "pipe"] });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let status = 1;
@@ -182,8 +183,13 @@ try {
       need(/^\d+$/.test(read.trim()) && Number(read) > 5e8, "some files in the image cannot be read");
     }
     if (process.env.CHECK_SAVE) {
-      const tar = Buffer.from(await run("tar -C /opt/tam-zest/shaders -cf - . | base64 -w0"), "base64");
-      if (tar.length < 100000) throw new Error("the compiled drawing code could not be saved");
+      // unkernel 0.3.0 sometimes stalls while a program writes more than its buffers
+      // hold (1 time in 12 on an M1). Pieces of 48 kB always fit.
+      const size = Number(await run("tar -C /opt/tam-zest/shaders -cf /tmp/drawing.tar . && wc -c < /tmp/drawing.tar"));
+      const parts = [];
+      for (let at = 0; at < size; at += 36000) parts.push(Buffer.from(await run(`tail -c +${at + 1} /tmp/drawing.tar | head -c 36000 | base64 -w0`), "base64"));
+      const tar = Buffer.concat(parts);
+      if (tar.length !== size || size < 100000) throw new Error("the compiled drawing code could not be saved");
       writeFileSync(process.env.CHECK_SAVE, tar);
       console.log("saved compiled drawing code:", tar.length, "bytes");
     }

@@ -18,17 +18,26 @@ Then open http://localhost:8097/ in Chrome or Edge 137, Firefox 153,
 Safari 27, or a later version. The server answers only your own computer.
 
 The first build takes about 4 minutes after the downloads (550 MB) and
-needs about 4 GB of disk space. It has been run only on Linux so far.
+needs about 4 GB of disk space. It has been run on Linux and on an M1 Mac
+with macOS 27. Keep a laptop awake while it builds.
 
 You need clang and lld (LLVM's linker), which make ARM64 programs on any
 computer. You also need Git, make, a C compiler for your own computer, curl,
-tar, Lua 5.5, pkg-config, wayland-scanner, tic, Node 24.20 or later and
-Chromium. On Arch Linux:
+tar, Lua 5.5, pkg-config, tic, Node 24.20 or later, and Chromium or Chrome.
+Make names any that are missing before it starts.
+
+On Arch Linux:
 
     sudo pacman -S --needed base-devel git clang lld lua wayland ncurses \
       nodejs chromium
 
-Make names any that are missing before it starts.
+On macOS, with Homebrew and Google Chrome:
+
+    xcode-select --install
+    brew install lld lua pkgconf node
+
+The make that Apple ships is enough. If Chrome is somewhere unusual, name
+its program with CHROMIUM=/path/to/program.
 
 
 SAVE TIME WITH A READY-MADE BUILD

@@ -1,0 +1,55 @@
+W28 APPLE'S MAKE (0.4.8)
+
+Date: 2026-12-24
+AI harness: Claude Code 2.1.358
+AI model: claude-opus-5-6
+Continues: W27
+
+GUIDANCE
+
+  Fred: "For tam-zest let's simplify our make so that we can build with
+  the make that Apple ships in MacOS."
+
+  Before that I had made the build ask for GNU make 4 (gmake). That is
+  gone.
+
+DONE
+
+  - make 3.81 builds everything. The one word it did not know, "private"
+    in tam-pane's Makefile, is removed as src/demo.mk hands the file to
+    make. The components themselves are unchanged.
+  - serve.c compiles on macOS, which hid INADDR_LOOPBACK.
+  - Every component now gets Alpine's headers from pkg-config. libtam
+    calls pkg-config by its plain name, and so had used the D-Bus headers
+    of the computer that ran make. The Mac has none, which showed it.
+  - make uses llvm-ar on macOS and finds Chrome there. It compiles
+    wayland-scanner where there is none.
+  - tic names a folder 74 on macOS and t on Linux. Both work.
+  - The build saves the drawing code in 48 kB pieces. In one piece it
+    sometimes never arrived: unkernel 0.3.0 stalls now and then when a
+    guest program writes more than its buffers hold. 2.9 MB stalled 1 time
+    in 12 on the M1 and 0 in 12 on Linux. 48 kB never did, in 240 tries.
+
+VERIFIED
+
+  - M1, macOS 27.2.1, /usr/bin/make 3.81: make from nothing but the
+    downloads, and make check with Chrome 159. The build took two runs. The
+    first stopped at the stall above, and the second went on from there. The prompt came after 0.7 s and the
+    desktop after 2.6 s. At 50 Mbit/s they took 4.7 s and 23 s.
+  - make try on the M1 without Node, from a local copy of the 0.4.7 file.
+    The whole browser check passed on it.
+  - Linux with GNU make 3.81: make from nothing but the downloads in
+    3 min 21 s, and make check.
+
+FAILED ON THE WAY
+
+  - One Mac build ended with "the browser is gone" because the Mac went
+    to sleep. README now says to keep a laptop awake.
+
+NOT TRIED
+
+  - Windows, and Macs with an Intel processor.
+  - README's brew command itself. The M1 has no Homebrew, and nothing was
+    installed on it. The test used Homebrew's own lld and llvm-ar files,
+    Node from nodejs.org, and Lua and pkgconf compiled from source, all
+    in a temporary folder.
