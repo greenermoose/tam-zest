@@ -26,7 +26,7 @@ _sources: $(addprefix build/src/,$(repos))
 $(addprefix build/src/,$(repos)):
 	@set -e; mkdir -p $@; cd $@; test -d .git || git init -q; \
 	if ! git cat-file -e '$($(@F))^{commit}' 2>/dev/null; then \
-	  git fetch --depth=1 --no-tags '$(SOURCE)/$(@F)' '$($(@F))' || { echo 'Fetch failed. Check connection and retry make.'; exit 1; }; fi; \
+	  git -c maintenance.auto=false -c gc.auto=0 fetch --depth=1 --no-tags '$(SOURCE)/$(@F)' '$($(@F))' || { echo 'Fetch failed. Check connection and retry make.'; exit 1; }; fi; \
 	git checkout -q --detach '$($(@F))'; git fsck --no-dangling || { echo 'Damaged source. Run make clean and retry.'; exit 1; }; \
 	test -z "$$(git status --porcelain --untracked-files=no)" || { echo 'Changed source. Run make clean and retry.'; exit 1; }
 

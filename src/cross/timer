@@ -1,0 +1,5 @@
+#!/bin/sh
+# Stands in for the components' build timers, which need more tools.
+# timer session|run LABEL COMMAND...
+shift 2
+exec "$@"

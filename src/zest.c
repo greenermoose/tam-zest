@@ -109,12 +109,12 @@ int main(int argc, char **argv) {
   env("TAMLINUX_BAR_LAYOUT", join(root, "layout.json"));
   env("TAMLINUX_MENU_DEFAULT", join(root, "menu.jsonc"));
   env("TAMLINUX_CLOCK_OFFLINE", "1");
-  if (!access("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", R_OK)) {
-    env("ATOM_FONT_SANS", "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf");
+  if (!access("/usr/share/fonts/dejavu/DejaVuSans.ttf", R_OK)) {
+    env("ATOM_FONT_SANS", "/usr/share/fonts/dejavu/DejaVuSans.ttf");
     env("ATOM_FONT_SANS_BOLD",
-        "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf");
+        "/usr/share/fonts/dejavu/DejaVuSans-Bold.ttf");
     env("ATOM_FONT_MONO",
-        "/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf");
+        "/usr/share/fonts/dejavu/DejaVuSansMono.ttf");
     env("TAM_LAST_FONT", getenv("ATOM_FONT_MONO"));
   }
   unsetenv("DISPLAY");

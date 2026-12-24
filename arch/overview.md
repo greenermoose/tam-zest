@@ -15,16 +15,18 @@ decisions and measurements.
   by translating them to WebAssembly. Pinned release, not our code.
 - **Window code** (wland): a Wayland compositor in the page. A small relay in
   the guest connects tam-pane to it. Pinned release, not our code.
-- **Disk image** (`tamlinux.erofs`): a Linux distribution, Chromium and the
+- **Disk image** (`tamlinux.erofs`): Alpine Linux, Chromium and the
   Tamlinux programs. The page fetches only the parts the guest reads.
 - **Launcher** (`src/zest.c`): runs in the guest. It gives the desktop a
   private temporary home and cleans up after it.
 
 ## Building
 
-`make` runs a second copy of unkernel under Node, with no browser. The
-Tamlinux programs are compiled inside that guest, so the visitor's computer
-needs no compiler. [building.md](building.md) has the rules.
+clang and lld compile the Tamlinux programs for ARM64 on the visitor's
+computer, against Alpine's headers and libraries (`src/cross`). `make` then
+runs unkernel under Node, with no browser, to install Alpine's packages and
+write the disk image. That needs a Linux system, but no root access on the
+visitor's computer. [building.md](building.md) has the rules.
 
 ## Graphics
 

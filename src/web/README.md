@@ -8,10 +8,9 @@ installed.
 
 ## What you need
 
-Linux with Git, make, curl, tar, Node 24.20 or later and Chromium 137 or
-later, about 4 GB of free disk space, 8 GB of memory and an internet
-connection for the first build. No root access and no ARM64 compiler: the
-build runs inside unkernel's own ARM64 Debian guest.
+Linux with the tools that the main `README` lists, about 4 GB of free
+disk space, 8 GB of memory and an internet connection for the first build.
+No root access. Chromium must be 137 or later.
 
 ## Build and try it
 
@@ -50,30 +49,43 @@ sources.
     make check
 
 This opens the page in a private headless Chromium and fails unless the
-desktop appears, typing and the tag buttons work, and Chromium opens in the demo with its page
-processes sandboxed. It also serves the page at 50 megabits a second and
-fails if the desktop takes over 60 seconds or 150 MB. It tests `make try` with
-a small stand-in file. Pictures go to `build/web/shots`. More settings are at the top of `check.mjs`.
+desktop appears, typing and the tag buttons work, and Chromium opens in the
+demo with its page processes sandboxed. It also serves the page at 50 megabits
+a second and fails if the desktop takes over 60 seconds or 150 MB. It tests
+`make try` with a small stand-in file. Pictures go to `build/web/shots`. More
+settings are at the top of `check.mjs`.
 
 ## How it is built
 
 `web.mk` has the steps, and make repeats only those whose inputs changed.
 
 1. Fetch the five components at the commits in `pins.mk`, and unkernel,
-   its Debian image and wland at the versions in `src/web/pins.mk`.
-   `SHA256SUMS` has their checksums.
-2. In one guest, build the components for ARM64 (`guest-build.sh`). In
-   another, add Chromium and libraries to Debian (`guest-base.sh`). Debian
-   packages come from the archive as it was on the date in
-   `src/web/pins.mk`.
-3. Run the demo once and save the drawing code that Mesa compiles
+   its Alpine image and wland at the versions in `src/web/pins.mk`.
+   `SHA256SUMS` has their checksums. Fetch the Alpine packages that
+   `image.lock` and `build.lock` name, with a checksum for each, and the
+   source of mkfs.erofs, because Alpine's own cannot write zstd images.
+2. Compile the components for ARM64 with clang and lld (`src/demo.mk`),
+   against Alpine's headers and libraries. The next build compiles only what
+   changed.
+3. In a guest that unkernel runs, add Chromium, libraries and wland's relay
+   to Alpine (`guest-base.sh`). The guest uses no network.
+4. Run the demo once and save the drawing code that Mesa compiles
    (`check.mjs`). Without it the picture stops for about three seconds at a
    time, at the start and when Chromium opens.
-4. Write the disk image (`guest-pack.sh`).
+5. Write the disk image (`guest-pack.sh`).
 
-To move to newer Debian packages, change the date. The image includes
-Chromium, so do this for security updates. `site/packages.txt` lists what
-the image holds.
+## Alpine packages
+
+    make lock
+
+This moves both lock files to the newest packages in Alpine 3.24. The image
+includes Chromium, so do this for security updates, then run `make` and
+`make check`. `site/packages.txt` lists what the image holds.
+
+Alpine deletes a package when a newer version replaces it. An older checkout
+can therefore fail to fetch one. Either run `make lock`, or put the missing
+file in `build/web/apk` from a copy. `apks_kept` in `pins.mk` can name a
+second archive to try.
 
 ## Limits
 
@@ -87,7 +99,10 @@ the image holds.
 - Drawing is done in software. `?gl=1` tries the graphics card and fails:
   tam-pane needs EGL_EXT_image_dma_buf_import, which the guest's graphics
   driver does not have.
-- Chromium is Debian's package. The other parts are the pinned sources.
+- Chromium is Alpine's package. The Tamlinux programs are built from the
+  pinned sources.
+- Alpine starts with BusyBox init, as unkernel's image does, and not with the
+  OpenRC of a Tamlinux installation.
 - A web host must answer Range requests. It should send the two isolation
   headers in `serve.mjs`. If it cannot, `isolate.js` adds them in the browser.
   Without them the demo still runs, on one processor and more slowly.

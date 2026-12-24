@@ -1,5 +1,5 @@
-libtam = a5b61e1ebabe180b2d49117ef938ad6b55825788
-tam-atom = 6a29775bc9b2a6b69a53ae60571aaf89ad052078
-tam-pane = 0092f4f85ed4abd2bb280bfec922b610bde30d5b
-tam-last = cdccfa152f9010b658217c3df9e96616b05e8479
-tam-twig = 2673b5adcecf4c9a45af621c20e09ad5fb1648d6
+libtam = fc9adb1901cff04d1c8f8c15d5c39bf5d0525a39
+tam-atom = 7cd6960c9a35eefa56b2bd17b359d9a74fc5a8f0
+tam-pane = b032a4871f284d665b433a5cd111cfb15efb2af7
+tam-last = 4dd50b1346780170b2e83b9cdd34cb28d688aad4
+tam-twig = dba7c67b25023f493b24fd1312074a9c027dbed7

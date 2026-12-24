@@ -32,11 +32,11 @@ pack:
 	echo '$(shell git describe --always --abbrev=40 --exclude='*' 2>/dev/null)'; \
 	echo; echo 'Components, each from https://github.com/greenermoose/NAME:'; \
 	sed 's/^/  /' pins.mk; \
-	echo; echo 'Other parts:'; grep -E '^(unkernel|wland) = ' src/web/pins.mk | sed 's/^/  /'; \
+	echo; echo 'Other parts:'; grep -E '^(unkernel|wland|wlandr) = ' src/web/pins.mk | sed 's/^/  /'; \
 	echo '  unkernel source: https://github.com/pithings/unkernel'; \
 	echo '  wland source: https://github.com/pithings/wland'; \
-	echo; echo 'Debian packages are listed in packages.txt. Their sources are at'; \
-	echo 'http://snapshot.debian.org/archive/debian/$(debian)/ and'; \
-	echo 'http://snapshot.debian.org/archive/debian-security/$(debian)/'; } > $(site)/SOURCES.txt
+	echo; echo 'Alpine 3.24 packages are listed in packages.txt. Their build recipes, which'; \
+	echo 'name the sources, are at'; \
+	echo 'https://gitlab.alpinelinux.org/alpine/aports/-/tree/3.24-stable'; } > $(site)/SOURCES.txt
 	tar --sort=name --owner=0 --group=0 --numeric-owner -cf $(web)/tamlinux-web.tar -C $(site) .
 	@cd $(web) && sha256sum tamlinux-web.tar && ls -l tamlinux-web.tar

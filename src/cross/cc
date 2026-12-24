@@ -1,0 +1,12 @@
+#!/bin/sh
+# A C compiler command for ARM64 Alpine Linux, on any computer with clang and
+# lld. SYSROOT holds Alpine's headers and libraries, and ZEST is this checkout.
+# Programs that make itself runs while it builds are for this computer.
+case " $* " in
+  *" tools/gen-"* | */host/*) exec cc "$@" ;;
+esac
+for gcc in "$SYSROOT"/usr/lib/gcc/*/*; do :; done
+# -s and the path map keep the builder's folder names out of the programs.
+exec clang --target=aarch64-alpine-linux-musl --sysroot="$SYSROOT" \
+  --gcc-install-dir="$gcc" -fuse-ld=lld -Wno-unused-command-line-argument \
+  -ffile-prefix-map="$ZEST"=/tam-zest -Wl,-s "$@"

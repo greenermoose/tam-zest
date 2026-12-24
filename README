@@ -17,9 +17,18 @@ START
 Then open http://localhost:8097/ in Chrome or Edge 137, Firefox 153,
 Safari 27, or a later version. The server answers only your own computer.
 
-The first build takes about 15 minutes and needs about 4 GB of disk space.
-It has been run only on Linux so far. src/web/README.md lists what it
-needs.
+The first build takes about 4 minutes after the downloads (550 MB) and
+needs about 4 GB of disk space. It has been run only on Linux so far.
+
+You need clang and lld (LLVM's linker), which make ARM64 programs on any
+computer. You also need Git, make, a C compiler for your own computer, curl,
+tar, Lua 5.5, pkg-config, wayland-scanner, tic, Node 24.20 or later and
+Chromium. On Arch Linux:
+
+    sudo pacman -S --needed base-devel git clang lld lua wayland ncurses \
+      nodejs chromium
+
+Make names any that are missing before it starts.
 
 
 SAVE TIME WITH A READY-MADE BUILD
@@ -53,9 +62,9 @@ This repository holds source code only. There are two ways to a working
 demo:
 
     make        compiles the Tamlinux programs from the sources that
-                pins.mk names, inside a Linux guest that unkernel runs. It
-                downloads the kernel and wland as their projects released
-                them, and the other programs as distribution packages.
+                pins.mk names, with clang and lld. It downloads the kernel
+                and wland as their projects released them, and the other
+                programs as Alpine Linux packages.
     make try    downloads everything already built, as one file.
 
 The ready-made file will be in the Generic Package Registry of this

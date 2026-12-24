@@ -1,6 +1,6 @@
 # P05 — Tamlinux in a browser tab
 
-**Status** In progress. Current version 0.4.4. Next is 0.4.5, Alpine.
+**Status** In progress. Current version 0.4.5. Next is 0.4.6, the console.
 
 ## Goal
 
@@ -52,8 +52,8 @@ On an x86_64 desktop, in Chromium, with four guest processors:
 ## Dependencies
 
 unkernel 0.3.0 and wland 0.1.0 at pinned builds, Node to run the guest
-build, and Debian 13 packages inside the demo image only. Debian does not
-become a rootstock.
+build, and Alpine 3.24 packages, each locked by version and checksum. Alpine is
+also one of Tamlinux's rootstocks, on x86-64.
 
 ## Risks
 
@@ -95,6 +95,8 @@ whether those links are enough.
 - On 2026-12-24 Fred chose a small C program of our own as the web server, so
   that `make try` needs no Node. The demo is for developers, who have a C
   compiler. README will explain how to install one.
+- On 2026-12-24 Fred chose to compile with clang and lld on the visitor's
+  computer, not inside the guest. `make try` needs neither.
 
 ## Open points
 

@@ -31,4 +31,7 @@ There is no `make install`, because the demo installs nothing.
 - The page, its server and the build driver are JavaScript, because the
   browser and unkernel need it. Node is the only extra runtime on the
   visitor's computer.
+- Compile with clang and lld, not inside the guest. The same work took about
+  ten minutes in the guest, which translates every instruction, and takes
+  about 20 seconds outside it.
 - Claim support only for systems where the demo has been built or run.

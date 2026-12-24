@@ -1,0 +1,9 @@
+#!/bin/sh
+# pkg-config for the same target (see cc). Our own libraries are outside SYSROOT.
+export PKG_CONFIG_LIBDIR="$SYSROOT/usr/lib/pkgconfig:$SYSROOT/usr/share/pkgconfig"
+export PKG_CONFIG_PATH="$LIBTAM_PREFIX/lib/pkgconfig"
+case " $* " in
+  *libtam* | *tam-atom* | *--variable*) ;;
+  *) export PKG_CONFIG_SYSROOT_DIR="$SYSROOT" ;;
+esac
+exec pkg-config "$@"

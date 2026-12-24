@@ -21,6 +21,8 @@ const browser = spawn("/usr/bin/chromium", ["--headless=new", "--remote-debuggin
   "--no-first-run", "--window-size=1280,800", ...(process.env.CHECK_FLAGS ?? "").split(" ").filter(Boolean), "about:blank"], { stdio: ["ignore", "ignore", "pipe"] });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let status = 1;
+// If something hangs, say so and end. A run takes about a minute.
+setTimeout(() => { problems.push("the check was still running after five minutes"); browser.kill(); }, 300000);
 const problems = [];
 const need = (ok, text) => { if (!ok) problems.push(text); };
 try {
@@ -34,6 +36,7 @@ try {
   await new Promise((r, j) => { ws.onopen = r; ws.onerror = j; });
   let id = 0;
   const waiting = new Map();
+  ws.onclose = () => { for (const w of waiting.values()) w.reject(new Error("the browser is gone")); };
   ws.onmessage = ({ data }) => {
     const m = JSON.parse(data);
     if (m.method === "Runtime.exceptionThrown") console.log("page error:", m.params.exceptionDetails.exception?.description ?? m.params.exceptionDetails.text);
@@ -44,6 +47,7 @@ try {
   };
   let session;
   const send = (method, params = {}) => new Promise((resolve, reject) => {
+    if (ws.readyState !== WebSocket.OPEN) throw new Error("the browser is gone");
     waiting.set(++id, { resolve, reject });
     ws.send(JSON.stringify({ id, method, params, sessionId: session }));
   });
@@ -79,11 +83,10 @@ try {
       if (demo.commits !== n) { n = demo.commits; first ||= now; last = now; }
       if ((first && now - last > 700) || now - t0 > (window.limit ?? 8000)) { clearInterval(t); done({ first: Math.round(first - t0), last: Math.round(last - t0), frames: n - c0 }); } }, 4); })`);
   };
+  // Run a shell command in the guest. exec() reads both outputs; a program whose output nobody reads can stall.
+  const run = (command) => js(`demo.vm.exec("sh", ["-c", ${JSON.stringify(command)}]).then((r) => r.stdout)`);
   // Ask the demo's compositor: tam-pane msg WHAT, with the desktop's own environment.
-  const msg = (what) => js(`(async () => {
-    const p = await demo.vm.spawn("sh", ["-c", 'export $(tr "\\\\0" "\\\\n" < /proc/$(pgrep -x tam-dock | head -n 1)/environ | grep -E "^(TAM_PANE_SOCKET|XDG_RUNTIME_DIR|WAYLAND_DISPLAY)="); /opt/tam-zest/tam-pane msg ${what}'], { pty: false });
-    return new Response(p.stdout).text();
-  })()`);
+  const msg = (what) => run(`export $(tr "\\0" "\\n" < /proc/$(pgrep -x tam-dock | head -n 1)/environ | grep -E "^(TAM_PANE_SOCKET|XDG_RUNTIME_DIR|WAYLAND_DISPLAY)="); /opt/tam-zest/tam-pane msg ${what}`);
   await send("Page.navigate", { url: `http://localhost:${port}/${query}` });
   let shown = false;
   for (let i = 0; i < (process.env.CHECK_MBIT ? 120 : 44) && !shown; i++) {
@@ -140,10 +143,7 @@ try {
         await shot(`5-${t.split(" ")[0].toLowerCase()}`);
         if (t !== "Typed 5") { await click(go[2], go[3]); await type("hello"); }
       }
-      const processes = await js(`(async () => {
-        const p = await demo.vm.spawn("sh", ["-c", 'for p in $(pgrep chromium); do echo "$(tr "\\\\0" " " < /proc/$p/cmdline | grep -oE -- "--type=[a-z-]*|no-sandbox" | tr "\\\\n" " ") $(grep -E "^(Seccomp|NoNewPrivs|NSpid|VmRSS):" /proc/$p/status | tr -s "[:space:]" " ")"; done; free -m; ls -l /usr/lib/chromium/chrome-sandbox'], { pty: false });
-        return new Response(p.stdout).text();
-      })()`);
+      const processes = await run(`for p in $(pgrep chromium); do echo "$(tr "\\0" " " < /proc/$p/cmdline | grep -oE -- "--type=[a-z-]*|no-sandbox" | tr "\\n" " ") $(grep -E "^(Seccomp|NoNewPrivs|NSpid|VmRSS):" /proc/$p/status | tr -s "[:space:]" " ")"; done; free -m; ls -l /usr/lib/chromium/chrome-sandbox`);
       console.log("chromium processes:\n" + processes);
       const renderers = processes.split("\n").filter((l) => l.includes("--type=renderer"));
       need(renderers.length > 0 && renderers.every((l) => /Seccomp: 2/.test(l) && /NSpid: \d+ \d+/.test(l)) && !processes.includes("no-sandbox"), "Chromium is not sandboxed");
@@ -151,20 +151,15 @@ try {
     if (process.env.CHECK_CHROMIUM && !process.env.CHECK_SAVE) {
       // Read every file while memory is in use. A file that cannot be unpacked would crash its program.
       const t = Date.now();
-      const read = await js(`(async () => {
-        const p = await demo.vm.spawn("sh", ["-c", 'cd /; find usr opt etc -xdev -type f -print0 | sudo xargs -0 -P4 -n 100 cat 2>&1 >/dev/null | head -n 3; dmesg | grep -iE "erofs.*(fail|error)" | head -n 3'], { pty: false });
-        return new Response(p.stdout).text();
-      })()`);
+      const read = await run(`cd /; sudo find usr opt etc -xdev -type f -print0 | sudo xargs -0 -P4 -n 100 cat 2>/tmp/unread | wc -c; head -n 3 /tmp/unread; dmesg | grep -iE "erofs.*(fail|error)" | head -n 3`);
       console.log(`read every file: ${Date.now() - t} ms`, read);
-      need(read.trim() === "", "some files in the image cannot be read");
+      need(/^\d+$/.test(read.trim()) && Number(read) > 5e8, "some files in the image cannot be read");
     }
     if (process.env.CHECK_SAVE) {
-      const tar = await js(`(async () => {
-        const p = await demo.vm.spawn("sh", ["-c", "tar -C /opt/tam-zest/shaders -cf - . | base64 -w0"], { pty: false });
-        return new Response(p.stdout).text();
-      })()`);
-      writeFileSync(process.env.CHECK_SAVE, Buffer.from(tar, "base64"));
-      console.log("saved compiled drawing code:", tar.length * 3 / 4, "bytes");
+      const tar = Buffer.from(await run("tar -C /opt/tam-zest/shaders -cf - . | base64 -w0"), "base64");
+      if (tar.length < 100000) throw new Error("the compiled drawing code could not be saved");
+      writeFileSync(process.env.CHECK_SAVE, tar);
+      console.log("saved compiled drawing code:", tar.length, "bytes");
     }
     await js("window.limit = 1500");
     await settle(() => send("Input.dispatchMouseEvent", { type: "mouseMoved", x: 700, y: 400 }));
@@ -192,11 +187,11 @@ try {
   console.log(problems.length ? `FAILED: ${problems.join("; ")}` : "PASSED");
   if (!problems.length) status = 0;
 } catch (error) {
-  console.log("check failed:", error.message);
+  console.log(`FAILED: ${[...problems, error.message].join("; ")}`);
 } finally {
   server.kill();
   browser.kill();
-  await new Promise((r) => { browser.exitCode !== null ? r() : browser.on("exit", r); });
+  await new Promise((r) => { browser.exitCode !== null || browser.signalCode !== null ? r() : browser.on("exit", r); });
   rmSync(profile, { recursive: true, force: true });
 }
 process.exit(status);

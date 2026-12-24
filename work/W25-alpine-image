@@ -1,0 +1,69 @@
+W25 ALPINE IMAGE (0.4.5)
+
+Date: 2026-12-24
+AI harness: Claude Code 2.1.358
+AI model: claude-opus-5-6
+Continues: W24
+
+GUIDANCE
+
+  Fred: "yes, we should use the alpine ready-made image that unkernal
+  already provides and not Debian."
+  Fred, on how make compiles the ARM64 programs: "yes, switch to clang
+  and lld and install lld"
+
+DONE
+
+  - The disk image is Alpine 3.24, not Debian 13. image.lock and
+    build.lock name each package file with its checksum. make lock renews
+    them.
+  - clang and lld compile the Tamlinux programs on the visitor's
+    computer (src/cross), not inside the guest. The guest only installs
+    packages and writes the disk image.
+  - wland's relay is added to the image. unkernel ships it only with its
+    Debian image.
+  - The five components moved to the versions that Tamlinux runs. The
+    older tam-pane did not compile with Alpine's C library.
+  - The build compiles mkfs.erofs from its source, because Alpine's
+    package cannot write zstd images.
+  - make check ends with a message after five minutes if something hangs.
+
+FAILED
+
+  - Compiling in the guest took about ten minutes for five components.
+  - The first clang build started no desktop: Mesa's eglCreateContext
+    failed. build.lock left out the packages that unkernel's Alpine
+    already has, musl among them. The linker then used the static C
+    library without a word, and each program had two. build.lock is now
+    complete, and make stops if a shared library is missing.
+  - Alpine's mkfs.erofs has no zstd, and its configure script cannot
+    run a program for another processor. src/cross/erofs.sh names the
+    settings instead.
+  - No pointer was drawn until the image named a default pointer theme.
+  - Git tidied a new clone in the background while make verified it, and
+    make called the source damaged. That tidying is now off.
+  - make hung twice while it saved the drawing code. The check read only
+    one of a guest program's two outputs, and unkernel can stall then, as
+    its README says. The check now reads both. The page always did.
+
+VERIFIED
+
+  - From an empty build folder with the downloads already there, make took
+    3 minutes 27 seconds on a 16-thread x86_64 computer. Compiling took 22
+    seconds of that. build/ held 3.5 GB, and the disk image is 380 MB.
+  - make check passed on that build. The desktop was ready in 4.1 seconds
+    from this computer, and in 22 seconds after 118 MB at 50 Mbit/s. Tags,
+    typing and the pointer work. Chromium opened with its page processes
+    sandboxed.
+  - Every file in the image can be read, 887 MB in all. The older test for
+    this read almost nothing and still passed. It now counts the bytes.
+  - The five minute limit was tried with a short one: the check ended with
+    its message.
+
+NOT TRIED
+
+  - Building on macOS, or on any system but Arch Linux.
+
+HANDOFF
+
+  Next is 0.4.6, the console.
