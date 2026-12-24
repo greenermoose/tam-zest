@@ -32,6 +32,16 @@ On an x86_64 desktop, in Chromium, with four guest processors:
 | Data sent in total after opening Chromium | 261 MB |
 | Frames drawn while idle | none |
 
+## Browsers
+
+| Browser | Computer | Result |
+| --- | --- | --- |
+| Chromium | x86_64 desktop, Arch Linux | Works. `make web-check` tests it. |
+| Chrome 159.0.8154.113 | Apple M1, 16 GB, macOS 27.2.1 | Works. Fred tried it, 2026-12-23. |
+| Safari 27.2 | The same M1 | Works. Fred tried it, 2026-12-23. |
+| Firefox | | Not tried |
+| Edge | Windows laptop | Not tried |
+
 ## Dependencies
 
 unkernel 0.3.0 and wland 0.1.0 at pinned builds, Node to run the guest

@@ -1,0 +1,25 @@
+W22 BROWSER DEMO ON THE M1
+
+Date: 2026-12-23
+AI harness: Claude Code 2.1.357
+AI model: claude-opus-5-6
+
+GUIDANCE
+
+  Fred: "yes, copy the demo to the M1 and start the server". After the
+  first visit: "Looks good". After the second: "It works in Safari too".
+
+VERIFIED
+
+  Build: tamlinux-web.tar made at b8b69fc, SHA-256
+  7839fad8cae11b2d9a66e1ab68f61b0f48c1a6c75d0ea9876d70878198c4713a.
+  Fred opened it on the M1 (16 GB, macOS 27.2.1) in Chrome 159.0.8154.113
+  and then in Safari 27.2. The server on the M1 sent 261 MB for each
+  visit, which is the amount for the desktop and Chromium together. Node
+  23.2.0 ran the server. Startup times were not measured.
+
+HANDOFF
+
+  The trial folder and server were removed from the M1. Firefox and Edge
+  are left for 0.4.3. The Mac's Node came from Homebrew. A Mac without
+  Node still cannot run make web-try.

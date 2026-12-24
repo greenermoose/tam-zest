@@ -83,7 +83,7 @@ All by Fred on 2026-12-16:
 | **0.4.0** | Trial: the desktop and Chromium in a page served on this computer | Done (2026-12-23) |
 | **0.4.1** | `make web` builds the page and its disk image from pinned sources | Done (2026-12-23) |
 | **0.4.2** | `make web-try` runs a ready-made build without compiling | Done (2026-12-23), nothing published |
-| **0.4.3** | Firefox, Safari on the M1 and Edge on the Windows laptop | Planned |
+| **0.4.3** | Firefox, Safari on the M1 and Edge on the Windows laptop | Started: Safari and Chrome work on the M1 |
 
 ### Supporting plan — [P04, full ARM64 support](plans/P04-arm64.md)
 

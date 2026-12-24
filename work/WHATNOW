@@ -1,6 +1,6 @@
 WHATNOW
 
-Updated: 2026-12-23, with W21
+Updated: 2026-12-23, with W22
 
 STATE
 
@@ -46,8 +46,8 @@ STATE
 
 NEXT
 
-  0. 0.4.3: try Firefox, Safari on the M1 and Edge on the Windows laptop
-     (P05). This is a side track. It does not hold up Tamlinux 0.8.11.
+  0. 0.4.3: try Firefox, and Edge on the Windows laptop (P05). Safari and
+     Chrome work on the M1 (W22). This is a side track. It does not hold up Tamlinux 0.8.11.
   1. Review existing WSLg limitations at Bear Swamp acceptance.
   2. For Tamlinux 0.8.11: complete the carried Mac items (independent
      external newcomer trial, download-size review, 8 GB / Intel Mac
