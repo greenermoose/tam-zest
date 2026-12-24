@@ -77,6 +77,8 @@ the image holds.
 
 ## Limits
 
+- The page needs Chrome or Edge 137, Firefox 153, Safari 27, or a later
+  version. Other browsers get a message that says so.
 - The guest has no network, so Chromium shows only a local welcome page. A
   web page cannot open ordinary connections. Access to the web needs a relay
   server that somebody runs (unkernel supports the Wisp protocol).
@@ -88,3 +90,4 @@ the image holds.
 - Chromium is Debian's package. The other parts are the pinned sources.
 - A web host must answer Range requests. It should send the two isolation
   headers in `serve.mjs`. If it cannot, `isolate.js` adds them in the browser.
+  Without them the demo still runs, on one processor and more slowly.

@@ -1,6 +1,6 @@
 # P05 — Tamlinux in a browser tab
 
-**Status** In progress. Current version 0.4.2. Next is 0.4.3.
+**Status** In progress. Current version 0.4.3. Edge is left to try.
 
 ## Goal
 
@@ -39,7 +39,8 @@ On an x86_64 desktop, in Chromium, with four guest processors:
 | Chromium | x86_64 desktop, Arch Linux | Works. `make web-check` tests it. |
 | Chrome 159.0.8154.113 | Apple M1, 16 GB, macOS 27.2.1 | Works. Fred tried it, 2026-12-23. |
 | Safari 27.2 | The same M1 | Works. Fred tried it, 2026-12-23. |
-| Firefox | | Not tried |
+| Firefox 162.0 | x86_64 desktop, Arch Linux | Works in an automated headless check, 2026-12-23. |
+| A browser without JSPI | Firefox with it turned off | Not supported. The page names the browsers that work. |
 | Edge | Windows laptop | Not tried |
 
 ## Dependencies

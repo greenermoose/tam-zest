@@ -3,7 +3,7 @@
 `tam-zest` is source code for trying Tamlinux inside WSL on Windows
 and in a native app on macOS: "Get a zest for Tamlinux".
 
-- **Current version:** `0.4.2` (branch `dev`)
+- **Current version:** `0.4.3` (branch `dev`)
 - **Progress:** Windows feasibility accepted on 2026-12-17. The first
   native Mac window passed all slice 7 checks on the M1. Fred accepted
   the manual ARM64 Tamlinux desktop in slice 8. The automatic Mac guest
@@ -83,7 +83,7 @@ All by Fred on 2026-12-16:
 | **0.4.0** | Trial: the desktop and Chromium in a page served on this computer | Done (2026-12-23) |
 | **0.4.1** | `make web` builds the page and its disk image from pinned sources | Done (2026-12-23) |
 | **0.4.2** | `make web-try` runs a ready-made build without compiling | Done (2026-12-23), nothing published |
-| **0.4.3** | Firefox, Safari on the M1 and Edge on the Windows laptop | Started: Safari and Chrome work on the M1 |
+| **0.4.3** | Firefox, Safari on the M1 and Edge on the Windows laptop | Started: Firefox works, and Safari and Chrome work on the M1. Edge is left |
 
 ### Supporting plan — [P04, full ARM64 support](plans/P04-arm64.md)
 

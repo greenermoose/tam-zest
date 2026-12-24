@@ -1,10 +1,10 @@
 WHATNOW
 
-Updated: 2026-12-23, with W22
+Updated: 2026-12-23, with W23
 
 STATE
 
-  0.4.2 on dev. make web builds the desktop and Chromium for a browser tab
+  0.4.3 on dev. make web builds the desktop and Chromium for a browser tab
   (W19, W20). make web-try runs a ready-made build (W21). None is published. See src/web/README.md. P05 has the plan and measurements.
 
   0.3.5: The Windows retest is complete. Meta+number failed
@@ -46,8 +46,9 @@ STATE
 
 NEXT
 
-  0. 0.4.3: try Firefox, and Edge on the Windows laptop (P05). Safari and
-     Chrome work on the M1 (W22). This is a side track. It does not hold up Tamlinux 0.8.11.
+  0. 0.4.3: try Edge on the Windows laptop (P05). Safari, Chrome and
+     Firefox work (W22, W23). This is a side track. It does not hold up
+     Tamlinux 0.8.11.
   1. Review existing WSLg limitations at Bear Swamp acceptance.
   2. For Tamlinux 0.8.11: complete the carried Mac items (independent
      external newcomer trial, download-size review, 8 GB / Intel Mac

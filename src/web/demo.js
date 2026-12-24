@@ -63,7 +63,12 @@ async function isolate() {
 async function start() {
   if (await isolate()) return;
   const support = await checkSupport();
-  if (!support.ok) return fail(`This browser cannot run the demo. ${support.problems.join(" ")}`);
+  if (!support.ok) {
+    log.push(...support.problems);
+    fail("This browser cannot run the demo. It needs Chrome or Edge 137, Firefox 153, Safari 27, or a later version.");
+    $("restart").hidden = true;
+    return;
+  }
   const blocked = webCpuBlocker({ worker: true });
   const cpus = blocked ? 1 : Number(query.get("cpus") ?? Math.min(4, Math.max(1, navigator.hardwareConcurrency >> 1)));
   demo.cpuBlocker = blocked;
