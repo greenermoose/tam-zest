@@ -45,6 +45,7 @@ IN THIS REPOSITORY
                               Tamlinux in a browser tab
 
   P04-arm64.md         Full ARM64 support
+  P06-bd03-arm64-lua.md  How to do slice BD03 of P05
 
   Work slices are numbered once across the phase plans.
   P04 uses A1 through A4 for its separate milestones.
