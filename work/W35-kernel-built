@@ -1,0 +1,60 @@
+W35 KERNEL BUILT (BD06, 0.5.4, DONE)
+
+Date: 2026-12-24
+AI harness: Muse Code
+AI model: muse-ember-1.1
+Continues: W34
+
+GUIDANCE
+
+  Fred: "do the next work slice of tam-zest", a plan, "go", then
+  "I approve that exact install" for
+  pkexec /usr/bin/pacman -S --needed clang22 lld22 llvm22.
+  BD06 in plans/P05-browser-demo.md. One slice: finish make kernel.
+
+DONE
+
+  - clang22/lld22/llvm22 22.1.8 installed with Fred's approval
+    (pacman also took compiler-rt22 and llvm22-libs as dependencies;
+    5 packages, 567 MiB installed). setup.sh --check then reports
+    clang 22.1.8.
+  - Resumed make kernel: the up and SMP kernels compiled and lowered
+    (vmlinux32.wasm) and the data disk template built, but upstream
+    setup.sh then failed with curl 404 in guest/base: Alpine has
+    deleted the pinned busybox-static-1.37.0-r32.apk (the v3.24 index
+    now carries r35). Confirmed by HEAD request (404) and APKINDEX.
+  - Recipe narrowed in src/web/web.mk: instead of upstream setup.sh
+    (all), make kernel runs its steps up to the bundle only (zig
+    build, kernel, smp, datadisk, base with KW_SMP=1) and skips the
+    distro images and guest Vulkan, which use more pinned Alpine
+    downloads that rot the same way and that the demo does not use.
+    When the pinned busybox-static URL is gone, the recipe fetches
+    the current busybox-static from the same Alpine release index,
+    downloads it, and re-pins name and SHA-256 in the cloned tree
+    (build/ only; a fresh make clean re-clones and re-decides).
+  - Final run: bundle vendor/build/bundle/unkernel.wasm 13.0 MiB
+    (kernel 9.0 MiB + initrd 1.8 MiB + data disk template + SMP
+    patch), SHA-256 0fbe54a4...e57e3, copied over the downloaded
+    dist/unkernel.wasm (hashes match).
+
+CHECKS
+
+  - make check passes with the built kernel (rc=0, PASSED), run
+    outside the sandbox. Screenshots inspected: 0-console.png shows
+    the boot to the tam-clam prompt on Linux 7.3.8+; 5-welcome.png
+    shows the desktop, Chromium and a terminal; 8-launch-or-focus.png
+    shows two terminals.
+  - Plain make passes (rc=0) outside the sandbox (its shader stage
+    launches Chromium and fails inside the sandbox, unrelated).
+
+MEASURED (resumed on bosgame-tamlinux, 2026-12-24)
+
+  - Finishing the kernel compile: 307 s (run that hit the busybox
+    404 after compiling), on top of about 20 minutes built by the
+    failed clang 23 attempt (W34). Bundling run: 91 s.
+  - build/kernel-src: 5.1 GB. build/tools (Zig): 444 MB.
+
+LEFT
+
+  BD07 (Windows, Fred + laptop) and BD08 (publish, Fred + Tamlinux
+  0.10) are the only slices left; neither is agent-ready.

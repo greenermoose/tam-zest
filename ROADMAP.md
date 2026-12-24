@@ -11,9 +11,10 @@ and Mac app code.
   programs and the `tam` command with its offline help pages. BD03 is done
   (libtam 0.35.1, tam-stem 0.3.17 on ARM64), and BD04: the tam-stem
   commands that make sense in the demo. BD05 rehearsed the ready-made
-  build from fresh clones on Linux and the M1. BD06 (`make kernel`
-  compiles the kernel too) is started at 0.5.4 but blocked: the pinned
-  kernel needs clang 22, not 23; see W34.
+  build from fresh clones on Linux and the M1. BD06 is done at 0.5.4:
+  `make kernel` compiles the kernel too (with clang 22) and the demo
+  passes its check with the built kernel; see W35. No agent slice is
+  ready next: BD07 waits for the Windows laptop, BD08 for Tamlinux 0.10.
 - **Versioning:** Minor versions follow the phases. Patch versions mark
   milestones and fixes within a phase.
 
@@ -108,7 +109,7 @@ By Fred on 2026-12-16:
 | **0.5.1** | The `tam` command and its help pages (BD02) | Done (2026-12-24) |
 | **0.5.2** | The commands that make sense in the demo (BD03, BD04) | Done (2026-12-24) |
 | **0.5.3** | Rehearse the ready-made build (BD05) | Done (2026-12-24) |
-| **0.5.4** | `make kernel` compiles the kernel too (BD06) | Started; blocked on clang 22 (W34) |
+| **0.5.4** | `make kernel` compiles the kernel too (BD06) | Done (2026-12-24) |
 | Tamlinux 0.10 | Publish the ready-made build on GitLab | Waits for 0.10 |
 
 ### Supporting plan — [P04, full ARM64 support](plans/P04-arm64.md)

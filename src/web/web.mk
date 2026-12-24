@@ -56,10 +56,18 @@ lock: $(web)/node_modules/unkernel $(web)/dl/alpine.erofs
 	node src/web/lock.mjs $(web)/out/build.list $(web)/apk $(apks) src/web/build.lock
 
 # make kernel: build unkernel's WebAssembly kernel from the source of the
-# pinned release, with its own setup.sh. Linux only (unkernel builds its
-# kernel there), and never part of make. The built bundle replaces the
-# downloaded unkernel.wasm in the unpacked release folder, so make check
-# and the guest runner then use it; make clean restores the download.
+# pinned release, running the same steps its setup.sh runs up to the
+# bundle (zig build, the up and SMP kernels, the data disk, the base
+# initramfs, the bundle) but not its distro images or guest Vulkan,
+# which this demo does not use and whose pinned downloads rot as Alpine
+# drops old packages. Linux only (unkernel builds its kernel there),
+# and never part of make. The built bundle replaces the downloaded
+# unkernel.wasm in the unpacked release folder, so make check and the
+# guest runner then use it; make clean restores the download. One
+# pinned download does rot already: the base initramfs's busybox-static
+# apk, which Alpine deletes when it supersedes it. When the pinned URL
+# is gone, the recipe fetches the current busybox-static from the same
+# Alpine release and re-pins it in the cloned tree (build/ only).
 # Zig 0.16.0 is fetched into build/tools (hash checked), and its caches
 # stay in build/ too. The other tools setup.sh needs (cmake, ninja, bc,
 # the LLVM tools) are the reader's to install; --check names any missing.
@@ -93,7 +101,20 @@ _kernel: $(web)/node_modules/unkernel
 	tar -xJf build/tools/$(zig_tarball) -C build/tools; fi
 	@mkdir -p build/zig-global-cache build/zig-local-cache
 	@$(RUN_STAGE) "Check the kernel build tools" sh -c 'cd $(kernel_tree) && $(kernel_env) ./setup.sh --check'
-	@$(RUN_STAGE) "Build the kernel (about 12 minutes)" sh -c 'cd $(kernel_tree) && $(kernel_env) ./setup.sh'
+	@set -e; cd $(kernel_tree); . guest/base/pins.sh; \
+	if test -f vendor/downloads/$$BUSYBOX_STATIC_APK && echo "$$BUSYBOX_STATIC_SHA256  vendor/downloads/$$BUSYBOX_STATIC_APK" | sha256sum -c --status 2>/dev/null; then :; \
+	elif curl -fsI "$$BUSYBOX_STATIC_URL" >/dev/null 2>&1; then :; \
+	else echo "Pinned busybox-static is gone from Alpine; using the current one from v$$BUSYBOX_ALPINE."; \
+	v=$$(curl -fs https://dl-cdn.alpinelinux.org/alpine/v$$BUSYBOX_ALPINE/main/aarch64/APKINDEX.tar.gz | tar -xzOf - APKINDEX | awk '$$0=="P:busybox-static"{f=1} f&&/^V:/{print substr($$0,3); exit}'); \
+	test -n "$$v"; apk="busybox-static-$$v.apk"; mkdir -p vendor/downloads; \
+	curl -fL --retry 3 -o vendor/downloads/$$apk https://dl-cdn.alpinelinux.org/alpine/v$$BUSYBOX_ALPINE/main/aarch64/$$apk; \
+	sha=$$(sha256sum vendor/downloads/$$apk | cut -d' ' -f1); \
+	sed -i "s/^BUSYBOX_STATIC_APK=.*/BUSYBOX_STATIC_APK=\"$$apk\"/" guest/base/pins.sh; \
+	sed -i "s/^BUSYBOX_STATIC_SHA256=.*/BUSYBOX_STATIC_SHA256=$$sha/" guest/base/pins.sh; fi
+	@$(RUN_STAGE) "Build the kwemu library" sh -c 'cd $(kernel_tree) && $(kernel_env) $(CURDIR)/$(zig) build -Dkwemu-jit=true'
+	@$(RUN_STAGE) "Build the kernel (about 12 minutes)" sh -c 'cd $(kernel_tree) && $(kernel_env) ./kernel/build.sh kernel && $(kernel_env) ./kernel/build.sh smp'
+	@$(RUN_STAGE) "Build the data disk template" sh -c 'cd $(kernel_tree) && $(kernel_env) ./kernel/build.sh datadisk || true'
+	@$(RUN_STAGE) "Bundle the base initramfs" sh -c 'cd $(kernel_tree) && KW_SMP=1 $(kernel_env) ./kernel/build.sh base'
 	@set -e; test -f $(kernel_bundle)/unkernel.wasm; cp $(kernel_bundle)/*.wasm $(web)/node_modules/unkernel/dist/; \
 	touch $(web)/node_modules/unkernel; rm -rf $(site)/unkernel
 	@$(MAKE) --no-print-directory $(site)/unkernel

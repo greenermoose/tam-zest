@@ -133,8 +133,16 @@ static-after-extern declaration in its patched kernel header; 22 is the
 version upstream tests. On Arch Linux, the clang22, lld22 and llvm22
 packages provide it, and make kernel puts /usr/lib/llvm22/bin first in
 PATH for the kernel build. cmake, ninja and bc are needed too; unkernel's
-own setup.sh --check names anything missing. Upstream says the first
-build takes about 12 minutes and uses 5 GiB of disk.
+own setup.sh --check names anything missing. `make kernel` runs
+upstream's steps up to the bundle; it skips upstream's distro images
+and guest Vulkan, which the demo does not use. If Alpine has deleted
+the pinned busybox-static package, it fetches the current one from
+the same Alpine release and re-pins it in the build tree.
+
+Measured on 2026-12-24 on bosgame-tamlinux, resumed from an earlier
+partial build: finishing the kernel compile took 307 seconds and
+bundling it 91 seconds, on top of about 20 minutes built by a failed
+clang 23 attempt. The build tree was 5.1 GB.
 
 
 SOURCE FOR THE READY-MADE BUILD

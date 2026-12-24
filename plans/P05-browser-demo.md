@@ -1,6 +1,6 @@
 # P05 — Tamlinux in a browser tab
 
-**Status** In progress. Current version 0.5.4. Next: BD06, under Work slices.
+**Status** In progress. Current version 0.5.4. Next: BD07 and BD08, both waiting for Fred, under Work slices.
 
 ## Goal
 
@@ -131,22 +131,22 @@ for the demo are under Decided.
 
 ### BD06 — Compile the kernel too (0.5.4)
 
-- **Status:** todo
+- **Status:** done 2026-12-24, 0.5.4 ([record](../work/W35-kernel-built))
 - **Who:** agent
 - **Needs:** BD05
-- **Work:** Add `make kernel`, on Linux only and never part of `make`. It
-  builds unkernel's WebAssembly files from the source of the release that
-  `src/web/pins.mk` names. By unkernel's own figures it takes 12 minutes and 5
-  GB, with Zig 0.16, Node 24 and clang 21. Ask Fred before installing a
-  package.
-- **Checks:** The demo passes `make check` with the kernel built this way.
+- **Work:** `make kernel` is in `src/web/web.mk`: Linux only, never part
+  of `make`. It clones the pinned release, fetches Zig 0.16.0 with its
+  hash checked, runs upstream's steps up to the bundle (zig build, the
+  up and SMP kernels, the data disk, the base initramfs, the bundle)
+  and puts the built `unkernel.wasm` in place of the downloaded one.
+  It skips upstream's distro images and guest Vulkan, which the demo
+  does not use. `/usr/lib/llvm22/bin` goes first in PATH for this
+  build, because the pinned kernel does not compile with clang 23
+  (see W34). Fred approved installing clang22/lld22/llvm22.
+- **Checks:** `make check` passes with the built kernel (console,
+  desktop, Chromium and both terminals in its screenshots). Plain
+  `make` passes too. See [W35](../work/W35-kernel-built).
 - **Done when:** README explains the command, with measured time and space.
-- **Blocked:** 2026-12-24. `make kernel` is written and its first build
-  ran, but the pinned kernel does not compile with clang 23 (a
-  static-after-extern declaration in its patched header; 22 is
-  upstream's tested version). Needs Fred's approval to install
-  clang22/lld22/llvm22, then re-run `make kernel` (setup.sh resumes)
-  and `make check`. See [W34](../work/W34-kernel-clang22).
 
 ### BD07 — Windows
 
@@ -241,6 +241,16 @@ files, and each printed its version in the ARM64 guest.
   BusyBox 1.37.0 sources and Alpine's distfiles archive (e1213d7), and pack
   uses a sorted `find` list with `tar --no-recursion -T -` because BSD tar
   has no `--sort=name` (594fb6f). See W33 for the GPL links assessment.
+- **BD06 outcome (2026-12-24).** `make kernel` builds the bundle with
+  clang 22 (Fred approved `pkexec pacman -S clang22 lld22 llvm22`) and
+  `make check` passes with it (W35). Two changes from the first recipe:
+  it runs upstream's steps only up to the bundle, skipping the distro
+  images and guest Vulkan; and when Alpine has deleted the pinned
+  busybox-static apk (r32 is gone; r35 is current), it fetches the
+  current one from the same Alpine release and re-pins it in the
+  cloned tree. Resumed figures: 307 s to finish compiling, 91 s to
+  bundle, 5.1 GB for `build/kernel-src`, on top of about 20 minutes
+  from the failed clang 23 attempt (W34).
 - **Where to build.** Copy the checkout to `/tmp`. A build takes 3 to 4 minutes
   and 4 GB, and a second one much less. On bosgame, spare Alpine's servers
   first:
