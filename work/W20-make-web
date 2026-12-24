@@ -32,6 +32,10 @@ FAILED
   - A first read test reported no errors, because it searched for the wrong
     text and ran with more memory free.
 
+VERIFIED
+
+  A fresh git clone built with make web and passed make web-check.
+
 HANDOFF
 
   Hosting: GitLab.com allows 1 GB for a Pages site. Its issue tracker says
