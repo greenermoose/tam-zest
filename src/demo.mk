@@ -8,6 +8,9 @@ export ATOM_PREFIX := $(LIBTAM_PREFIX)
 export ZEST_PKG_CONFIG := $(shell command -v pkg-config 2>/dev/null)
 export PKG_CONFIG := $(CURDIR)/src/cross/bin/pkg-config
 export PATH := $(CURDIR)/src/cross/bin:$(PATH)
+ifeq ($(shell uname -s),Darwin)
+export PATH := $(CURDIR)/src/cross/mac:$(PATH)
+endif
 cross := $(CURDIR)/src/cross/cc
 # -w: the components have their own checks for warnings.
 part = $(MAKE) -s -C build/src/$(1) CC="$(cross) -w" MAKE_TIMER="$(CURDIR)/src/cross/timer"
@@ -15,10 +18,18 @@ part = $(MAKE) -s -C build/src/$(1) CC="$(cross) -w" MAKE_TIMER="$(CURDIR)/src/c
 # a setting from other files, and the files built here do not need that.
 old_make := sed 's/: private /: /'
 flags := -O2 -g -I$(CURDIR)/src/compat
+# The other C programs install themselves here, as they would on a computer.
+# guest-pack.sh copies this folder into the image.
+extra := $(dir $(DEST))extra
+programs := tam-moon tam-edit tam-grid tam-view tam-knox tam-keys tam-clif \
+            tam-dump tam-file tam-ring tam-math
 
 .PHONY: all
 all:
-	+$(call part,libtam) PREFIX=$(LIBTAM_PREFIX) install-core install-dbus install-wire install-keymap install-kms install-tam-session
+# make 3.81 takes the first pattern rule that fits, so libtam's render files
+# get its core rule, which does not make their folder.
+	mkdir -p build/src/libtam/build/render
+	+$(call part,libtam) PREFIX=$(LIBTAM_PREFIX) install-core install-dbus install-wire install-keymap install-kms install-tam-session install-render
 	+$(call part,tam-atom) PREFIX=$(ATOM_PREFIX) install
 	+$(old_make) build/src/tam-pane/Makefile | $(call part,tam-pane) -f - CFLAGS="$(flags)" build/tam-pane
 	+$(call part,tam-last) all
@@ -32,3 +43,5 @@ all:
 	install -m644 src/init.lua src/layout.json src/menu.jsonc "$(DEST)"
 # tic names this folder t on Linux and 74 on macOS.
 	install -m644 build/src/tam-last/build/terminfo/*/tam-last* "$(DEST)/terminfo/t"
+	rm -rf "$(extra)"
+	+set -e; for p in $(programs); do $(call part,$$p) PREFIX=/usr DESTDIR="$(extra)" install; done

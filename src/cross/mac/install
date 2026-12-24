@@ -1,0 +1,12 @@
+#!/bin/sh
+# The components install with GNU's -D, which makes the folders above a file.
+# Apple's install gives -D another meaning. demo.mk puts this first in PATH on
+# macOS only.
+case $1 in
+  -D) shift ;;
+  -Dm*) mode=${1#-Dm}; shift; set -- -m "$mode" "$@" ;;
+  *) exec /usr/bin/install "$@" ;;
+esac
+for last; do :; done
+mkdir -p "$(dirname "$last")"
+exec /usr/bin/install "$@"

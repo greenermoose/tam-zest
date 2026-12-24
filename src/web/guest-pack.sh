@@ -7,6 +7,9 @@ rm -rf "$D"
 mkdir -p "$S/opt"
 cp -R /mnt/out/tam-zest "$D"
 chown -R 0:0 "$D"
+# The other programs, installed under /usr as their own make install left them.
+cp -R /mnt/out/extra/. "$S/"
+(cd /mnt/out/extra && find . -type f) | (cd "$S" && xargs chown 0:0)
 cat /mnt/web/ready.lua >> "$D/init.lua"
 cp /mnt/web/welcome.html "$D/welcome.html"
 install -Dm644 /mnt/web/chromium-policy.json "$S/etc/chromium/policies/managed/tamlinux.json"
@@ -20,7 +23,7 @@ echo tamlinux > "$S/etc/hostname"
 mkdir "$D/shaders"
 [ "$1" = draft ] || tar -C "$D/shaders" -xf /mnt/out/shaders.tar
 chown -R 1000:1000 "$D/shaders"
-if chroot "$S" sh -c 'for f in /opt/tam-zest/tam-*; do ldd $f; done 2>&1 | grep -iE "not found|error"'; then exit 1; fi
+if chroot "$S" sh -c 'for f in /opt/tam-zest/tam-* /usr/bin/tam-*; do ldd $f; done 2>&1 | grep -iE "not found|error loading|error relocating"'; then exit 1; fi
 test -e "$S/usr/share/icons/Adwaita/cursors/default"
 apk --root "$S" --no-network list -I 2>/dev/null | cut -d' ' -f1 | sort > /mnt/out/packages.txt
 # Higher levels take many minutes in the guest and save little.

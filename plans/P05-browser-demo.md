@@ -1,6 +1,6 @@
 # P05 — Tamlinux in a browser tab
 
-**Status** In progress. Current version 0.4.8. Next: BD01, under Work slices.
+**Status** In progress. Current version 0.5.0. Next: BD02, under Work slices.
 
 ## Goal
 
@@ -38,7 +38,7 @@ for the demo are under Decided.
 
 ### BD01 — The C programs (0.5.0)
 
-- **Status:** todo
+- **Status:** done 2026-12-24, 0.5.0 ([record](../work/W29-c-programs))
 - **Who:** agent
 - **Needs:** none
 - **Work:** Add tam-moon, tam-edit, tam-grid, tam-view, tam-knox, tam-keys,

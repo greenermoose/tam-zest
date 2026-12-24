@@ -121,6 +121,42 @@ Choose Go > Leave Tamlinux to return to the console. The demo has no
 network, and everything in it is gone when you close the tab.
 
 
+WHAT IS IN THE DEMO
+
+Besides the desktop, these programs are installed. Start them by name, at
+the console prompt or in a terminal on the desktop.
+
+    tam-edit      text editor
+    tam-view      file viewer
+    tam-file      file manager
+    tam-grid      spreadsheet for CSV, JSON and similar files
+    tam-dump      binary and program file inspector
+    tam-knox      Git workbench and file viewer
+    tam-clif      mail reader
+    tam-ring      access tokens and passwords for mail programs
+    tam-moon      runs Lua 5.5 scripts, with the ffi and bit modules
+
+Two open windows, so start them in a terminal on the desktop:
+
+    tam-math      calculator
+    tam-keys      list of keyboard shortcuts
+
+What does not work here:
+
+    tam-knox      The demo has no git, so it finds no repositories.
+    tam-clif      There is no network and no mail. With no account set up
+                  it shows sample messages.
+    tam-ring      It has no account to give a token for. Its password
+                  prompt, tam-ring-polkit, needs a system service (D-Bus
+                  and polkit) that the demo does not run.
+    tam-keys      It lists the shortcuts without the written reasons for
+                  them. We have not tried its text macros.
+    tam-moon      On ARM64 it has no compiler and runs as plain Lua does.
+
+tam-hide, which locks the screen, is left out. It asks for your password
+through PAM, and the demo has no login.
+
+
 REMOVAL
 
 Close the tab, press Ctrl+C where the server runs, and delete this folder.
@@ -131,8 +167,8 @@ CHECKS
 
 make check tests the web server with the compiler's memory checks on. It
 opens the page in a private headless Chromium and tests the console, the
-desktop, typing, tags and Chromium's sandbox. src/web/README.md
-has the details.
+desktop, typing, tags, Chromium's sandbox and each of the programs above.
+src/web/README.md has the details.
 
 
 OLDER VERSIONS

@@ -52,7 +52,9 @@ sources.
 This opens the page in a private headless Chromium. It types at the console
 prompt, starts the desktop, types and clicks the tag buttons there, and opens
 Chromium, whose page processes must be sandboxed. Then it leaves the desktop,
-uses the prompt again and starts the desktop a second time.
+uses the prompt again and starts the desktop a second time. It runs every other
+program with `--version` and opens each one, terminal programs at the console
+prompt and window programs on the desktop (`check-programs.mjs`).
 
 At the same time it serves the page at 50 megabits a second. The prompt must
 come within 10 seconds, and the desktop within 60 seconds and 150 MB. It also
@@ -63,14 +65,15 @@ Pictures go to `build/web/shots`. More settings are at the top of `check.mjs`.
 
 `web.mk` has the steps, and make repeats only those whose inputs changed.
 
-1. Fetch the six components at the commits in `pins.mk`, and unkernel,
+1. Fetch the Tamlinux components at the commits in `pins.mk`, and unkernel,
    its Alpine image, wland and xterm.js at the versions in `src/web/pins.mk`.
    `SHA256SUMS` has their checksums. Fetch the Alpine packages that
    `image.lock` and `build.lock` name, with a checksum for each, and the
    source of mkfs.erofs, because Alpine's own cannot write zstd images.
 2. Compile the components for ARM64 with clang and lld (`src/demo.mk`),
    against Alpine's headers and libraries. The next build compiles only what
-   changed.
+   changed. The programs beside the desktop's own are installed by their own
+   `make install` into one folder, which `guest-pack.sh` copies into the image.
 3. In a guest that unkernel runs, add Chromium, libraries and wland's relay
    to Alpine (`guest-base.sh`). The guest uses no network.
 4. Run the demo once and save the drawing code that Mesa compiles

@@ -1,0 +1,45 @@
+W29 THE C PROGRAMS (0.5.0)
+
+Date: 2026-12-24
+AI harness: Claude Code 2.1.358
+AI model: claude-sonnet-5-6
+Continues: W28
+
+GUIDANCE
+
+  Fred: "Plan: Do the next work slice for tam-zest", then "Start the
+  plan".
+
+DONE
+
+  - tam-moon, tam-edit, tam-grid, tam-view, tam-knox, tam-keys, tam-clif,
+    tam-dump, tam-file, tam-ring and tam-math are in the image, installed
+    by their own make install. tam-hide is left out.
+  - tam-moon is pinned at 0.9.0, newer than Tamlinux's lock, for ARM64.
+  - make check runs each program with --version and opens each one
+    (src/web/check-programs.mjs). I looked at every picture.
+  - README says what is in the demo and what does not work. Tried: the
+    polkit prompt finds no system D-Bus, tam-knox finds no repositories
+    because the image has no git, tam-clif shows sample messages.
+  - Fixed: libtam-dbus got the D-Bus headers of the build computer.
+
+VERIFIED
+
+  - M1, macOS 27.2.1, /usr/bin/make 3.81: make and make check. At 50
+    Mbit/s the desktop was ready in 23 s after 113 MB.
+  - Linux: see WHATNOW for the builds of the committed tree.
+
+FAILED ON THE WAY
+
+  - With make 3.81 libtam's render files had no folder to go to.
+  - On macOS, Apple's linker refused -Wl,-E in tam-moon's helper, and
+    Apple's install has another -D.
+
+  Mac tools, all in a folder under /tmp, removed afterwards: Node 24 from
+  nodejs.org, Homebrew's llvm, lld, zstd and z3 files (run through small
+  scripts that set DYLD_LIBRARY_PATH), and Lua 5.5.0 and pkgconf compiled
+  from source.
+
+HANDOFF
+
+  - BD02 next: tam-bud and tam-alot, for the tam command and its help.

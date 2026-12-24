@@ -102,7 +102,7 @@ $(CURDIR)/$(web)/tools/wayland-scanner: $(web)/dl/wayland.tar.xz
 	cd $(web)/wayland && : > config.h && sed 's/@WAYLAND_VERSION[A-Z_]*@/0/' src/wayland-version.h.in > src/wayland-version.h && \
 	  cc -O2 -w -I. -Isrc -o $@ src/scanner.c src/wayland-util.c -lexpat
 
-$(web)/demo.stamp: pins.mk src/demo.mk $(wildcard src/*.c src/*.lua src/*.json* src/cross/* src/cross/bin/* src/compat/*/*) $(web)/sysroot.stamp
+$(web)/demo.stamp: pins.mk src/demo.mk $(wildcard src/*.c src/*.lua src/*.json* src/cross/* src/cross/bin/* src/cross/mac/* src/compat/*/*) $(web)/sysroot.stamp
 	$(MAKE) -f src/demo.mk SYSROOT=$(CURDIR)/$(web)/sysroot DEST=$(CURDIR)/$(web)/out/tam-zest
 	touch $@
 

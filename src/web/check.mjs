@@ -8,6 +8,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { browser as program } from "./browser.mjs";
+import { terminalPrograms, windowPrograms } from "./check-programs.mjs";
 
 const site = path.resolve(process.argv[2]);
 const shots = path.resolve(process.env.CHECK_SHOTS ?? path.join(site, "../shots"));
@@ -22,8 +23,8 @@ const browser = spawn(program, ["--headless=new", "--remote-debugging-port=0", `
   "--no-first-run", "--window-size=1280,800", ...(process.env.CHECK_FLAGS ?? "").split(" ").filter(Boolean), "about:blank"], { stdio: ["ignore", "ignore", "pipe"] });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let status = 1;
-// If something hangs, say so and end. A run takes about a minute.
-setTimeout(() => { problems.push("the check was still running after five minutes"); browser.kill(); }, 300000);
+// If something hangs, say so and end. A full run takes a few minutes.
+setTimeout(() => { problems.push("the check was still running after ten minutes"); browser.kill(); }, 600000);
 const problems = [];
 const need = (ok, text) => { if (!ok) problems.push(text); };
 try {
@@ -96,8 +97,13 @@ try {
   };
   // Run a shell command in the guest. exec() reads both outputs; a program whose output nobody reads can stall.
   const run = (command) => js(`demo.vm.exec("sh", ["-c", ${JSON.stringify(command)}]).then((r) => r.stdout)`);
-  // Ask the demo's compositor: tam-pane msg WHAT, with the desktop's own environment.
-  const msg = (what) => run(`export $(tr "\\0" "\\n" < /proc/$(pgrep -x tam-dock | head -n 1)/environ | grep -E "^(TAM_PANE_SOCKET|XDG_RUNTIME_DIR|WAYLAND_DISPLAY)="); /opt/tam-zest/tam-pane msg ${what}`);
+  // The desktop's own environment, for commands that need it.
+  const environment = `export $(tr "\\0" "\\n" < /proc/$(pgrep -x tam-dock | head -n 1)/environ | grep -E "^(TAM_PANE_SOCKET|XDG_RUNTIME_DIR|WAYLAND_DISPLAY)=")`;
+  // Ask the demo's compositor: tam-pane msg WHAT.
+  const msg = (what) => run(`${environment}; /opt/tam-zest/tam-pane msg ${what}`);
+  const helpers = { js, run, msg, shot, screen, typeConsole, until, need, environment };
+  // The full check also tries every other program.
+  const programs = process.env.CHECK_CHROMIUM && !process.env.CHECK_SAVE;
   await send("Page.navigate", { url: `http://localhost:${port}/${query}` });
   const slow = !!process.env.CHECK_MBIT;
   // Type before the prompt is there. Nothing may be lost.
@@ -217,10 +223,12 @@ try {
     await typeConsole("echo back-$?\n");
     need(await until(async () => (await screen()).includes("\nback-0"), 5000), "the prompt did not come back after the desktop");
     await shot("6-back");
+    if (programs) await terminalPrograms(helpers);
     await typeConsole("tam-desktop\n");
     need(await until(() => js("demo.desktop === 'on'"), 20000), "the desktop did not start a second time");
     const f = await js("new Promise((r) => { const c = demo.commits, t = performance.now(); setTimeout(() => r((demo.commits - c) / (performance.now() - t) * 1000), 1500); })");
     console.log("idle frames per second:", f.toFixed(1));
+    if (programs) await windowPrograms(helpers);
   }
   console.log("--- last log lines");
   console.log((await run("tail -n 15 /tmp/tam-desktop.log"))?.slice(-1500));

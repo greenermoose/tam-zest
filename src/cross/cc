@@ -3,7 +3,13 @@
 # lld. SYSROOT holds Alpine's headers and libraries, and ZEST is this checkout.
 # Programs that make itself runs while it builds are for this computer.
 case " $* " in
-  *" tools/gen-"* | */host/*) exec cc "$@" ;;
+  *" tools/gen-"*) exec cc "$@" ;;
+  */host/*)
+    # tam-moon links its helper with -Wl,-E, which Apple's linker refuses.
+    if [ "$(uname -s)" = Darwin ]; then
+      for a; do shift; [ "$a" = -Wl,-E ] || set -- "$@" "$a"; done
+    fi
+    exec cc "$@" ;;
 esac
 for gcc in "$SYSROOT"/usr/lib/gcc/*/*; do :; done
 # -s and the path map keep the builder's folder names out of the programs.

@@ -3,11 +3,11 @@ WHATNOW
 What tam-zest is doing now and what comes next. Read this first; revise it
 at the end of every session (work/README-work).
 
-Updated: 2026-12-24, with W28
+Updated: 2026-12-24, with W29
 
 STATE
 
-  0.4.8 on dev. tam-zest is the browser demo only. It starts with the
+  0.5.0 on dev. tam-zest is the browser demo only. It starts with the
   kernel's text console, and tam-desktop starts the desktop there (W26).
   make builds it, make serve shows it and make check tests it.
   make try runs a ready-made build (W21), but none is published. The web
@@ -15,13 +15,17 @@ STATE
   make, make check and make try pass on Linux and on the M1 with Apple's
   own make 3.81 (W28). Windows is not tried.
   The disk image is Alpine Linux 3.24 (W25), with the component versions
-  that Tamlinux itself runs.
+  that Tamlinux itself runs, except tam-moon, which is newer.
+  The image now holds Tamlinux's C programs (W29). README lists them and
+  says what does not work. make check starts each one.
+  make, make check pass on Linux, with make 3.81 too, and on the M1.
   The WSL and Mac app code is gone (W24). dc66f48 is the last commit that
   has it. P01, P02 and P03 are history.
 
 NEXT
 
-  BD01: the rest of the C programs, version 0.5.0. An agent can start now.
+  BD02: the tam command and its help pages, version 0.5.1. An agent can
+  start now.
 
   plans/P05-browser-demo.md, "Work slices", has the whole list, BD01 to
   BD08, with what each needs and how to check it. Take the first one that
@@ -36,7 +40,7 @@ WAITING FOR FRED
   - BD07: the Windows laptop, turned on, and how to reach it.
   - Whether to tell the unkernel project about the stall (W28).
   - BD08: in Tamlinux 0.10 he publishes the ready-made build on GitLab.
-  None of these holds up BD01 to BD06.
+  None of these holds up BD02 to BD06.
 
 REACHING THE M1
 
@@ -47,6 +51,14 @@ REACHING THE M1
 
 WATCH OUT
 
+  - The components assume GNU tools and GNU make 4. Three workarounds are
+    ours: src/demo.mk makes libtam's render folder (make 3.81 takes the
+    first pattern rule that fits), src/cross/mac/install gives Apple's
+    install the -D they use, and src/cross/cc drops -Wl,-E from tam-moon's
+    helper on macOS. libtam and tam-moon could fix theirs.
+  - A new component is not done until it has built on the M1. Linux hid
+    two of the three, and a D-Bus header taken from the build computer.
+  - The M1 keeps none of the build tools. W29 says how they were fetched.
   - Use only what make 3.81 knows in our make files. Later features fail
     on macOS. tam-bud's Makefile also has "private" (0.5.0).
   - Read large output from the guest in pieces under 64 kB (W28).

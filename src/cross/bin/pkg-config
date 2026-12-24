@@ -5,7 +5,13 @@
 export PKG_CONFIG_LIBDIR="$SYSROOT/usr/lib/pkgconfig:$SYSROOT/usr/share/pkgconfig"
 export PKG_CONFIG_PATH="$LIBTAM_PREFIX/lib/pkgconfig"
 case " $* " in
-  *libtam* | *tam-atom* | *--variable*) ;;
+  *--variable*) ;;
+  *libtam* | *tam-atom*)
+    # Our libraries are where they say. What they require, such as D-Bus for
+    # libtam-dbus, is inside SYSROOT.
+    out=$("$ZEST_PKG_CONFIG" "$@") || exit
+    printf '%s\n' "$out" | sed "s|-\([IL]\)/usr/|-\1$SYSROOT/usr/|g"
+    exit ;;
   *) export PKG_CONFIG_SYSROOT_DIR="$SYSROOT" ;;
 esac
 exec "$ZEST_PKG_CONFIG" "$@"

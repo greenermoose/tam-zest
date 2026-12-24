@@ -4,11 +4,11 @@
 computer: "Get a zest for Tamlinux". Version 0.4.4 removed the earlier WSL
 and Mac app code.
 
-- **Current version:** `0.4.8` (branch `dev`)
+- **Current version:** `0.5.0` (branch `dev`)
 - **Progress:** The page starts with the kernel's text console, and the desktop
   and Chromium start from there, on Alpine Linux. It builds and runs
-  on Linux and macOS. Next, slice BD01:
-  the rest of Tamlinux's C programs.
+  on Linux and macOS, with Tamlinux's C
+  programs. Next, slice BD02: the `tam` command and its help pages.
 - **Versioning:** Minor versions follow the phases. Patch versions mark
   milestones and fixes within a phase.
 
@@ -20,7 +20,7 @@ and Mac app code.
 | **PH02** | 0.2.x | Try Tamlinux on Windows through WSL | [P02-windows-app.md](plans/P02-windows-app.md) | Feasibility accepted for Tamlinux 0.8.6; retested at 0.3.5. Ended 2026-12-23 |
 | **PH03** | 0.3.x | A newcomer tries Tamlinux on a Mac | [P03-mac-app.md](plans/P03-mac-app.md) | Done for Tamlinux 0.8.7 (0.3.4). Ended 2026-12-23 |
 | **PH04** | 0.4.x | Try Tamlinux in a browser tab, starting from a text console | [P05-browser-demo.md](plans/P05-browser-demo.md) | In progress |
-| **PH05** | 0.5.x | All of Tamlinux in the browser demo | [P05-browser-demo.md](plans/P05-browser-demo.md) | Not started |
+| **PH05** | 0.5.x | All of Tamlinux in the browser demo | [P05-browser-demo.md](plans/P05-browser-demo.md) | In progress |
 
 ## Decided
 
@@ -99,7 +99,7 @@ By Fred on 2026-12-16:
 
 | Version | Milestone | Status |
 | --- | --- | --- |
-| **0.5.0** | The programs written in C (BD01) | Not started |
+| **0.5.0** | The programs written in C (BD01) | Done (2026-12-24) |
 | **0.5.1** | The `tam` command and its help pages (BD02) | Not started |
 | **0.5.2** | The commands that make sense in the demo (BD03, BD04) | Not started |
 | **0.5.3** | Rehearse the ready-made build (BD05) | Not started |
