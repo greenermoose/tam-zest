@@ -8,8 +8,9 @@ and Mac app code.
 - **Progress:** The page starts with the kernel's text console, and the desktop
   and Chromium start from there, on Alpine Linux. It builds and runs
   on Linux and macOS, with Tamlinux's C
-  programs and the `tam` command with its offline help pages. Next, slice
-  BD03: tam-stem's Lua commands on ARM64 (in tam-stem).
+  programs and the `tam` command with its offline help pages. BD03 is done
+  (libtam 0.35.1, tam-stem 0.3.17 on ARM64). Next, slice BD04: the tam-stem
+  commands that make sense in the demo.
 - **Versioning:** Minor versions follow the phases. Patch versions mark
   milestones and fixes within a phase.
 

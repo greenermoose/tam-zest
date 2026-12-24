@@ -3,7 +3,7 @@ WHATNOW
 What tam-zest is doing now and what comes next. Read this first; revise it
 at the end of every session (work/README-work).
 
-Updated: 2026-12-24, with W30
+Updated: 2026-12-24, with W31
 
 STATE
 
@@ -22,14 +22,18 @@ STATE
   pages, 26 MB staged. tam-upgrade and the grow installer are left
   out. make check shows tam --help, tam show and tam search.
   make, make check pass on Linux, with make 3.81 too, and on the M1.
+  BD03 is done in libtam 0.35.1 (f51ee68) and tam-stem 0.3.17 (2c80027):
+  tam.posix and tam-stem's Lua now use the ARM64 struct stat and open
+  flags, checked in the guest (W31). No tam-zest version change.
   The WSL and Mac app code is gone (W24). dc66f48 is the last commit that
   has it. P01, P02 and P03 are history.
 
 NEXT
 
-  BD03: tam-stem's Lua commands on ARM64, in tam-stem. An agent can
-  start now. This slice changes tam-stem with its own version and
-  record there, and names its commit in P05 here.
+  BD04: the tam-stem commands that make sense in the demo (0.5.2). Its
+  needs (BD01, BD03) are done, so an agent can start now. Pin libtam
+  0.35.1 in pins.mk and run its install-lua into the image; see the BD03
+  outcome under "Facts for these slices" in P05.
 
   plans/P05-browser-demo.md, "Work slices", has the whole list, BD01 to
   BD08, with what each needs and how to check it. Take the first one that

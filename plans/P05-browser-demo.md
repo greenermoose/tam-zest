@@ -1,6 +1,6 @@
 # P05 — Tamlinux in a browser tab
 
-**Status** In progress. Current version 0.5.1. Next: BD03, under Work slices.
+**Status** In progress. Current version 0.5.1. Next: BD04, under Work slices.
 
 ## Goal
 
@@ -73,23 +73,29 @@ for the demo are under Decided.
 - **Done when:** Someone at the prompt can read the help without a network, and
   the limits in BD01 still hold. Record how much the image grew.
 
-### BD03 — tam-stem's Lua commands on ARM64 (in tam-stem)
+### BD03 — tam-stem's Lua commands on ARM64 (in tam-stem and libtam)
 
-- **Status:** todo
+- **Status:** done 2026-12-24, libtam 0.35.1 `f51ee68` and tam-stem 0.3.17
+  `2c80027` ([P06](P06-bd03-arm64-lua.md), [record](../work/W31-arm64-lua))
 - **Who:** agent
 - **Needs:** BD01
-- **Work:** This slice changes tam-stem, with its own version, tests and work
-  record there. Its Lua files declare `struct stat` and the flags of `open`
-  with x86-64 values. Give them the right ones for each `ffi.arch`. Start with
-  `src/commands/tam-browser-command` and
-  `src/desktop/native/browser_policy.lua`, `pam-transaction.lua` and
-  `defaults/native_recovery.lua`, then read every other file that calls
-  `ffi.cdef` (25 in 0.3.15).
-- **Checks:** tam-stem's `make test` passes on x86-64. In the demo's guest,
-  each changed file reads a file's size, type and owner correctly and refuses a
-  symbolic link where it should.
-- **Done when:** The fix is on tam-stem's `dev`, and this entry names the
-  commit.
+- **Work:** The review in P06 found the main fix is in libtam, not only
+  tam-stem: `tam.posix` carried the x86-64 `struct stat` and open flags, so
+  most tam-stem Lua read files wrongly on ARM64. libtam 0.35.1 chooses the
+  typedefs, `struct stat`, `O_DIRECTORY` and `O_NOFOLLOW` by `ffi.arch`
+  (`x64` unchanged, `arm64` added). tam-stem 0.3.17 does the same for
+  `tam-browser-command`'s own `tbc_stat`, takes both flags from `tam.posix`
+  in `browser_policy.lua`, `pam-transaction.lua` and `native_recovery.lua`,
+  and replaces the bare `0x20000` in `defaults/convert.lua`. Every other
+  `ffi.cdef` file was re-read: none declares `struct stat` itself.
+- **Checks:** `make test` passes in libtam and tam-stem on x86-64, and
+  `make check-man` in libtam. In the ARM64 guest, the new libtam test passes
+  (and fails with the old `posix.lua`); `tam-browser-command` resolves a test
+  entry, `native_recovery.read` refuses a link, `convert.lua plan` refuses a
+  symlinked lock, and `browser_policy.lua --check` and `pam-transaction.lua`
+  start with their own messages. No x86-64 flag value is left in tam-stem's
+  Lua files. See [W31](../work/W31-arm64-lua).
+- **Done when:** The fixes are on `dev` in libtam and tam-stem (above).
 
 ### BD04 — The commands that make sense in the demo (0.5.2)
 
@@ -186,6 +192,19 @@ files, and each printed its version in the ARM64 guest.
   x86-64 value of `O_DIRECTORY`, 0x10000, means `O_DIRECT` there. `char` has no
   sign. Alpine's headers in `build/web/sysroot` have the layout of `struct
   stat`.
+- **BD03 outcome (2026-12-24).** libtam 0.35.1 `f51ee68` and tam-stem 0.3.17
+  `2c80027` fix `struct stat` and the open flags on ARM64; the guest check in
+  [W31](../work/W31-arm64-lua) passes with them and fails with the old
+  `posix.lua`. Facts for BD04: `pins.mk` takes its commits from
+  `components.lock`, whose libtam is older than this fix, so BD04 must pin
+  libtam 0.35.1 and say why, as it does for tam-moon. The image does not hold
+  libtam's Lua modules yet; tam-stem looks for them in
+  `/usr/share/tamlinux/lua`, so `src/demo.mk` must also run libtam's
+  `install-lua`. `tam.re` needs the PCRE2 library (`libpcre2-8.so`), which
+  the bare guest does not have; check that the image does. The guest's
+  BusyBox `stat -c '%s %f %u %g %Y'` works, so the libtam test runs there as
+  root (stub `tam.re` only to load the test file; the stat test itself does
+  not call it).
 - **Where to build.** Copy the checkout to `/tmp`. A build takes 3 to 4 minutes
   and 4 GB, and a second one much less. On bosgame, spare Alpine's servers
   first:

@@ -1,0 +1,57 @@
+W31 ARM64 LUA FIXES (BD03, records only)
+
+Date: 2026-12-24
+AI harness: Muse Code
+AI model: muse-ember-1.1
+Commits: libtam f51ee68 (0.35.1), tam-stem 2c80027 (0.3.17)
+
+GUIDANCE
+
+  Fred: "Do the next work slice of tam-zest" (with plan approval to go).
+  BD03 in plans/P05-browser-demo.md, detailed in
+  plans/P06-bd03-arm64-lua.md. Records only here; no tam-zest version
+  change (still 0.5.1).
+
+DONE
+
+  libtam 0.35.1: tam.posix chooses nlink_t/blksize_t widths, struct stat
+  and O_DIRECTORY/O_NOFOLLOW by ffi.arch (x64 unchanged, arm64 added,
+  anything else a plain error), with a new test against `stat -c` and
+  both flags (libtam work/W70). tam-stem 0.3.17: tam-browser-command
+  chooses its own tbc_stat by ffi.arch; browser_policy, pam-transaction,
+  native_recovery and convert take the flags from tam.posix
+  (tam-stem work/W54). tam-stem 0.3.17 was KB27's planned version, so
+  KB27 moved to 0.3.18 in tam-stem P02/ROADMAP and tamlinux P40
+  (09f73a3). All three pushed to dev.
+
+CHECKED IN THE ARM64 GUEST
+
+  Staged a folder for src/web/guest-run.mjs (node_modules link, copied
+  dl, out/ holding usr from build/web/out/extra, the new libtam and
+  tam-stem side by side, and the old posix.lua), then ran one script as
+  root with tam-moon:
+
+  - ffi.arch=arm64, O_DIRECTORY=4000, O_NOFOLLOW=8000.
+  - BusyBox `stat -c '%s %f %u %g %Y'` works in the guest.
+  - The new libtam test passed with the fixed posix.lua and failed with
+    the old one: "expected 33184, got 1234" (the old layout read the
+    uid field as the mode).
+  - tam-browser-command x.desktop printed ["/bin/true"] (rc=0).
+  - native_recovery.read read root's file and refused a link to it.
+  - convert.lua plan: "cannot open lock" (rc=1) with the lock a symlink.
+  - browser_policy.lua --check: "No supported native browser policy
+    directory is installed" (rc=1), no traceback.
+  - pam-transaction.lua bare: "missing required arguments" (rc=2).
+
+  x86-64: make test passed in libtam and tam-stem before and after the
+  changes (tam-stem 201 units, 0 failed, 23 skipped, as before), and
+  make check-man in libtam.
+
+NEXT
+
+  BD04 (0.5.2): the tam-stem commands that make sense in the demo. Its
+  needs (BD01, BD03) are now done. Facts added under "Facts for these
+  slices" in P05: pin libtam 0.35.1 in pins.mk, run libtam's
+  install-lua into the image, and check the image holds libpcre2-8 for
+  tam.re. About ten tam-twig Lua scripts declare struct stat too; they
+  are not in the demo and stay out of BD04.

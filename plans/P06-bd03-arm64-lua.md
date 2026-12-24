@@ -1,6 +1,7 @@
 # P06 — BD03: tam-stem's Lua commands on ARM64
 
-**Status** Not started. Supports slice BD03 of
+**Status** Done 2026-12-24: libtam 0.35.1 `f51ee68`, tam-stem 0.3.17
+`2c80027` (record: [W31](../work/W31-arm64-lua)). Supports slice BD03 of
 [P05](P05-browser-demo.md#bd03--tam-stems-lua-commands-on-arm64-in-tam-stem).
 Reviewed 2026-12-24 against libtam 0.35.0 and tam-stem 0.3.16.
 
