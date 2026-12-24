@@ -1,4 +1,9 @@
-libtam = fc9adb1901cff04d1c8f8c15d5c39bf5d0525a39
+# 0.35.1, newer than Tamlinux's own lock: its tam.posix reads files
+# correctly on ARM64 (BD03).
+libtam = f51ee68d75803b05f99419a5bf5ddc96fb784fbb
+# 0.3.17, newer than Tamlinux's own lock: its Lua commands are fixed
+# for ARM64 (BD03); BD04 adds the ones that make sense in the demo.
+tam-stem = 2c8002779d502c2a0802504c71fc22faa34d3df4
 tam-atom = 7cd6960c9a35eefa56b2bd17b359d9a74fc5a8f0
 tam-pane = b032a4871f284d665b433a5cd111cfb15efb2af7
 tam-last = 4dd50b1346780170b2e83b9cdd34cb28d688aad4

@@ -1,0 +1,105 @@
+W32 TAM-STEM COMMANDS IN THE DEMO (BD04, 0.5.2)
+
+Date: 2026-12-24
+AI harness: Muse Code
+AI model: muse-ember-1.1
+Continues: W31
+
+GUIDANCE
+
+  Fred: "Do the next work slice for tam-zest", then "go" on the plan.
+  BD04 in plans/P05-browser-demo.md. One slice: the tam-stem commands
+  that make sense in the demo, version 0.5.2.
+
+AUDIT
+
+  All 174 entries in the pinned tam-stem (2c80027) src/commands were
+  classified against BD04's rule: keep only what can do its work with
+  no network, sound, battery, Bluetooth or other hardware, no package
+  manager, no login manager and no system services. Each script's
+  shebang and the other programs it calls were checked, not just its
+  name. 173 entries have a Makefile; tam-webapp-handler-hey is a lone
+  LICENSE, so tam-stem's own install-commands skips it too. 17 are
+  kept; 157 are left out under the kinds README now names: host
+  hardware and service settings, installing software or sudo, the
+  network or another computer, services the demo does not run (the
+  journal, D-Bus notifications, the file portal, the host shell's
+  menus), theme and session setup for host programs, launchers for
+  terminals, editors, browsers and agents the demo does not have,
+  and tools the demo lacks (git for tam-work, jq, ImageMagick and
+  ffmpeg for the transcoders). Two near misses: tam-default-browser
+  and tam-default-terminal write their files but end by sending a
+  desktop notification, so they fail in the demo; tam-file-select
+  needs the XDG portal, which the demo has no service for.
+
+DONE
+
+  - Kept (17): tam-open (the one native command, cross-compiled; it
+    needs Alpine file-dev at build time only), tam-browser-command
+    and tam-settings-preserve (Lua), and 14 bash scripts:
+    tam-cmd-present, tam-cmd-terminal-cwd, tam-default-editor,
+    tam-font-current, tam-font-list, tam-hook, tam-launch-or-focus,
+    tam-prompt, tam-show-done, tam-show-logo, tam-system-stats,
+    tam-toggle, tam-toggle-enabled, tam-toggle-idle.
+  - pins.mk: tam-stem joins at 2c80027 (0.3.17, the BD03-tested
+    commit, newer than tamlinux's lock, said in pins.mk); libtam
+    moves to f51ee68 (0.35.1) as BD03's facts require. Makefile
+    fetches tam-stem. src/web/pins.mk adds file-dev to
+    build_packages; build.lock gains file-dev-5.47-r2 and its
+    libmagic-5.47-r2 dependency (the libmagic hash already in
+    image.lock). The runtime libmagic was already in the image.
+  - src/demo.mk installs only the kept commands (never tam-stem's
+    install-commands), runs libtam's install-lua into
+    /usr/share/tamlinux/lua, and links /usr/bin/lua to tam-moon so
+    the Lua scripts' shebangs and tam-session-init's /usr/bin/lua
+    path style work in the guest.
+  - src/web/guest-pack.sh lists /opt/tam-zest/tam-clam in the
+    guest's /etc/shells: tam-cmd-terminal-cwd trusts only listed
+    shells, and the demo's shell is tam-clam.
+  - README lists the kept commands and names the kinds left out.
+
+VERIFIED IN THE GUEST (make check, check-desktop)
+
+  - The 12 version-printing programs still print theirs (now
+    against libtam 0.35.1); the new scripts are tried by name.
+  - Console, each tried once: tam-cmd-present (present and absent),
+    tam-show-logo, tam-default-editor tam-edit then read back,
+    tam-font-current ("DejaVu Sans Mono"), tam-font-list,
+    tam-hook running a ~/.config hook, tam-toggle on/off with
+    tam-toggle-enabled, tam-toggle-idle status off/on/off (through
+    tam-settings-preserve), tam-prompt confirm y (rc 0) and empty
+    (rc 1) and input printing "hello", tam-system-stats bare and
+    --bar-widget, tam-browser-command chromium.desktop,
+    tam-open --version (0.2.1), tam-settings-preserve leaving a
+    snapshot directory, tam-open a.txt opening tam-edit, and
+    tam-show-done waiting for a key at the console.
+  - Desktop: tam-launch-or-focus opened a tam-last terminal in
+    /tmp/s (new window, focused), tam-cmd-terminal-cwd printed
+    /tmp/s for it, and tam-launch-or-focus tam-last focused it.
+  - make check passes whole. At 50 Mbit/s: desktop ready in
+    22,115 ms after 115.1 MB sent (BD01 limits 60 s, 150 MB hold).
+    Disk image 392,507,392 bytes (W30's was 392,347,648).
+  - make 3.81 (built per P05's recipe): make and make check-desktop
+    pass with it first in PATH.
+
+FAILED ON THE WAY
+
+  - The version loop's skip list matched only its first pattern, so
+    the kept scripts showed as version failures. Fixed by prefixing
+    every alternative.
+  - BusyBox env has no -C, and a foreground tam-launch-or-focus in
+    the check shell never returns (it execs the terminal), which
+    hung one check run until it was stopped. The test now launches
+    in the background and changes directory before launching.
+  - tam-prompt writes its prompt to /dev/stderr when its output
+    file does not exist; appending to the check's stderr pipe is
+    denied in the guest. Pre-creating the output file fixes it.
+  - The M1 did not answer (ssh: no route to host), so BD04 was not
+    tried there. BD04's checks do not name the M1; BD05 asks for it
+    again if it answers. WHATNOW's warning stands: Linux hid
+    guest-only faults before, so treat untried-on-M1 as a gap.
+
+NEXT
+
+  BD05 (0.5.3): rehearse make pack and make try from fresh clones,
+  on the M1 too if it answers. Its needs (BD02, BD04) are done.

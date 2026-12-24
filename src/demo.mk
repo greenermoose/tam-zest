@@ -23,6 +23,14 @@ flags := -O2 -g -I$(CURDIR)/src/compat
 extra := $(dir $(DEST))extra
 programs := tam-moon tam-edit tam-grid tam-view tam-knox tam-keys tam-clif \
             tam-dump tam-file tam-ring tam-math
+# tam-stem commands kept for the demo (BD04, see P05). The rest need a
+# network, hardware, a package manager, a system service, or a program
+# the demo does not have; README names the kinds.
+stem_scripts := tam-browser-command tam-cmd-present tam-cmd-terminal-cwd \
+  tam-default-editor tam-font-current tam-font-list tam-hook \
+  tam-launch-or-focus tam-prompt tam-settings-preserve tam-show-done \
+  tam-show-logo tam-system-stats tam-toggle tam-toggle-enabled \
+  tam-toggle-idle
 
 .PHONY: all
 all:
@@ -54,3 +62,13 @@ all:
 	+$(old_make) build/src/tam-bud/Makefile | $(call part,tam-bud) -f - PREFIX=/usr DESTDIR="$(extra)" _install-layout
 	rm -f "$(extra)/usr/bin/tam-upgrade"
 	rm -rf "$(extra)/usr/lib/tamlinux/grow"
+# tam-stem commands (BD04): tam-open is the one native command kept.
+# Install only the kept ones: tam-stem's own install-commands would
+# build every native command.
+	+$(call part,tam-stem) -C src/commands/tam-open install PREFIX=/usr DESTDIR="$(extra)"
+	+set -e; for p in $(stem_scripts); do $(MAKE) -s -C build/src/tam-stem/src/commands/$$p install PREFIX=/usr DESTDIR="$(extra)"; done
+# The Lua modules the stem scripts require (tam-settings-preserve looks
+# in /usr/share/tamlinux/lua), and a lua name for their
+# #!/usr/bin/env lua shebangs. tam-moon is the demo's Lua.
+	+$(call part,libtam) PREFIX=/usr DESTDIR="$(extra)" install-lua
+	ln -sf tam-moon "$(extra)/usr/bin/lua"

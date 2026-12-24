@@ -1,6 +1,6 @@
 # P05 — Tamlinux in a browser tab
 
-**Status** In progress. Current version 0.5.1. Next: BD04, under Work slices.
+**Status** In progress. Current version 0.5.2. Next: BD05, under Work slices.
 
 ## Goal
 
@@ -99,7 +99,7 @@ for the demo are under Decided.
 
 ### BD04 — The commands that make sense in the demo (0.5.2)
 
-- **Status:** todo
+- **Status:** done 2026-12-24, 0.5.2 ([record](../work/W32-tam-stem-commands))
 - **Who:** agent
 - **Needs:** BD01, BD03
 - **Work:** Go through every command in tam-stem's `src/commands`. Keep one if
@@ -205,6 +205,25 @@ files, and each printed its version in the ARM64 guest.
   BusyBox `stat -c '%s %f %u %g %Y'` works, so the libtam test runs there as
   root (stub `tam.re` only to load the test file; the stat test itself does
   not call it).
+- **BD04 outcome (2026-12-24).** Of 174 entries in tam-stem 2c80027's
+  `src/commands` (173 with Makefiles), 17 are in the demo: tam-open
+  (native; `file-dev` joined `build_packages` and `build.lock`, its
+  runtime `libmagic` was already in `image.lock`), `tam-browser-command`
+  and `tam-settings-preserve` (Lua; demo.mk links `/usr/bin/lua` to
+  tam-moon and runs libtam's `install-lua`), and 14 bash scripts
+  (tam-cmd-present, tam-cmd-terminal-cwd, tam-default-editor,
+  tam-font-current, tam-font-list, tam-hook, tam-launch-or-focus,
+  tam-prompt, tam-show-done, tam-show-logo, tam-system-stats,
+  tam-toggle, tam-toggle-enabled, tam-toggle-idle). The rest fall
+  under README's named kinds. Near misses: tam-default-browser and
+  tam-default-terminal end by sending a notification, and
+  tam-file-select needs the XDG portal. `guest-pack.sh` lists the
+  demo's tam-clam in `/etc/shells` for tam-cmd-terminal-cwd. Pins:
+  tam-stem `2c80027` and libtam `f51ee68`, both newer than
+  `components.lock` (see pins.mk). Checks pass in the guest,
+  including tam-launch-or-focus opening a terminal in /tmp/s and
+  tam-cmd-terminal-cwd reporting it; make 3.81 passes; the M1 did not
+  answer, so BD04 is untried there (see W32).
 - **Where to build.** Copy the checkout to `/tmp`. A build takes 3 to 4 minutes
   and 4 GB, and a second one much less. On bosgame, spare Alpine's servers
   first:

@@ -139,6 +139,19 @@ the console prompt or in a terminal on the desktop.
                   tam show, tam search, tam man, tam info and tam tldr
                   read the guide in the image, with no network
 
+The demo also has the tam-stem commands that need nothing the demo
+lacks: tam-open, which opens a file with the installed program for
+its kind; tam-default-editor; tam-font-current and tam-font-list;
+tam-hook, which runs a script from your config folder; tam-toggle,
+tam-toggle-enabled and tam-toggle-idle, feature flags kept as files
+in your home folder; tam-prompt, confirmation and input prompts for
+scripts; tam-show-logo and tam-show-done; tam-system-stats;
+tam-browser-command, which says what command a browser's .desktop
+entry names; tam-settings-preserve, which snapshots a settings file
+before a command changes it; tam-cmd-present, which asks whether a
+command is there; and tam-cmd-terminal-cwd and tam-launch-or-focus,
+which work with the desktop.
+
 Two open windows, so start them in a terminal on the desktop:
 
     tam-math      calculator
@@ -158,6 +171,16 @@ What does not work here:
     tam-upgrade   Not in the demo. It installs or updates Tamlinux, so
                   it and the grow installer (lib/tamlinux/grow) are left
                   out of the image.
+    The other tam-stem commands are left out too. They change the host
+    computer's sound, display, battery, Bluetooth, network or time, or
+    restart its services. They install, remove or update software, or
+    need sudo. They need the network or another computer. They need a
+    system service the demo does not run: the journal, a login
+    manager, desktop notifications over D-Bus, or the file portal.
+    They restyle the host desktop's theme, set up a host session, or
+    launch terminals, editors, browsers or coding agents that are not
+    in the demo. Or they need a program the demo does not have, such
+    as git, jq, ImageMagick or ffmpeg.
 
 tam-hide, which locks the screen, is left out. It asks for your password
 through PAM, and the demo has no login.

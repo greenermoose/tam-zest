@@ -15,7 +15,7 @@ RUN_STAGE    = $(if $(MAKE_TIMER),$(MAKE_TIMER) run,sh -c 'label=$$1; shift; ech
 SOURCE ?= https://github.com/greenermoose
 repos := libtam tam-atom tam-pane tam-last tam-twig tam-clam \
          tam-moon tam-edit tam-grid tam-view tam-knox tam-keys tam-clif \
-         tam-dump tam-file tam-ring tam-math tam-bud tam-alot
+         tam-dump tam-file tam-ring tam-math tam-bud tam-alot tam-stem
 
 .PHONY: all clean _clean _sources $(addprefix build/src/,$(repos))
 all:

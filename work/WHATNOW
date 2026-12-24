@@ -3,11 +3,11 @@ WHATNOW
 What tam-zest is doing now and what comes next. Read this first; revise it
 at the end of every session (work/README-work).
 
-Updated: 2026-12-24, with W31
+Updated: 2026-12-24, with W32
 
 STATE
 
-  0.5.1 on dev. tam-zest is the browser demo only. It starts with the
+  0.5.2 on dev. tam-zest is the browser demo only. It starts with the
   kernel's text console, and tam-desktop starts the desktop there (W26).
   make builds it, make serve shows it and make check tests it.
   make try runs a ready-made build (W21), but none is published. The web
@@ -25,15 +25,22 @@ STATE
   BD03 is done in libtam 0.35.1 (f51ee68) and tam-stem 0.3.17 (2c80027):
   tam.posix and tam-stem's Lua now use the ARM64 struct stat and open
   flags, checked in the guest (W31). No tam-zest version change.
+  BD04 is done (W32): of tam-stem's 174 commands, the 17 that need
+  nothing the demo lacks are in the image (tam-open, the two Lua
+  commands, and 14 bash scripts); README names the kinds left out.
+  libtam is pinned at 0.35.1 and tam-stem at 0.3.17 in pins.mk, with
+  /usr/bin/lua linked to tam-moon for their shebangs. make check
+  passes, at 50 Mbit/s ready in 22 s after 115 MB, with make 3.81
+  too. The M1 did not answer, so BD04 is untried there.
   The WSL and Mac app code is gone (W24). dc66f48 is the last commit that
   has it. P01, P02 and P03 are history.
 
 NEXT
 
-  BD04: the tam-stem commands that make sense in the demo (0.5.2). Its
-  needs (BD01, BD03) are done, so an agent can start now. Pin libtam
-  0.35.1 in pins.mk and run its install-lua into the image; see the BD03
-  outcome under "Facts for these slices" in P05.
+  BD05: rehearse the ready-made build (0.5.3). Its needs (BD02, BD04)
+  are done. From fresh clones run make pack and make try (no Node in
+  PATH for try), on the M1 too if it answers — BD04 still wants its
+  M1 try. Publish nothing.
 
   plans/P05-browser-demo.md, "Work slices", has the whole list, BD01 to
   BD08, with what each needs and how to check it. Take the first one that

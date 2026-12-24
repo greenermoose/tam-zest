@@ -25,7 +25,7 @@ image_packages = bash mesa-egl mesa-gles mesa-gbm mesa-dri-gallium \
 # gcc has the start-up code that clang links into every program.
 build_packages = gcc musl-dev linux-headers mesa-dev libinput-dev dbus-dev \
   wayland-dev glib-dev gdk-pixbuf-dev libdrm-dev zstd-dev zstd-static \
-  zlib-dev zlib-static
+  zlib-dev zlib-static file-dev
 
 # The ready-made demo for make try. Fill in both once the file is published.
 ready =

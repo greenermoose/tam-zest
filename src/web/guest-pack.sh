@@ -16,6 +16,8 @@ install -Dm644 /mnt/web/chromium-policy.json "$S/etc/chromium/policies/managed/t
 # The console: a tam-clam prompt that says how to start the desktop.
 install -Dm755 /mnt/web/tam-desktop "$S/usr/local/bin/tam-desktop"
 ln -sfn /opt/tam-zest/tam-clam "$S/usr/local/bin/tam-clam"
+# tam-cmd-terminal-cwd trusts only shells listed in /etc/shells.
+grep -qx /opt/tam-zest/tam-clam "$S/etc/shells" || echo /opt/tam-zest/tam-clam >> "$S/etc/shells"
 install -m644 /mnt/web/console.sh "$S/etc/profile.d/zz-tamlinux.sh"
 sed -i '\|/usr/lib/kw/welcome|d' "$S/etc/inittab"
 echo tamlinux > "$S/etc/hostname"

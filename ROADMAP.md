@@ -4,13 +4,14 @@
 computer: "Get a zest for Tamlinux". Version 0.4.4 removed the earlier WSL
 and Mac app code.
 
-- **Current version:** `0.5.1` (branch `dev`)
+- **Current version:** `0.5.2` (branch `dev`)
 - **Progress:** The page starts with the kernel's text console, and the desktop
   and Chromium start from there, on Alpine Linux. It builds and runs
   on Linux and macOS, with Tamlinux's C
   programs and the `tam` command with its offline help pages. BD03 is done
-  (libtam 0.35.1, tam-stem 0.3.17 on ARM64). Next, slice BD04: the tam-stem
-  commands that make sense in the demo.
+  (libtam 0.35.1, tam-stem 0.3.17 on ARM64), and BD04: the tam-stem
+  commands that make sense in the demo. Next, slice BD05: rehearse the
+  ready-made build.
 - **Versioning:** Minor versions follow the phases. Patch versions mark
   milestones and fixes within a phase.
 
@@ -103,7 +104,7 @@ By Fred on 2026-12-16:
 | --- | --- | --- |
 | **0.5.0** | The programs written in C (BD01) | Done (2026-12-24) |
 | **0.5.1** | The `tam` command and its help pages (BD02) | Done (2026-12-24) |
-| **0.5.2** | The commands that make sense in the demo (BD03, BD04) | Not started |
+| **0.5.2** | The commands that make sense in the demo (BD03, BD04) | Done (2026-12-24) |
 | **0.5.3** | Rehearse the ready-made build (BD05) | Not started |
 | **0.5.4** | `make kernel` compiles the kernel too (BD06) | Not started |
 | Tamlinux 0.10 | Publish the ready-made build on GitLab | Waits for 0.10 |
