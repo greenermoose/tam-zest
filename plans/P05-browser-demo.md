@@ -1,6 +1,6 @@
 # P05 — Tamlinux in a browser tab
 
-**Status** In progress. Current version 0.4.8, not yet tried on Windows.
+**Status** In progress. Current version 0.4.8. Next: BD01, under Work slices.
 
 ## Goal
 
@@ -23,8 +23,192 @@ it. [wland](https://github.com/pithings/wland) shows the desktop's window.
 | 0.4.7 — Mac and Windows | A small C web server replaces the Node one, and also downloads and checks the ready-made build. Try the M1, and Edge on the Windows laptop. | `make try` works on both without Node, from a local copy of the file. `make` works on the M1. |
 | 0.4.8 — Apple's make | Build on macOS with make 3.81, the one Apple ships. | `make` and `make check` pass on the M1 with `/usr/bin/make`, and on Linux. |
 | 0.5.0 — C programs | Build every Tamlinux component written in C. | Each one starts in the demo, or the README says why it cannot. |
-| 0.5.1 — Lua commands | Port tam-moon's `ffi` module to ARM64, in tam-moon. Add the `tam-*` commands. | tam-moon's tests pass on ARM64 and x86-64. The commands that make sense in the demo work. |
+| 0.5.1 — Help | Add the `tam` command and its help pages. | They can be read at the prompt without a network. |
+| 0.5.2 — Commands | Add the `tam-*` commands. tam-moon's `ffi` module already runs on ARM64 (tam-moon 0.9.0). | The commands that make sense in the demo work. |
+| 0.5.3 — Ready-made build | Rehearse `make pack` and `make try` with everything in the image. | Both work from fresh clones, from a local copy of the file. |
+| 0.5.4 — Kernel | Add `make kernel`, which compiles unkernel's WebAssembly files too. | The demo passes its check with that kernel. |
 | Tamlinux 0.10 — Publish | Put the ready-made build in GitLab's Generic Package Registry. | Fred uploads it. `make try` works from a fresh clone. |
+
+## Work slices
+
+"Do the next work slice for tam-zest" means: do the first slice here whose
+Status is `todo`, whose Who is `agent`, and whose Needs are all `done`. One
+prompt is one slice. Read "Facts for these slices" below it first. Fred's rules
+for the demo are under Decided.
+
+### BD01 — The C programs (0.5.0)
+
+- **Status:** todo
+- **Who:** agent
+- **Needs:** none
+- **Work:** Add tam-moon, tam-edit, tam-grid, tam-view, tam-knox, tam-keys,
+  tam-clif, tam-dump, tam-file, tam-ring and tam-math to `pins.mk`, `repos` in
+  `Makefile` and `src/demo.mk`. Install them with their own `make install` into
+  a folder that `guest-pack.sh` copies into the image. Leave the desktop's
+  programs in `/opt/tam-zest`, because three are built specially for the demo.
+  Add a check that starts every program.
+- **README:** Add a section on what is in the demo and what cannot work there.
+  tam-hide locks the screen through PAM, and the demo has no login, so leave it
+  out. tam-clif starts, but there is no network for mail. tam-ring starts, but
+  there is no system service for it to ask. Confirm the last two by trying.
+- **Checks:** `make check` runs each program with `--version`. It also opens
+  each one, terminal programs at the console prompt and window programs on the
+  desktop, and saves a picture. Look at the pictures. tam-moon loads `ffi` and
+  `bit` with no variables set. `make` and `make check` pass with make 3.81.
+- **Done when:** Each program starts in the demo, or README says why it cannot.
+  At 50 Mbit/s the desktop is still ready within 60 seconds and 150 MB.
+
+### BD02 — The tam command and its help pages (0.5.1)
+
+- **Status:** todo
+- **Who:** agent
+- **Needs:** BD01
+- **Work:** Add tam-bud and tam-alot. tam-bud's install puts tam-alot's help
+  pages together when `TAM_ALOT_SRC` names that checkout. Leave out what
+  installs or updates Tamlinux: `tam-upgrade` and `lib/tamlinux/grow`.
+- **Checks:** At the console prompt, `tam`, `tam show tam-clam` and one search
+  show pages. `make check` tests one of them. `make` passes with make 3.81;
+  tam-bud's Makefile also uses `private`.
+- **Done when:** Someone at the prompt can read the help without a network, and
+  the limits in BD01 still hold. Record how much the image grew.
+
+### BD03 — tam-stem's Lua commands on ARM64 (in tam-stem)
+
+- **Status:** todo
+- **Who:** agent
+- **Needs:** BD01
+- **Work:** This slice changes tam-stem, with its own version, tests and work
+  record there. Its Lua files declare `struct stat` and the flags of `open`
+  with x86-64 values. Give them the right ones for each `ffi.arch`. Start with
+  `src/commands/tam-browser-command` and
+  `src/desktop/native/browser_policy.lua`, `pam-transaction.lua` and
+  `defaults/native_recovery.lua`, then read every other file that calls
+  `ffi.cdef` (25 in 0.3.15).
+- **Checks:** tam-stem's `make test` passes on x86-64. In the demo's guest,
+  each changed file reads a file's size, type and owner correctly and refuses a
+  symbolic link where it should.
+- **Done when:** The fix is on tam-stem's `dev`, and this entry names the
+  commit.
+
+### BD04 — The commands that make sense in the demo (0.5.2)
+
+- **Status:** todo
+- **Who:** agent
+- **Needs:** BD01, BD03
+- **Work:** Go through every command in tam-stem's `src/commands`. Keep one if
+  it can do its work with no network, no sound, battery, Bluetooth or other
+  hardware, no package manager, no login manager and no system services. Many
+  are bash scripts, so check which other programs each needs. Compile the kept
+  C ones; tam-open needs Alpine's `file-dev`. Add the kept ones to the image.
+- **README:** Name the kinds of command that are left out, and why.
+- **Checks:** `make check` starts each kept command. Try each by hand once in
+  the demo and list the result in the work record.
+- **Done when:** Every command is either in the demo and works, or falls under
+  a reason in README.
+
+### BD05 — Rehearse the ready-made build (0.5.3)
+
+- **Status:** todo
+- **Who:** agent
+- **Needs:** BD02, BD04
+- **Work:** From a fresh clone, run `make`, `make check` and `make pack`. In a
+  second fresh clone, without Node in PATH, run `make try` from a local copy of
+  that file. Do both on the M1 too if it answers. Collect what the GPL asks
+  for: the sources of unkernel, Linux and BusyBox, and links to Alpine's
+  recipes and source archive. Write down whether links are enough. Publish
+  nothing.
+- **Checks:** The whole browser check passes on the page that `make try`
+  serves.
+- **Done when:** README has the measured size and times, and "Source for the
+  ready-made build" below says exactly what to publish.
+
+### BD06 — Compile the kernel too (0.5.4)
+
+- **Status:** todo
+- **Who:** agent
+- **Needs:** BD05
+- **Work:** Add `make kernel`, on Linux only and never part of `make`. It
+  builds unkernel's WebAssembly files from the source of the release that
+  `src/web/pins.mk` names. By unkernel's own figures it takes 12 minutes and 5
+  GB, with Zig 0.16, Node 24 and clang 21. Ask Fred before installing a
+  package.
+- **Checks:** The demo passes `make check` with the kernel built this way.
+- **Done when:** README explains the command, with measured time and space.
+
+### BD07 — Windows
+
+- **Status:** todo
+- **Who:** Fred + agent
+- **Needs:** Fred turns on the Windows laptop and says how to reach it
+- **Work:** Compile and run `src/web/serve.c` there and open the demo in Edge.
+  Find the `winget` command for a C compiler, and test it before README names
+  it.
+- **Done when:** `serve try` works from a local copy of the ready-made file,
+  and Fred has used the demo in Edge.
+
+### BD08 — Publish
+
+- **Status:** todo
+- **Who:** Fred + agent
+- **Needs:** BD05, Tamlinux 0.10
+- **Work:** Write a short upload script for Fred. He uploads the file to
+  GitLab's Generic Package Registry. Then fill in `ready` and `ready_sha256`.
+- **Done when:** `make try` works from a fresh clone.
+
+## Facts for these slices
+
+Measured on 2026-12-24, on the Linux computer bosgame and with the image of
+0.4.7. The programs were compiled with `src/cross/cc` against the demo's Alpine
+files, and each printed its version in the ARM64 guest.
+
+- **Commits.** Take them from `components.lock` in the `tamlinux` repository.
+  tam-moon is the exception: its lock commit has no ARM64 `ffi`. Use `45d9dc6`
+  (0.9.0) on its `dev`, and say so in `pins.mk`. All 21 commits can be fetched
+  from GitHub.
+- **Compiling.** All eleven programs of BD01 took 8 seconds together and needed
+  no new Alpine package. This is the command, with the variables that
+  `src/demo.mk` exports:
+
+      make -s -C build/src/NAME CC="$(cross) -w" AR=llvm-ar PREFIX=/usr \
+        DESTDIR=/folder install
+
+- **Help pages.** The same with `TAM_ALOT_SRC=/path/to/tam-alot` built tam-bud
+  in 13 seconds, with 2,313 pages. Everything together was 36 MB before
+  compression. The pages belong in `/usr/share/doc/tamlinux/knowledge`. In the
+  trial they were in the wrong place, so `tam show` did not find them.
+- **tam-moon** loaded `ffi.so` with `LUA_CPATH` set, because the trial's files
+  were in a temporary folder. Whether it finds `/usr/lib/lua/5.5` by itself is
+  not known.
+- **`lua`.** The guest has no command of that name, and some scripts start with
+  `#!/usr/bin/env lua`.
+- **Flags on ARM64.** `O_DIRECTORY` is 0x4000 and `O_NOFOLLOW` is 0x8000. The
+  x86-64 value of `O_DIRECTORY`, 0x10000, means `O_DIRECT` there. `char` has no
+  sign. Alpine's headers in `build/web/sysroot` have the layout of `struct
+  stat`.
+- **Where to build.** Copy the checkout to `/tmp`. A build takes 3 to 4 minutes
+  and 4 GB, and a second one much less. On bosgame, spare Alpine's servers
+  first:
+
+      mkdir -p build/web/apk
+      cp -a /data/distro/alpine-arm64/v3.24/* build/web/apk/
+
+Copy new packages back there after `make lock`. clang and lld are installed on
+bosgame. Other computers may lack them.
+
+### make 3.81 on Linux
+
+macOS has make 3.81, and Fred wants it to be enough. To test without a Mac,
+compile it in a temporary folder. The two edits are for today's glibc only.
+
+    curl -LO https://ftp.gnu.org/gnu/make/make-3.81.tar.gz
+    tar xzf make-3.81.tar.gz && cd make-3.81
+    sed -i 's/_GNU_GLOB_INTERFACE_VERSION == GLOB_INTERFACE_VERSION/_GNU_GLOB_INTERFACE_VERSION >= GLOB_INTERFACE_VERSION/' \
+      configure glob/glob.c glob/fnmatch.c
+    sed -i 's/^\( *\)gl->gl_stat = .*/&\n\1gl->gl_lstat = lstat;/' dir.c
+    CFLAGS='-O2 -std=gnu89 -w' ./configure && make
+
+Put the folder first in PATH and run `make` and `make check`.
+
 
 ## Measured at 0.4.1
 

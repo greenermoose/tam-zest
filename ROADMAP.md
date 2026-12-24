@@ -7,7 +7,8 @@ and Mac app code.
 - **Current version:** `0.4.8` (branch `dev`)
 - **Progress:** The page starts with the kernel's text console, and the desktop
   and Chromium start from there, on Alpine Linux. It builds and runs
-  on Linux and macOS. Next, Windows.
+  on Linux and macOS. Next, slice BD01:
+  the rest of Tamlinux's C programs.
 - **Versioning:** Minor versions follow the phases. Patch versions mark
   milestones and fixes within a phase.
 
@@ -98,8 +99,11 @@ By Fred on 2026-12-16:
 
 | Version | Milestone | Status |
 | --- | --- | --- |
-| **0.5.0** | The programs written in C | Not started |
-| **0.5.1** | The Lua commands, after tam-moon's `ffi` module runs on ARM64 | Not started |
+| **0.5.0** | The programs written in C (BD01) | Not started |
+| **0.5.1** | The `tam` command and its help pages (BD02) | Not started |
+| **0.5.2** | The commands that make sense in the demo (BD03, BD04) | Not started |
+| **0.5.3** | Rehearse the ready-made build (BD05) | Not started |
+| **0.5.4** | `make kernel` compiles the kernel too (BD06) | Not started |
 | Tamlinux 0.10 | Publish the ready-made build on GitLab | Waits for 0.10 |
 
 ### Supporting plan — [P04, full ARM64 support](plans/P04-arm64.md)

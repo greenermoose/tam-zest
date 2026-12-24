@@ -21,19 +21,22 @@ STATE
 
 NEXT
 
-  P05 has the versions, and what each one must pass.
+  BD01: the rest of the C programs, version 0.5.0. An agent can start now.
 
-  1. Try the web server and Edge on the Windows laptop. README then needs
-     the Windows command for a C compiler.
-  2. 0.5.0 and 0.5.1: the rest of Tamlinux. The Lua commands need
-     tam-moon's ffi module on ARM64.
+  plans/P05-browser-demo.md, "Work slices", has the whole list, BD01 to
+  BD08, with what each needs and how to check it. Take the first one that
+  is ready. "Facts for these slices" there has the commands and the
+  results of a trial. When a slice is done, set its Status there and name
+  the next one here.
 
   This is a side track. It does not hold up Tamlinux 0.8.11.
 
 WAITING FOR FRED
 
-  Nothing now. In Tamlinux 0.10 he publishes the ready-made build on
-  GitLab.
+  - BD07: the Windows laptop, turned on, and how to reach it.
+  - Whether to tell the unkernel project about the stall (W28).
+  - BD08: in Tamlinux 0.10 he publishes the ready-made build on GitLab.
+  None of these holds up BD01 to BD06.
 
 REACHING THE M1
 
