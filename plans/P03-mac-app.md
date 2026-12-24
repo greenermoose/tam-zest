@@ -1,5 +1,6 @@
 # P03 — Try Tamlinux on macOS
 
+- **Ended** 2026-12-23. Fred chose the [browser demo](P05-browser-demo.md) instead of a virtual machine.
 - **Phase** PH03, done for Tamlinux 0.8.7 (with carries to 0.8.9). Current tam-zest version 0.3.4 on dev. Slices 7–11 done.
 - **Milestones** 0.3.0 through 0.3.4. Assigned to Tamlinux 0.8.7 (carries to 0.8.9).
 

@@ -1,5 +1,10 @@
 # Key criteria: as easy as possible to try
 
+Fred replaced this goal on 2026-12-23: "We do not want to make it too easy
+for people to try Tamlinux." People need `git clone`, `make` and a web
+browser ([plan](../plans/P05-browser-demo.md)). The WSL and Mac app parts
+below no longer apply.
+
 Fred, 2026-12-16: "I don't want it to be a major hassle just to see what
 Tamlinux looks like on your computer."
 

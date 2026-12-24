@@ -1,6 +1,7 @@
 # P02 — Try Tamlinux inside WSL
 
 - **Phase:** PH02
+- **Ended:** 2026-12-23. Fred chose the [browser demo](P05-browser-demo.md) instead of WSL.
 - **Status:** Existing Windows 11 WSLg retest completed on 2026-12-20.
 - **Versions:** Feasibility at 0.2.x, retest at 0.3.5 for Tamlinux 0.8.9.
 

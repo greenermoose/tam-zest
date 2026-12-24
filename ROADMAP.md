@@ -1,7 +1,8 @@
 # tam-zest roadmap
 
-`tam-zest` is source code for trying Tamlinux inside WSL on Windows
-and in a native app on macOS: "Get a zest for Tamlinux".
+`tam-zest` is source code for trying Tamlinux in a web browser, served from
+your own computer: "Get a zest for Tamlinux". The WSL trial and the Mac app
+are earlier work.
 
 - **Current version:** `0.4.3` (branch `dev`)
 - **Progress:** Windows feasibility accepted on 2026-12-17. The first
@@ -22,13 +23,23 @@ and in a native app on macOS: "Get a zest for Tamlinux".
 | Phase | Versions | Goal | Plan | Status |
 | --- | --- | --- | --- | --- |
 | **PH01** | 0.1.x | Tamlinux starts by itself in a small virtual machine | [P01-guest-image.md](plans/P01-guest-image.md) | Deferred |
-| **PH02** | 0.2.x | Try Tamlinux on Windows through WSL | [P02-windows-app.md](plans/P02-windows-app.md) | Feasibility accepted for Tamlinux 0.8.6; existing WSLg retest completed at 0.3.5 |
-| **PH03** | 0.3.x | A newcomer tries Tamlinux on a Mac | [P03-mac-app.md](plans/P03-mac-app.md) | Done for Tamlinux 0.8.7 (0.3.4; carries to 0.8.11) |
+| **PH02** | 0.2.x | Try Tamlinux on Windows through WSL | [P02-windows-app.md](plans/P02-windows-app.md) | Feasibility accepted for Tamlinux 0.8.6; retested at 0.3.5. Ended 2026-12-23 |
+| **PH03** | 0.3.x | A newcomer tries Tamlinux on a Mac | [P03-mac-app.md](plans/P03-mac-app.md) | Done for Tamlinux 0.8.7 (0.3.4). Ended 2026-12-23 |
 | **PH04** | 0.4.x | Try Tamlinux in a browser tab, with nothing to install | [P05-browser-demo.md](plans/P05-browser-demo.md) | In progress |
 
 ## Decided
 
-All by Fred on 2026-12-16:
+By Fred on 2026-12-23. This replaces the WSL and Mac app decisions below:
+
+- We will not use WSL or a virtual machine on macOS. People `git clone`
+  tam-zest and run a local web server
+  ([browser demo](plans/P05-browser-demo.md)).
+- "We do not want to make it too easy for people to try Tamlinux." Someone
+  who codes on a Windows or Mac computer should be able to get Tamlinux
+  running in a browser with `git clone` and `make`.
+- The demo's GitLab work waits for Tamlinux 0.10.
+
+By Fred on 2026-12-16:
 
 - Ease of trying Tamlinux comes first
   ([key criteria](arch/key-criteria.md)).
@@ -84,6 +95,7 @@ All by Fred on 2026-12-16:
 | **0.4.1** | `make web` builds the page and its disk image from pinned sources | Done (2026-12-23) |
 | **0.4.2** | `make web-try` runs a ready-made build without compiling | Done (2026-12-23), nothing published |
 | **0.4.3** | Firefox, Safari on the M1 and Edge on the Windows laptop | Started: Firefox works, and Safari and Chrome work on the M1. Edge is left |
+| Not assigned | `git clone` and `make` work on Windows without WSL, and on macOS | Not started |
 
 ### Supporting plan — [P04, full ARM64 support](plans/P04-arm64.md)
 

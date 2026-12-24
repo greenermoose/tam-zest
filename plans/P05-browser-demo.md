@@ -63,16 +63,24 @@ become a rootstock.
 - A web demo needs a hosted disk image, and tam-zest is source only. Fred
   made an exception for the browser demo only, on 2026-12-23. Publish the
   exact sources and build steps beside the image.
+- On 2026-12-23 Fred chose this demo over WSL and a virtual machine on
+  macOS. People `git clone` tam-zest and run a local web server. Someone who
+  codes on a Windows or Mac computer should need only `git clone` and `make`
+  to get Tamlinux running in a browser. It should not be easier than that.
+- The GitLab work waits for Tamlinux 0.10.
 
 ## Open points
 
-- Where to host the page. Fred is considering GitLab Pages.
+- Whether to host the page at all, now that people run it from a clone.
+  Fred was considering GitLab Pages.
 - Where to put the file for `make web-try`. Fred suggests the project's
   Generic Package Registry on GitLab, for people on Windows and macOS too.
   GitLab.com allows 5 GB a file. Downloading from a public project without
   an account worked, including part of a file (2026-12-23). No published
   limit on traffic was found.
-- How people on Windows and macOS start the local server. Neither system
-  comes with Node.
+- What `git clone` and `make` need on Windows and macOS. Neither system comes
+  with Node, and Windows has no make. Without WSL, nothing here has run on
+  Windows. macOS lacks sha256sum, and its make is an old version. `make web`
+  has run only on Linux.
 - The guest has no network. Browsing the web from the demo would need a
   relay server that somebody runs.
