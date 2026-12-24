@@ -1,0 +1,33 @@
+W21 MAKE WEB-TRY (0.4.2)
+
+Date: 2026-12-23
+AI harness: Claude Code 2.1.357
+AI model: claude-opus-5-6
+
+GUIDANCE
+
+  Fred: "yes, write make web-try and test it locally". During the work:
+  "once we have this working, we can put the release binaries in the
+  public project's Generic Package Registry and have people download them
+  to their own computers to run a web server themselves to try out
+  Tamlinux on a Windows or MacOS host."
+
+DONE
+
+  - make web-try downloads a finished build, checks its SHA-256 checksum
+    and serves it at http://localhost:8097/. It downloads only once.
+  - make web-pack makes that file. It adds SOURCES.txt, which names the
+    commit, the component pins and the Debian archive date.
+  - tests/web-try.sh covers a good, damaged, missing and unpublished file.
+    make web-check runs it.
+
+VERIFIED
+
+  A fresh clone downloaded the real file (350 MB) from a local server
+  limited to 50 Mbit/s in 57 seconds. The desktop, typing and Chromium
+  passed the check from that copy.
+
+HANDOFF
+
+  Nothing is published, so ready and ready_sha256 in src/web/pins.mk are
+  empty and make web-try says so. P05 lists the open points.

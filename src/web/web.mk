@@ -83,12 +83,16 @@ $(site)/tamlinux.erofs: $(web)/out/shaders.tar $(addprefix src/web/,guest-pack.s
 web-check:
 	+@$(RUN_SESSION) "tam-zest: web-check" $(MAKE) --no-print-directory -j2 _web-check
 
-.PHONY: web-check-desktop web-check-speed
-_web-check: web-check-desktop web-check-speed
+.PHONY: web-check-desktop web-check-speed web-check-try
+_web-check: web-check-desktop web-check-speed web-check-try
+web-check-try:
+	sh tests/web-try.sh
 web-check-desktop:
 	CHECK_CHROMIUM=1 node src/web/check.mjs $(site)
 web-check-speed:
 	CHECK_MBIT=50 CHECK_SHOTS=$(web)/shots-50 node src/web/check.mjs $(site)
 
 web-serve:
-	@node src/web/serve.mjs $(site)
+	@node src/web/serve.mjs $(site) $(PORT)
+
+include src/web/try.mk

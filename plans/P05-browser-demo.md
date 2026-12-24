@@ -1,6 +1,6 @@
 # P05 — Tamlinux in a browser tab
 
-**Status** In progress. Current version 0.4.1. Next is 0.4.2.
+**Status** In progress. Current version 0.4.2. Next is 0.4.3.
 
 ## Goal
 
@@ -15,7 +15,8 @@ it. [wland](https://github.com/pithings/wland) shows the desktop's window.
 | --- | --- | --- |
 | 0.4.0 — Trial | Build the five pinned components for ARM64 in unkernel's Debian guest. Show the desktop and Chromium in a page served on this computer. | The dock, two terminals, clickable tags and typing work. Chromium opens with its page processes sandboxed. Fred tries it. |
 | 0.4.1 — Repeatable build | `make web` fetches pinned sources, builds them and writes a folder ready to serve. | A build from a clean clone passes the check. At 50 Mbit/s the desktop is ready within 60 seconds and needs less than 150 MB before Chromium. |
-| 0.4.2 — Other computers | Try Firefox, Safari on the M1, and Edge on the Windows laptop. | Each browser is recorded as working, or as unsupported with a plain message on the page. |
+| 0.4.2 — Ready-made demo | `make web-try` downloads a finished build, checks it and serves it at http://localhost. `make web-pack` makes that file. | A fresh clone runs the demo from a local copy of the file. Damaged and missing files are refused. |
+| 0.4.3 — Other computers | Try Firefox, Safari on the M1, and Edge on the Windows laptop. | Each browser is recorded as working, or as unsupported with a plain message on the page. |
 | Not assigned — Publish | Put the page on a web host. | Fred decides. |
 
 ## Measured at 0.4.1
@@ -54,7 +55,13 @@ become a rootstock.
 
 ## Open points
 
-- Where to host it. Fred is considering GitLab Pages.
-- Whether people should also run it from a clone, at http://localhost.
+- Where to host the page. Fred is considering GitLab Pages.
+- Where to put the file for `make web-try`. Fred suggests the project's
+  Generic Package Registry on GitLab, for people on Windows and macOS too.
+  GitLab.com allows 5 GB a file. Downloading from a public project without
+  an account worked, including part of a file (2026-12-23). No published
+  limit on traffic was found.
+- How people on Windows and macOS start the local server. Neither system
+  comes with Node.
 - The guest has no network. Browsing the web from the demo would need a
   relay server that somebody runs.

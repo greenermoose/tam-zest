@@ -69,4 +69,7 @@ createServer((req, res) => {
   sent += end - start + 1;
   const body = createReadStream(file, { start, end });
   (rate ? Readable.from(paced(body)) : body).on("error", () => res.destroy()).pipe(res);
-}).listen(port, "127.0.0.1", () => console.log(`Tamlinux demo: http://localhost:${port}/`));
+}).on("error", (error) => {
+  console.error(error.code === "EADDRINUSE" ? `Port ${port} is in use. Add another number to the command, such as PORT=${port + 1}.` : error.message);
+  process.exit(1);
+}).listen(port, "127.0.0.1", () => console.log(`Open http://localhost:${port}/ in a browser.`));
