@@ -12,6 +12,10 @@ export TIMING
 MAKE_TIMER  := $(if $(shell $(LUA) "$(CURDIR)/tools/make-timer.lua" session probe true >/dev/null 2>&1 && echo yes),$(LUA) "$(CURDIR)/tools/make-timer.lua",)
 RUN_SESSION  = $(if $(MAKE_TIMER),$(MAKE_TIMER) session,sh -c 'shift; exec "$$@"' _)
 RUN_STAGE    = $(if $(MAKE_TIMER),$(MAKE_TIMER) run,sh -c 'label=$$1; shift; echo "==> [start] $$label"; "$$@"; status=$$?; if test $$status -eq 0; then echo "==> [done] $$label"; else echo "==> [failed ($$status)] $$label"; fi; exit $$status' _)
+RUN_EACH     = $(if $(MAKE_TIMER),$(MAKE_TIMER) each,sh -c 'shift; for c; do sh -c "$$c" || exit 1; done' _)
+# Build stages use every CPU, or share the jobs of an outer "make -j".
+JOBS        ?= $(shell nproc)
+PAR          = $(if $(findstring jobserver,$(MAKEFLAGS)),,-j$(JOBS))
 
 SOURCE ?= https://github.com/greenermoose
 repos := libtam tam-atom tam-pane tam-last tam-twig tam-clam \
