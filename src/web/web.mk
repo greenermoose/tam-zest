@@ -7,7 +7,7 @@ site := $(web)/site
 guest := node src/web/guest-run.mjs $(web)
 web_page := $(addprefix $(site)/,index.html demo.js isolate.js unkernel wland xterm addon-fit)
 include src/web/try.mk
-.PHONY: _build need lock kernel _kernel check _check check-desktop check-speed check-serve check-try
+.PHONY: _build need lock kernel _kernel check _check check-desktop check-speed check-serve check-try check-prerequisites
 
 _build: need
 	@$(RUN_STAGE) "Fetch pinned sources" $(MAKE) --no-print-directory _sources
@@ -195,9 +195,11 @@ $(site)/tamlinux.erofs: $(web)/out/shaders.tar $(addprefix src/web/,guest-pack.s
 	mv $(web)/out/tamlinux.erofs $@
 
 check:
-	+@$(RUN_SESSION) "tam-zest: check" $(MAKE) --no-print-directory -j2 _check
+	+@$(RUN_SESSION) "tam-zest: check" $(MAKE) --no-print-directory -k -j2 _check
 
-_check: check-desktop check-speed check-serve check-try
+_check: check-desktop check-speed check-serve check-try check-prerequisites
+check-prerequisites:
+	$(LUA) tests/web-check.lua
 check-serve:
 	@mkdir -p build
 	$(CC) -std=c17 -g -O1 -Wall -Wextra -Wpedantic -Wshadow -fsanitize=address,undefined -o build/serve-test src/web/serve.c

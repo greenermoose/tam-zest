@@ -263,6 +263,10 @@ CHECKS
 make check tests the web server with the compiler's memory checks on. It
 opens the page in a private headless Chromium and tests the console, the
 desktop, typing, tags, Chromium's sandbox and each of the programs above.
+If a check fails, make reports the failure and keeps running independent
+checks. For example, losing the prompt stops further typing and the
+desktop restart. The checks that run directly in the guest still run.
+Use make check-prerequisites to test this behavior without a browser.
 src/web/README.md has the details.
 
 

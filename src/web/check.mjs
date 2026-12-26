@@ -8,7 +8,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { browser as program } from "./browser.mjs";
-import { terminalPrograms, windowPrograms } from "./check-programs.mjs";
+import { restartDesktop } from "./check-programs.mjs";
 
 const site = path.resolve(process.argv[2]);
 const shots = path.resolve(process.env.CHECK_SHOTS ?? path.join(site, "../shots"));
@@ -26,7 +26,7 @@ let status = 1;
 // If something hangs, say so and end. A full run takes a few minutes.
 setTimeout(() => { problems.push("the check was still running after ten minutes"); browser.kill(); }, 600000);
 const problems = [];
-const need = (ok, text) => { if (!ok) problems.push(text); };
+const need = (ok, text) => { if (!ok) problems.push(text); return ok; };
 try {
   const endpoint = await new Promise((resolve, reject) => {
     let text = "";
@@ -107,19 +107,19 @@ try {
   await send("Page.navigate", { url: `http://localhost:${port}/${query}` });
   const slow = !!process.env.CHECK_MBIT;
   // Type before the prompt is there. Nothing may be lost.
-  need(await until(() => js("!!window.demo?.term"), 30000), "the console did not open");
+  if (!(await until(() => js("!!window.demo?.term"), 30000))) throw new Error("the console did not open");
   await js("demo.term.focus()");
   await typeConsole("echo early-$SHELL\n");
   const prompt = await until(async () => (await js("!!window.demo?.times.prompt")) || !(await js("document.getElementById('restart')?.hidden ?? true")), slow ? 30000 : 15000)
     && await until(async () => /close the tab\.\s+\S/.test(await screen()), 5000);
   await shot("0-console");
-  need(prompt, "the console prompt did not appear");
+  if (!prompt) throw new Error("the console prompt did not appear");
   need(/Linux version|Booting Linux/.test(await screen()), "the console does not show the kernel's messages");
   if (slow) need((await js("demo.times.prompt")) < 10000, "the prompt took more than 10 seconds");
   console.log("prompt:", JSON.stringify(await js("demo.times")), "|", await sent());
   need(await until(async () => (await screen()).includes("\nearly-/usr/local/bin/tam-clam"), 5000), "typing before the prompt was lost");
   await typeConsole("echo console-$SHELL\n");
-  need(await until(async () => (await screen()).includes("\nconsole-/usr/local/bin/tam-clam"), 5000), "a typed command did not run in tam-clam");
+  if (!(await until(async () => (await screen()).includes("\nconsole-/usr/local/bin/tam-clam"), 5000))) throw new Error("a typed command did not run in tam-clam");
   await typeConsole("tam-desktop\n");
   let shown = false;
   for (let i = 0; i < (slow ? 120 : 44) && !shown; i++) {
@@ -145,30 +145,35 @@ try {
     console.log("rest of 'ls /' and Enter:", JSON.stringify(await settle(() => type("s /\n"))));
     await shot("2-typed");
     // The tag buttons in the top bar, at the usual window size.
+    let homeTag = false;
     for (const [tag, x] of [[2, 1030], [1, 998]]) {
       await settle(() => click(x, 14));
       if (tag === 2) await shot("3-tag2");
       const tags = await msg("tags");
-      need(new RegExp(`\\bview=${tag}\\b`).test(tags), `tag ${tag} was not selected: ${tags.trim()}`);
+      const selected = need(new RegExp(`\\bview=${tag}\\b`).test(tags), `tag ${tag} was not selected: ${tags.trim()}`);
+      if (tag === 1) homeTag = selected;
     }
-    for (const step of (process.env.CHECK_CLICKS ?? "").split(";").filter(Boolean)) {
+    for (const step of homeTag ? (process.env.CHECK_CLICKS ?? "").split(";").filter(Boolean) : []) {
       const [name, x, y, text] = step.split(",");
       console.log(`click ${name}:`, JSON.stringify(await settle(() => click(Number(x), Number(y)))));
       if (text) console.log(`  type:`, JSON.stringify(await settle(() => type(`${text}\n`))));
       await shot(`3-${name}`);
     }
-    if (process.env.CHECK_CHROMIUM) {
+    if (!homeTag) console.log("Skipping desktop clicks and browser interactions without tag 1");
+    if (homeTag && process.env.CHECK_CHROMIUM) {
+      let opened = false;
       const places = process.env.CHECK_CHROMIUM;
       const go = (places === "1" ? "209,140,300,460" : places).split(",").map(Number);
       await settle(() => click(32, 14));
       const t0 = Date.now(), title = async (t) => (await msg("windows")).includes(`title=${t}`);
       await click(go[0], go[1]);
+      // Each title follows a separate input. Loading the first page can use the entire wait.
       for (const t of ["Welcome to Tamlinux", "Typed 5"]) {
-        while (!(await title(t)) && Date.now() - t0 < 30000) await sleep(100);
-        need(await title(t), `Chromium never showed "${t}"`);
-        console.log(`chromium "${t}":`, (await title(t)) ? `${Date.now() - t0} ms` : "never", "|", await sent());
+        if (!need(await until(() => title(t), 30000), `Chromium never showed "${t}"`)) break;
+        opened = true;
+        console.log(`chromium "${t}":`, `${Date.now() - t0} ms`, "|", await sent());
         // tam-pane logs when the window's own picture is first shown.
-        need(await until(async () => Number(await run("grep -c 'content visible.*app=chromium' /tmp/tam-desktop.log")) > 0, 30000), "Chromium's window was never drawn");
+        if (!need(await until(async () => Number(await run("grep -c 'content visible.*app=chromium' /tmp/tam-desktop.log")) > 0, 30000), "Chromium's window was never drawn")) break;
         // Go on when the picture has not changed for half a second.
         await until(async () => { const seen = await js("demo.commits"); await sleep(500); return seen === await js("demo.commits"); }, 10000);
         console.log(`  drawn: ${Date.now() - t0} ms`);
@@ -176,10 +181,12 @@ try {
         await shot(`5-${t.split(" ")[0].toLowerCase()}`);
         if (t !== "Typed 5") { await click(go[2], go[3]); await type("hello"); }
       }
-      const processes = await run(`for p in $(pgrep chromium); do echo "$(tr "\\0" " " < /proc/$p/cmdline | grep -oE -- "--type=[a-z-]*|no-sandbox" | tr "\\n" " ") $(grep -E "^(Seccomp|NoNewPrivs|NSpid|VmRSS):" /proc/$p/status | tr -s "[:space:]" " ")"; done; free -m; ls -l /usr/lib/chromium/chrome-sandbox`);
-      console.log("chromium processes:\n" + processes);
-      const renderers = processes.split("\n").filter((l) => l.includes("--type=renderer"));
-      need(renderers.length > 0 && renderers.every((l) => /Seccomp: 2/.test(l) && /NSpid: \d+ \d+/.test(l)) && !processes.includes("no-sandbox"), "Chromium is not sandboxed");
+      if (opened) {
+        const processes = await run(`for p in $(pgrep chromium); do echo "$(tr "\\0" " " < /proc/$p/cmdline | grep -oE -- "--type=[a-z-]*|no-sandbox" | tr "\\n" " ") $(grep -E "^(Seccomp|NoNewPrivs|NSpid|VmRSS):" /proc/$p/status | tr -s "[:space:]" " ")"; done; free -m; ls -l /usr/lib/chromium/chrome-sandbox`);
+        console.log("chromium processes:\n" + processes);
+        const renderers = processes.split("\n").filter((l) => l.includes("--type=renderer"));
+        need(renderers.length > 0 && renderers.every((l) => /Seccomp: 2/.test(l) && /NSpid: \d+ \d+/.test(l)) && !processes.includes("no-sandbox"), "Chromium is not sandboxed");
+      }
     }
     if (process.env.CHECK_CHROMIUM && !process.env.CHECK_SAVE) {
       // Read every file while memory is in use. A file that cannot be unpacked would crash its program.
@@ -217,18 +224,7 @@ try {
         return image.width + "x" + image.height + ", " + seen + " visible pixels";
       })()`));
     }
-    // Leave the desktop, use the prompt again, and start the desktop a second time.
-    await msg("dispatch quit");
-    need(await until(() => js("demo.desktop === 'off' && document.getElementById('cover').hidden"), 15000), "leaving the desktop did not return to the console");
-    await typeConsole("echo back-$?\n");
-    need(await until(async () => (await screen()).includes("\nback-0"), 5000), "the prompt did not come back after the desktop");
-    await shot("6-back");
-    if (programs) await terminalPrograms(helpers);
-    await typeConsole("tam-desktop\n");
-    need(await until(() => js("demo.desktop === 'on'"), 20000), "the desktop did not start a second time");
-    const f = await js("new Promise((r) => { const c = demo.commits, t = performance.now(); setTimeout(() => r((demo.commits - c) / (performance.now() - t) * 1000), 1500); })");
-    console.log("idle frames per second:", f.toFixed(1));
-    if (programs) await windowPrograms(helpers);
+    await restartDesktop(helpers, programs);
   }
   console.log("--- last log lines");
   console.log((await run("tail -n 15 /tmp/tam-desktop.log"))?.slice(-1500));

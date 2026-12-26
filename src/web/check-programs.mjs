@@ -1,6 +1,7 @@
 // The programs beside the desktop's own (see src/demo.mk). check.mjs gives its
 // helpers. Every program must print its version and then show itself.
-export async function terminalPrograms({ js, run, shot, screen, typeConsole, until, need }) {
+// These checks use the VM directly, even if the console has stopped responding.
+async function guestPrograms({ run, need }) {
   // tam's helpers (tam-man and the like) open pages through tam; they are not
   // version-printing programs, so the loop skips them and tam itself is next.
   // The tam-stem commands (BD04) are mostly scripts with no --version; each
@@ -46,6 +47,9 @@ export async function terminalPrograms({ js, run, shot, screen, typeConsole, unt
   need(stem.includes("prompt-y:0") && stem.includes("prompt-n:1"), "tam-prompt confirm gave the wrong answer");
   need(/^hello$/m.test(stem), "tam-prompt input did not print hello");
   need(/open-version: \d+\.\d+\.\d+/.test(stem), "tam-open did not print its version");
+}
+
+async function terminalPrograms({ js, run, shot, screen, typeConsole, until, need }) {
   await run(`mkdir -p /tmp/s && cd /tmp/s && printf 'A line of text.\\n' > a.txt && printf 'name,size\\nlamp,3\\ndesk,7\\n' > s.csv &&
     printf 'local ffi, bit = require("ffi"), require("bit")\\nffi.cdef("int getpid(void);")\\nprint("moon " .. ffi.arch .. " " .. bit.band(6, 3) .. " " .. tostring(ffi.C.getpid() > 0))\\n' > m.lua && chmod -R a+rwX .`);
   // Name, command, text it must show, and the keys that leave it.
@@ -83,7 +87,7 @@ export async function terminalPrograms({ js, run, shot, screen, typeConsole, unt
     await shot(`7-${name}`);
     console.log(`== ${name}\n${(await visible()).trimEnd()}`);
     await typeConsole(`echo left-${name}-$?\n`);
-    need(await until(async () => (await screen()).includes(`\nleft-${name}-`), 8000), `${name} did not return to the prompt`);
+    if (!need(await until(async () => (await screen()).includes(`\nleft-${name}-`), 8000), `${name} did not return to the prompt`)) return false;
   }
   for (const [name, command, expected, quit] of starts) {
     await typeConsole(`clear; ${command}\n`);
@@ -94,15 +98,20 @@ export async function terminalPrograms({ js, run, shot, screen, typeConsole, unt
     if (!quit) console.log(`== ${name}\n${(await visible()).trimEnd()}`);
     else await js(`demo.term.input(${JSON.stringify(quit)})`);
     await typeConsole(`echo left-${name}-$?\n`);
-    need(await until(async () => (await screen()).includes(`\nleft-${name}-`), 8000), `tam-${name} did not return to the prompt`);
+    if (!need(await until(async () => (await screen()).includes(`\nleft-${name}-`), 8000), `tam-${name} did not return to the prompt`)) return false;
   }
   await typeConsole("cd\n");
+  return true;
 }
 
-export async function windowPrograms({ run, msg, shot, until, need, environment }) {
+async function windowPrograms({ run, msg, shot, until, need, environment }) {
   for (const name of ["tam-keys", "tam-math"]) {
     await run(`${environment}; setsid ${name} </dev/null >/tmp/${name}.log 2>&1 &`);
-    need(await until(async () => (await msg("windows")).includes(name), 10000), `${name} opened no window`);
+    if (!await until(async () => (await msg("windows")).includes(name), 10000)) {
+      need(false, `${name} opened no window`);
+      await run(`pkill -x ${name}`);
+      continue;
+    }
     await new Promise((r) => setTimeout(r, 3000));
     await shot(`8-${name}`);
     console.log(`== ${name}\n${await msg("windows")}${await run(`cat /tmp/${name}.log; pkill -x ${name}`)}`);
@@ -112,8 +121,8 @@ export async function windowPrograms({ run, msg, shot, until, need, environment 
   const before = (await msg("windows")).split("\n").filter((l) => l.startsWith("window")).length;
   const launched = await run(`${environment}; export PATH=/opt/tam-zest:$PATH SHELL=/usr/local/bin/tam-clam; cd /tmp/s; tam-launch-or-focus bd04nonexistent tam-last >/tmp/bd04-launch.log 2>&1 & echo launched:$?; sleep 2; cat /tmp/bd04-launch.log`);
   console.log(`== launch-or-focus launch\n${launched}`);
-  need(await until(async () => (await msg("windows")).split("\n").filter((l) => l.startsWith("window")).length > before, 10000), "tam-launch-or-focus opened no terminal");
-  need(await until(async () => (await msg("focused")).includes("tam-last"), 10000), "the bd04 terminal did not take focus");
+  if (!need(await until(async () => (await msg("windows")).split("\n").filter((l) => l.startsWith("window")).length > before, 10000), "tam-launch-or-focus opened no terminal")) return;
+  if (!need(await until(async () => (await msg("focused")).includes("tam-last"), 10000), "the bd04 terminal did not take focus")) return;
   await shot("8-launch-or-focus");
   const cwd = await run(`${environment}; export PATH=/opt/tam-zest:$PATH; tam-cmd-terminal-cwd; echo rc:$?`);
   console.log(`== cmd-terminal-cwd\n${cwd}`);
@@ -121,4 +130,26 @@ export async function windowPrograms({ run, msg, shot, until, need, environment 
   const focus = await run(`${environment}; export PATH=/opt/tam-zest:$PATH; tam-launch-or-focus tam-last true; echo rc:$?; tam-pane msg focused`);
   console.log(`== launch-or-focus\n${focus}`);
   need(/rc:0/.test(focus) && focus.includes("tam-last"), "tam-launch-or-focus did not focus tam-last");
+}
+
+// Only send another command when the preceding one returned the console.
+export async function restartDesktop(helpers, programs) {
+  const { msg, js, screen, typeConsole, until, shot, need } = helpers;
+  await msg("dispatch quit");
+  const back = need(await until(() => js("demo.desktop === 'off' && document.getElementById('cover').hidden"), 15000),
+    "leaving the desktop did not return to the console");
+  if (back) await typeConsole("echo back-$?\n");
+  const prompt = back && need(await until(async () => (await screen()).includes("\nback-0"), 5000),
+    "the prompt did not come back after the desktop");
+  if (prompt) await shot("6-back");
+  if (programs) await guestPrograms(helpers);
+  if (!prompt || (programs && !await terminalPrograms(helpers))) {
+    console.log("Skipping remaining console commands and desktop restart without a working prompt");
+    return;
+  }
+  await typeConsole("tam-desktop\n");
+  if (!need(await until(() => js("demo.desktop === 'on'"), 20000), "the desktop did not start a second time")) return;
+  const f = await js("new Promise((r) => { const c = demo.commits, t = performance.now(); setTimeout(() => r((demo.commits - c) / (performance.now() - t) * 1000), 1500); })");
+  console.log("idle frames per second:", f.toFixed(1));
+  if (programs) await windowPrograms(helpers);
 }

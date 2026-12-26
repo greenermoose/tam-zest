@@ -3,11 +3,16 @@ WHATNOW
 What tam-zest is doing now and what comes next. Read this first; revise it
 at the end of every session (work/README-work).
 
-Updated: 2026-12-24, with W35
+Updated: 2026-12-25, with W36
 
 STATE
 
-  0.5.4 on dev (BD06 done; W35). tam-zest is the browser demo only. It starts with the
+  0.5.4 on dev (BD06 done, W35). W36 changes the checks only.
+  make check-prerequisites tests how a missing prompt stops further
+  typing while independent checks continue.
+  The final Linux make check passed in 153 seconds. The intermittent
+  tag and console failure in W36 remains unexplained.
+  tam-zest is the browser demo only. It starts with the
   kernel's text console, and tam-desktop starts the desktop there (W26).
   make builds it, make serve shows it and make check tests it.
   make try runs a ready-made build (W21), but none is published. The web

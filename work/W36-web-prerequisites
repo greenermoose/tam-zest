@@ -1,0 +1,36 @@
+W36 STOP DEPENDENT WEB CHECKS
+
+Date: 2026-12-25
+AI harness: Codex 0.180.0
+AI model: gpt-6.3-astra
+Commits: This commit
+
+GUIDANCE
+
+  Fred: "Step dependent web checks when their prerequisites fail."
+
+DONE
+
+  - Keep the original error. Stop typing when the prompt is gone and
+    skip interactions that need a missing desktop, tag, page or window.
+    Direct guest checks still run after a lost console. Use make -k
+    inside make check so independent targets can finish.
+  - Give each Chromium title a wait from its own input.
+  - make check-prerequisites passed five cases without a browser.
+    Both changed modules passed node --check.
+  - Final make check passed on Linux in 153 seconds with the existing
+    image. Chromium reached Typed 5 at 34.22 seconds. Both browser
+    checks, server, try and the five prerequisite cases passed.
+
+FAILED
+
+  - In the first Linux make check the speed test lost tag selection
+    and the console. It skipped the restart. The desktop test reached
+    the welcome page after 31.7 seconds, leaving no wait for Typed 5.
+    It still checked the programs. This prompted the separate waits.
+
+HANDOFF
+
+  The tag and console failure did not recur on the last run. Its cause
+  remains open. The checks now stop dependent work if it returns.
+  BD07 and BD08 still wait as described in WHATNOW.
