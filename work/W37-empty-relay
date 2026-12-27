@@ -1,0 +1,28 @@
+W37 EMPTY RELAY (0.5.5)
+
+Date: 2026-12-27
+AI harness: codex 0.180.0, then Claude Code 2.1.358
+AI model: gpt-6.3-astra, then claude-opus-5-6
+
+GUIDANCE
+
+  Fred: "Reduce duplicated code, shorten clean Grow builds and everyday
+  rebuilds, and make libtam the common foundation for functionality shared
+  across Tamlinux."
+
+  The plan is tamlinux plans/P41-faster-builds.md.
+  Codex began the work and Claude finished it.
+
+DONE
+
+  - The browser image could hold an empty wlandr: the virtual machine
+    stopped before the file reached its disk. The guest script now writes
+    the disk out before it ends, and packing stops if the relay is empty.
+  - A change to the packing script rebuilds the compiled drawing code.
+
+CHECKED
+
+  A build from nothing failed on the empty relay before the change. In a
+  separate copy, make all and then make check pass with it.
+
+The measurements are in tamlinux work/W145-faster-builds.

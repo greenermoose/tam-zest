@@ -16,10 +16,14 @@ sed -i '/></d' "$S/etc/apk/world"
 printf '%s\n' "$@" >> "$S/etc/apk/world"
 # The relay that shows the desktop's window in the page.
 mkdir -p "$S/usr/lib/kw"
-tar -C "$S/usr/lib/kw" -xzf /mnt/dl/wlandr.tar.gz wlandr
+tar -xzOf /mnt/dl/wlandr.tar.gz wlandr > "$S/usr/lib/kw/wlandr"
+test -s "$S/usr/lib/kw/wlandr"
 chown 0:0 "$S/usr/lib/kw/wlandr"
 chmod 755 "$S/usr/lib/kw/wlandr"
 # Alpine names no default pointer theme.
 mkdir -p "$S/usr/share/icons/default"
 printf '[Icon Theme]\nInherits=Adwaita\n' > "$S/usr/share/icons/default/index.theme"
 du -sm "$S"
+# The next stage opens the disk in a new guest. Finish pending writes
+# before the host stops this kernel.
+sync

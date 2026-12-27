@@ -182,7 +182,7 @@ $(web)/base.stamp: $(addprefix src/web/,guest-base.sh guest-packages.sh pins.mk 
 	touch $@
 
 # Mesa compiles its drawing code as the demo runs. Run it once and keep the result.
-$(web)/out/shaders.tar: $(web)/demo.stamp $(web)/base.stamp $(web)/out/mkfs.erofs | $(web_page) $(server)
+$(web)/out/shaders.tar: $(web)/demo.stamp $(web)/base.stamp $(web)/out/mkfs.erofs src/web/guest-pack.sh | $(web_page) $(server)
 	rm -f $@
 	$(guest) src/web/guest-pack.sh image 8 draft
 	mv $(web)/out/tamlinux.erofs $(site)/tamlinux.erofs

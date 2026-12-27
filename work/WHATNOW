@@ -3,9 +3,11 @@ WHATNOW
 What tam-zest is doing now and what comes next. Read this first; revise it
 at the end of every session (work/README-work).
 
-Updated: 2026-12-25, with W36
+Updated: 2026-12-27, with W37
 
 STATE
+
+  0.5.5 on dev (W37): the browser image can no longer hold an empty wlandr.
 
   0.5.4 on dev (BD06 done, W35). W36 changes the checks only.
   make check-prerequisites tests how a missing prompt stops further

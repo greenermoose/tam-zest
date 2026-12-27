@@ -2,6 +2,7 @@
 # With the argument "draft", do not compress it or add saved drawing code.
 set -e
 S=/data/stage
+test -s "$S/usr/lib/kw/wlandr" || { echo "Missing desktop relay. Rebuild base.stamp." >&2; exit 1; }
 D=$S/opt/tam-zest
 rm -rf "$D"
 mkdir -p "$S/opt"
