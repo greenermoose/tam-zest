@@ -5,7 +5,10 @@
 #   make check  test the demo in a private headless browser
 #   make kernel build the browser kernel from source (Linux only)
 #   make clean  remove build/, with all downloads
-LUA ?= lua
+# Linux rootstocks all provide lua5.5; macOS/Windows toolchains often provide lua.
+ifeq ($(origin LUA),undefined)
+  LUA := $(if $(shell command -v lua5.5 2>/dev/null),lua5.5,lua)
+endif
 TIMING ?= 1
 export TIMING
 

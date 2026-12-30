@@ -57,8 +57,8 @@ all:
 # the layout. The file targets avoid tam-bud's own sub-makes, which re-read
 # its Makefile and would fail on "private" under make 3.81. Leave out what
 # installs or updates Tamlinux: tam-upgrade and lib/tamlinux/grow.
-	+$(old_make) build/src/tam-bud/Makefile | $(call part,tam-bud) -f - LUA=lua build/tam
-	+lua build/src/tam-bud/tools/assemble-corpus.lua --alot build/src/tam-alot --output build/src/tam-bud/build/install-guide
+	+$(old_make) build/src/tam-bud/Makefile | $(call part,tam-bud) -f - LUA=$(LUA) build/tam
+	+$(LUA) build/src/tam-bud/tools/assemble-corpus.lua --alot build/src/tam-alot --output build/src/tam-bud/build/install-guide
 	+$(old_make) build/src/tam-bud/Makefile | $(call part,tam-bud) -f - PREFIX=/usr DESTDIR="$(extra)" _install-layout
 	rm -f "$(extra)/usr/bin/tam-upgrade"
 	rm -rf "$(extra)/usr/lib/tamlinux/grow"
@@ -68,7 +68,8 @@ all:
 	+$(call part,tam-stem) -C src/commands/tam-open install PREFIX=/usr DESTDIR="$(extra)"
 	+set -e; for p in $(stem_scripts); do $(MAKE) -s -C build/src/tam-stem/src/commands/$$p install PREFIX=/usr DESTDIR="$(extra)"; done
 # The Lua modules the stem scripts require (tam-settings-preserve looks
-# in /usr/share/tamlinux/lua), and a lua name for their
-# #!/usr/bin/env lua shebangs. tam-moon is the demo's Lua.
+# in /usr/share/tamlinux/lua), and lua5.5/lua names for their shebangs.
+# tam-moon is the demo's Lua.
 	+$(call part,libtam) PREFIX=/usr DESTDIR="$(extra)" install-lua
 	ln -sf tam-moon "$(extra)/usr/bin/lua"
+	ln -sf tam-moon "$(extra)/usr/bin/lua5.5"
